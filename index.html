@@ -4,58 +4,447 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Habibullah Nangraj — Computer Science Lecturer and Cybersecurity Professional">
+  <meta name="description" content="Habibullah Nangraj — Computer Science Lecturer, Cybersecurity Educator, and AI professional">
   <title>Habibullah Nangraj</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="page">
-    <header class="header">
-      <a class="brand" href="#">HABIBULLAH NANGRAJ</a>
+  <div class="site-shell">
+    <header class="header" id="top">
+      <a class="brand" href="#top" aria-label="Habibullah Nangraj, home">
+        <span class="brand-mark">HN</span>
+        <span>Habibullah Nangraj</span>
+      </a>
       <nav aria-label="Main navigation">
-        <a href="#research">Research</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <a href="#research"><span aria-hidden="true">◇</span> Research</a>
+        <a href="#projects"><span aria-hidden="true">⌁</span> Projects</a>
+        <a href="#contact"><span aria-hidden="true">↗</span> Contact</a>
       </nav>
     </header>
 
-    <section class="about">
-      <h1>About me</h1>
-
-      <div class="intro">
-        <div class="photo-placeholder" aria-label="Profile photo placeholder"></div>
-        <div>
-          <p>
-            I am a Lecturer in Computer Science at
-            <a href="https://www.usindh.edu.pk/">University of Sindh, Jamshoro</a>.
-            I have eight years of teaching experience.
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Computer Science · Cybersecurity</p>
+          <h1 id="hero-title">Building knowledge.<br><em>Securing the future.</em></h1>
+          <p class="hero-description">
+            Lecturer at the University of Sindh, Jamshoro, with over seven years of
+            university teaching experience and a focus on cybersecurity, machine learning,
+            and computer science education.
           </p>
-          <p>
-            I hold an M.Phil in Computer Science. My interests include
-            cybersecurity, data science, and artificial intelligence.
-          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="mailto:Habibullah.nangraj@usindh.edu.pk">
+              Get in touch
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button button-secondary" href="#research">Explore research</a>
+          </div>
         </div>
-      </div>
 
-      <section id="research">
-        <h2>Research interests</h2>
-        <p>Cybersecurity · Data Science · Artificial Intelligence · Computer Science Education</p>
+        <div class="portrait" aria-label="Portrait of Habibullah Nangraj">
+          <div class="portrait-ring">
+            <img src="photo.jpg" alt="Habibullah Nangraj">
+          </div>
+          <div class="portrait-caption">
+            <span class="status-dot"></span>
+            <div>
+              <strong>Open to collaboration</strong>
+              <small>Research &amp; Academic Projects</small>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section id="projects">
-        <h2>Projects</h2>
-        <p>Project information will be added here.</p>
+      <section class="metrics" aria-label="Professional highlights">
+        <article>
+          <strong>7+</strong>
+          <span>Years teaching</span>
+        </article>
+        <article>
+          <strong>MPhil</strong>
+          <span>Computer Science</span>
+        </article>
+        <article>
+          <strong>4</strong>
+          <span>Core disciplines</span>
+        </article>
       </section>
 
-      <section id="contact">
-        <h2>Contact</h2>
-        <p><a href="mailto:Habibullah.nangraj@usindh.edu.pk">Habibullah.nangraj@usindh.edu.pk</a></p>
-        <p><a href="https://www.linkedin.com/in/habibullah-nangraj-1782b49b/">LinkedIn profile</a></p>
+      <section class="section experience-section" aria-labelledby="experience-title">
+        <div class="section-heading">
+          <p class="eyebrow"><span></span> Career</p>
+          <h2 id="experience-title">Experience</h2>
+        </div>
+        <div class="experience-list">
+          <article class="experience-item">
+            <div class="experience-meta">
+              <span>Present</span>
+            </div>
+            <div class="experience-copy">
+              <h3>Lecturer</h3>
+              <p class="experience-place">University of Sindh, Jamshoro</p>
+              <ul>
+                <li>Teaching undergraduate courses in Information Security, Machine Learning, and Object-Oriented Programming (Java).</li>
+                <li>Mentoring students and guiding their projects.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="experience-item">
+            <div class="experience-meta">
+              <span>Jan 2019 – Present</span>
+            </div>
+            <div class="experience-copy">
+              <h3>Academic Faculty</h3>
+              <p class="experience-place">University of Sindh</p>
+              <ul>
+                <li>Taught undergraduate computer science courses.</li>
+                <li>Supervised final-year projects of 54 BS Computer Science students, counselling and mentoring students in research.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="experience-item">
+            <div class="experience-meta">
+              <span>Apr 2025 – Jul 2026</span>
+            </div>
+            <div class="experience-copy">
+              <h3>Deputy Director — PMU</h3>
+              <p class="experience-place">Benazir Bhutto Shaheed Human Resource Research and Development Board, Sindh</p>
+              <ul>
+                <li>Managed youth skills-training programmes across Sindh, including delivery, quality assurance, and monitoring.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
       </section>
-    </section>
 
-    <footer>© <span id="year"></span> Habibullah Nangraj</footer>
-  </main>
+      <section class="section" id="research">
+        <div class="section-heading">
+          <p class="eyebrow"><span></span> Areas of focus</p>
+          <h2>Research interests</h2>
+        </div>
+        <div class="research-grid">
+          <article class="research-card">
+            <span class="card-number">01</span>
+            <div class="card-icon" aria-hidden="true">◇</div>
+            <h3>Cybersecurity</h3>
+            <p>Protecting systems, networks, and digital trust through applied security research.</p>
+          </article>
+          <article class="research-card">
+            <span class="card-number">02</span>
+            <div class="card-icon" aria-hidden="true">⌁</div>
+            <h3>Data Science</h3>
+            <p>Turning complex data into meaningful insights and evidence-based decisions.</p>
+          </article>
+          <article class="research-card">
+            <span class="card-number">03</span>
+            <div class="card-icon" aria-hidden="true">✦</div>
+            <h3>Artificial Intelligence</h3>
+            <p>Advancing practical, responsible, and human-centered intelligent systems.</p>
+          </article>
+          <article class="research-card">
+            <span class="card-number">04</span>
+            <div class="card-icon" aria-hidden="true">△</div>
+            <h3>Computer Science Education</h3>
+            <p>Creating engaging approaches that prepare the next generation of technology professionals.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section skills-section" aria-labelledby="skills-title">
+        <div class="section-heading">
+          <p class="eyebrow"><span></span> Technical expertise</p>
+          <h2 id="skills-title">Skills</h2>
+        </div>
+        <div class="skills-grid">
+          <article class="skills-card">
+            <span class="skills-number">01</span>
+            <h3>Security tools</h3>
+            <div class="skill-tags">
+              <span>Suricata</span>
+              <span>Splunk</span>
+              <span>FortiGate</span>
+              <span>Shuffle SOAR</span>
+              <span>Cowrie</span>
+              <span>Kali Linux</span>
+              <span>Nmap</span>
+              <span>Burp Suite</span>
+              <span>Wireshark</span>
+            </div>
+          </article>
+          <article class="skills-card">
+            <span class="skills-number">02</span>
+            <h3>Frameworks &amp; practice</h3>
+            <div class="skill-tags">
+              <span>MITRE ATT&amp;CK</span>
+              <span>Detection engineering</span>
+              <span>Penetration testing</span>
+              <span>Incident response</span>
+              <span>Vulnerability scanning</span>
+            </div>
+          </article>
+          <article class="skills-card">
+            <span class="skills-number">03</span>
+            <h3>Programming</h3>
+            <div class="skill-tags">
+              <span>Python</span>
+              <span>Bash</span>
+              <span>C/C++</span>
+              <span>Java</span>
+              <span>SQL</span>
+            </div>
+          </article>
+          <article class="skills-card">
+            <span class="skills-number">04</span>
+            <h3>Platforms &amp; data</h3>
+            <div class="skill-tags">
+              <span>Ubuntu/Linux</span>
+              <span>Git</span>
+              <span>Docker</span>
+              <span>scikit-learn</span>
+              <span>pandas</span>
+              <span>PyTorch</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section projects-section" id="projects">
+        <div class="section-heading">
+          <p class="eyebrow"><span></span> Selected work</p>
+          <h2>Projects</h2>
+        </div>
+        <div class="project-placeholder">
+          <div>
+            <p class="project-kicker">2026 · Purple team laboratory</p>
+            <h3>Automated Threat Detection &amp; Response</h3>
+          </div>
+          <p>End-to-end SOC lab integrating FortiGate, Suricata, Splunk, Cowrie, and Shuffle SOAR to detect attacks and automate firewall response.</p>
+          <a href="mailto:Habibullah.nangraj@usindh.edu.pk" aria-label="Ask about current projects">Discuss a project <span>↗</span></a>
+        </div>
+      </section>
+
+      <section class="section certifications-section" aria-labelledby="certifications-title">
+        <div class="section-heading">
+          <p class="eyebrow"><span></span> Professional development</p>
+          <h2 id="certifications-title">Certifications &amp; Specializations</h2>
+        </div>
+        <div class="certification-list">
+          <article class="certification-item">
+            <span class="certification-index">01</span>
+            <div>
+              <h3>Certified Cybersecurity Educator Professional (CCEP)</h3>
+              <p>Red Team Leaders · 2025</p>
+            </div>
+          </article>
+          <article class="certification-item">
+            <span class="certification-index">02</span>
+            <div>
+              <h3>IBM Cybersecurity Analyst Professional Certificate</h3>
+              <p>IBM</p>
+            </div>
+          </article>
+          <article class="certification-item">
+            <span class="certification-index">03</span>
+            <div>
+              <h3>Information Security Analyst Professional Certificate</h3>
+              <p>EC-Council · 5 courses</p>
+            </div>
+          </article>
+          <article class="certification-item">
+            <span class="certification-index">04</span>
+            <div>
+              <h3>Cybersecurity Attack and Defense Fundamentals Specialization</h3>
+              <p>EC-Council · Ethical Hacking Essentials · Network Defense Essentials · Digital Forensics Essentials</p>
+            </div>
+          </article>
+          <article class="certification-item">
+            <span class="certification-index">05</span>
+            <div>
+              <h3>Certified in Cybersecurity Specialization</h3>
+              <p>ISC2 · 5 courses</p>
+            </div>
+          </article>
+          <article class="certification-item">
+            <span class="certification-index">06</span>
+            <div>
+              <h3>CompTIA Security+ (SY0-701): The Total Course Specialization</h3>
+              <p>Packt</p>
+            </div>
+          </article>
+          <article class="certification-item">
+            <span class="certification-index">07</span>
+            <div>
+              <h3>CompTIA PenTest+ (PT0-002) Specialization</h3>
+              <p>Packt</p>
+            </div>
+          </article>
+          <article class="certification-item">
+            <span class="certification-index">08</span>
+            <div>
+              <h3>SIEM Splunk Hands-On Guide Specialization</h3>
+              <p>Packt</p>
+            </div>
+          </article>
+          <article class="certification-item">
+            <span class="certification-index">09</span>
+            <div>
+              <h3>The Complete Ethical Hacking Bootcamp: Beginner to Advanced Specialization</h3>
+              <p>Packt</p>
+            </div>
+          </article>
+          <article class="certification-item">
+            <span class="certification-index">10</span>
+            <div>
+              <h3>Ethical Hacking Specialization</h3>
+              <p>LearnKartS · 4 courses</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section training-section" aria-labelledby="training-title">
+        <div class="section-heading">
+          <p class="eyebrow"><span></span> Continuous learning</p>
+          <h2 id="training-title">Additional Training</h2>
+        </div>
+        <div class="training-panel">
+          <div class="training-tags" aria-label="Additional training subjects">
+            <span>Ethical Hacking with Kali Linux</span>
+            <span>Penetration Testing</span>
+            <span>Threat Hunting</span>
+            <span>Cryptography</span>
+            <span>Incident Response</span>
+            <span>Digital Forensics</span>
+            <span>Computer Networks &amp; Network Security</span>
+            <span>Cybersecurity Compliance Frameworks &amp; Standards</span>
+            <span>Foundations of Cybersecurity</span>
+            <span>Security Risk Management — Google</span>
+            <span>Web Hacking</span>
+            <span>Hands-On Web App Pentesting</span>
+            <span>Offensive Hacking — Packt</span>
+            <span>Python for Cybersecurity — Infosec</span>
+            <span>Usable Security — University of Maryland</span>
+            <span>Burp Suite</span>
+            <span>Wireshark</span>
+            <span>Nmap</span>
+          </div>
+          <a class="training-link" href="https://www.credly.com/users/habibullah-nangraj" target="_blank" rel="noreferrer">
+            <span>
+              <small>Verified credentials</small>
+              <strong>View full Credly profile</strong>
+            </span>
+            <b aria-hidden="true">↗</b>
+          </a>
+        </div>
+      </section>
+
+      <section class="section education-section" aria-labelledby="education-title">
+        <div class="section-heading">
+          <p class="eyebrow"><span></span> Academic background</p>
+          <h2 id="education-title">Education</h2>
+        </div>
+        <div class="education-list">
+          <article class="education-item">
+            <div class="education-years">2019 – 2023</div>
+            <div class="education-copy">
+              <h3>M.Phil. in Computer Science</h3>
+              <p class="education-place">University of Sindh, Jamshoro</p>
+              <p class="education-detail">
+                Thesis: “Towards Efficient Mutation Testing” — an HEC-funded NRPU research project.
+              </p>
+            </div>
+          </article>
+          <article class="education-item">
+            <div class="education-years">2013 – 2016</div>
+            <div class="education-copy">
+              <h3>BS in Computer Science</h3>
+              <p class="education-place">University of Sindh, Jamshoro</p>
+              <p class="education-detail">Second position in class.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section achievements-section" aria-labelledby="achievements-title">
+        <div class="section-heading">
+          <p class="eyebrow"><span></span> Recognition &amp; research</p>
+          <h2 id="achievements-title">Publications &amp; Awards</h2>
+        </div>
+        <div class="achievement-list">
+          <article class="achievement-item">
+            <div class="achievement-year">2026</div>
+            <div>
+              <p class="achievement-type">Award · Scientific Abstract Presentation</p>
+              <h3>3rd Position</h3>
+              <p>“An End-to-End Purple Team Laboratory for Automated Threat Detection &amp; Response,” 6th International Conference of Indus Medical College &amp; Hospital and The University of Modern Sciences, Pakistan.</p>
+            </div>
+          </article>
+          <article class="achievement-item">
+            <div class="achievement-year">2022</div>
+            <div>
+              <p class="achievement-type">Publication · ICETIET</p>
+              <h3>Exploring and Assessing the Trivial Compiler Equivalence</h3>
+              <p>H. Nangraj and G. Laghari, ICETIET 2022.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section languages-section" aria-labelledby="languages-title">
+        <div class="section-heading">
+          <p class="eyebrow"><span></span> Language qualifications</p>
+          <h2 id="languages-title">English &amp; IELTS</h2>
+        </div>
+        <div class="language-list">
+          <article class="language-item">
+            <span class="language-level">B2.1</span>
+            <div>
+              <h3>English Upper Intermediate</h3>
+              <p>Università di Napoli Federico II</p>
+            </div>
+          </article>
+          <article class="language-item">
+            <span class="language-level">B1</span>
+            <div>
+              <h3>English Intermediate Specialization</h3>
+              <p>Università di Napoli Federico II · 2025</p>
+            </div>
+          </article>
+          <article class="language-item">
+            <span class="language-level">IELTS</span>
+            <div>
+              <h3>IELTS Preparation Specialization</h3>
+              <p>IELTS preparation qualification</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact">
+        <div>
+          <p class="eyebrow light"><span></span> Let’s connect</p>
+          <h2>Have an idea or a<br>research opportunity?</h2>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:Habibullah.nangraj@usindh.edu.pk">
+            <span>Email</span>
+            <strong>Habibullah.nangraj@usindh.edu.pk</strong>
+            <b aria-hidden="true">↗</b>
+          </a>
+          <a href="https://www.linkedin.com/in/habibullah-nangraj-1782b49b/" target="_blank" rel="noreferrer">
+            <span>Professional network</span>
+            <strong>LinkedIn</strong>
+            <b aria-hidden="true">↗</b>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Habibullah Nangraj</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
