@@ -1,493 +1,760 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <meta name="description" content="Habibullah Nangraj — Computer Science Lecturer, Cybersecurity Educator, and AI professional">
-  <title>Habibullah Nangraj</title>
-  <style>
-    body {
-      margin: 0;
-      color: #f4f7fb;
-      background: #07111f;
-      font-family: Arial, sans-serif;
-    }
-    .site-shell {
-      width: min(1180px, calc(100% - 64px));
-      margin: 0 auto;
-    }
-    .header {
-      height: 88px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(181, 201, 226, 0.12);
-    }
-    .brand,
-    nav,
-    nav a {
-      color: #f4f7fb;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
-    nav {
-      display: flex;
-      gap: 30px;
-    }
-    nav a {
-      text-decoration: none;
-    }
-  </style>
-  <link rel="stylesheet" href="style-dark-20261210.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habibullah Nangraj — Lecturer, Computer Science & Cybersecurity | University of Sindh</title>
+<meta name="claude:search" content="A personal academic portfolio website for a computer science lecturer specialising in cybersecurity. Visitors read about experience, research interests, a featured purple-team SOC lab project, skills, certifications, education, publications and contact details. Dark navy design with teal accents, light/dark toggle and a detection-to-response pipeline graphic. Also called a faculty profile, CV site or personal homepage.">
+
+<meta name="description" content="Habibullah Nangraj is a Lecturer in Computer Science at the University of Sindh, Jamshoro, working in cybersecurity, detection engineering, machine learning and computer science education.">
+<meta name="author" content="Habibullah Nangraj">
+<meta name="keywords" content="Habibullah Nangraj, University of Sindh, Cybersecurity, Purple Team, SOC, Detection Engineering, Machine Learning, Lecturer, Jamshoro, Pakistan">
+<link rel="canonical" href="https://nangrajhabib.github.io/">
+<meta name="theme-color" content="#07111f">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Habibullah Nangraj — Computer Science & Cybersecurity">
+<meta property="og:description" content="Lecturer at the University of Sindh. Cybersecurity, detection engineering, machine learning and CS education.">
+<meta property="og:url" content="https://nangrajhabib.github.io/">
+<meta property="og:image" content="https://nangrajhabib.github.io/photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235eead4'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%2307111f'%3EHN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Habibullah Nangraj",
+  "jobTitle": "Lecturer, Computer Science",
+  "worksFor": { "@type": "CollegeOrUniversity", "name": "University of Sindh, Jamshoro" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Sindh, Jamshoro" },
+  "email": "mailto:Habibullah.nangraj@usindh.edu.pk",
+  "url": "https://nangrajhabib.github.io/",
+  "image": "https://nangrajhabib.github.io/photo.jpg",
+  "knowsAbout": ["Cybersecurity", "Detection Engineering", "Security Operations", "Machine Learning", "Data Science", "Software Testing", "Computer Science Education"],
+  "sameAs": [
+    "https://www.linkedin.com/in/habibullah-nangraj-1782b49b/",
+    "https://www.credly.com/users/habibullah-nangraj"
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#07111f; --bg-2:#0b1828; --surface:rgba(255,255,255,.035); --surface-2:rgba(255,255,255,.06);
+  --line:rgba(148,197,255,.12); --line-2:rgba(148,197,255,.22);
+  --text:#e7eef8; --muted:#9db0c7; --dim:#6f8399;
+  --accent:#5eead4; --accent-2:#7dd3fc; --accent-ink:#04231f; --gold:#fbbf24;
+  --glow:rgba(94,234,212,.18);
+  --radius:18px; --maxw:1160px;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#f6f8fb; --bg-2:#eef2f7; --surface:#ffffff; --surface-2:#f1f5f9;
+  --line:rgba(15,40,70,.10); --line-2:rgba(15,40,70,.18);
+  --text:#0d1b2a; --muted:#475a70; --dim:#6b7c90;
+  --accent:#0d9488; --accent-2:#0369a1; --accent-ink:#ffffff; --gold:#b45309;
+  --glow:rgba(13,148,136,.12);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+   radial-gradient(900px 520px at 85% -10%,var(--glow),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(125,211,252,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* progress */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:60}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:-.01em}
+.mono-badge{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:700 13px var(--sans);
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#04231f}
+.brand small{display:block;font:500 11px var(--mono);color:var(--dim);letter-spacing:.04em}
+.links{display:flex;align-items:center;gap:4px}
+.links a{font-size:14px;color:var(--muted);padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+.links a:hover{color:var(--text);background:var(--surface-2)}
+.links a.active{color:var(--text);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;transition:border-color .2s}
+.icon-btn:hover{border-color:var(--line-2)}
+.icon-btn svg{width:18px;height:18px}
+.menu-btn{display:none}
+@media (max-width:980px){
+  .links{position:fixed;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px 16px 20px;gap:2px;
+    background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .3s ease;z-index:-1}
+  .links.open{transform:none}
+  .links a{padding:12px 14px;border-radius:10px}
+  .menu-btn{display:grid}
+}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 14px var(--sans);padding:13px 20px;border-radius:12px;border:1px solid var(--line-2);
+  background:var(--surface);color:var(--text);cursor:pointer;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#04231f;border-color:transparent;box-shadow:0 10px 30px -10px var(--accent)}
+.btn svg{width:16px;height:16px}
+
+/* typography */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.1;margin:0}
+h2{font:600 clamp(30px,4vw,44px)/1.1 var(--sans);letter-spacing:-.03em;margin-top:14px}
+h2 em,h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent);letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:17px;max-width:62ch}
+
+section{padding:104px 0;position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.sec-head p{margin:0;max-width:44ch;color:var(--muted)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .3s,transform .3s,background .3s}
+.card:hover{border-color:var(--line-2)}
+.tag{display:inline-flex;align-items:center;font:500 12.5px var(--sans);padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+
+/* hero */
+.hero{padding:72px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center}
+.hero h1{font:700 clamp(42px,6.4vw,76px)/1.02 var(--sans);letter-spacing:-.045em;margin:22px 0 22px}
+.hero h1 em{display:block;font-size:.98em}
+.role{font:500 15px var(--mono);color:var(--muted);margin-bottom:18px;min-height:24px}
+.role b{color:var(--text);font-weight:500}
+.caret{display:inline-block;width:8px;height:18px;background:var(--accent);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.socials{display:flex;gap:10px;margin-top:26px;align-items:center;color:var(--dim);font-size:13px}
+.socials a{color:var(--muted);display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--line)}
+.socials a:hover{color:var(--text);border-color:var(--line-2)}
+.socials svg{width:15px;height:15px}
+
+.portrait{position:relative;padding:28px;border-radius:28px;background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line)}
+.portrait::before{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:linear-gradient(160deg,var(--accent),transparent 40%,transparent 60%,var(--accent-2));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55}
+.photo-ring{position:relative;width:min(280px,72%);aspect-ratio:1;margin:12px auto 26px;border-radius:50%;
+  background:conic-gradient(from 210deg,var(--accent),var(--accent-2),transparent 55%,var(--accent));padding:3px}
+.photo-ring::after{content:"";position:absolute;inset:-22px;border-radius:50%;border:1px dashed var(--line-2);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--bg-2);display:grid;place-items:center;border:4px solid var(--bg)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .fallback{font:600 64px var(--serif);font-style:italic;color:var(--accent)}
+.status{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line)}
+.dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite;flex:none}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.status strong{display:block;font-size:14px}
+.status span{font-size:12.5px;color:var(--muted)}
+.affil{display:flex;justify-content:space-between;margin-top:12px;font:500 11.5px var(--mono);color:var(--dim);letter-spacing:.04em}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.stat{padding:26px 24px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:600 36px/1 var(--sans);letter-spacing:-.03em}
+.stat b sup{font-size:.5em;color:var(--accent);margin-left:2px}
+.stat span{display:block;margin-top:8px;font-size:13.5px;color:var(--muted)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.about-grid p{color:var(--muted);margin:0 0 16px}
+.pillars{display:grid;gap:12px}
+.pillar{display:flex;gap:16px;padding:20px;align-items:flex-start}
+.pillar .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);color:var(--accent)}
+.pillar .ic svg{width:20px;height:20px}
+.pillar h3{font-size:16px;margin-bottom:4px;letter-spacing:-.01em}
+.pillar p{margin:0;font-size:14.5px}
+
+/* timeline */
+.timeline{position:relative;display:grid;gap:18px}
+.timeline::before{content:"";position:absolute;left:190px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--accent),var(--line) 40%,var(--line))}
+.t-item{display:grid;grid-template-columns:190px 1fr;gap:0}
+.t-when{font:500 12.5px var(--mono);color:var(--dim);letter-spacing:.04em;padding-top:26px;padding-right:28px;text-align:right}
+.t-when .now{display:inline-block;color:var(--accent-ink);background:var(--accent);padding:2px 8px;border-radius:6px;font-weight:600;margin-bottom:6px}
+.t-card{position:relative;margin-left:28px;padding:24px 26px}
+.t-card::before{content:"";position:absolute;left:-34px;top:30px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.t-card h3{font-size:19px;letter-spacing:-.015em}
+.t-org{color:var(--accent-2);font-size:14.5px;margin:4px 0 14px;font-weight:500}
+.t-card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.t-card li{position:relative;padding-left:20px;color:var(--muted);font-size:15px}
+.t-card li::before{content:"";position:absolute;left:2px;top:10px;width:8px;height:2px;background:var(--accent)}
+.t-card .tags{margin-top:16px}
+
+/* research */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.r-card{padding:26px 22px;position:relative;overflow:hidden}
+.r-card:hover{transform:translateY(-4px)}
+.r-card .num{font:500 12px var(--mono);color:var(--dim)}
+.r-card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin:18px 0 20px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,transparent),transparent);border:1px solid var(--line);color:var(--accent)}
+.r-card .ic svg{width:22px;height:22px}
+.r-card h3{font-size:18px;margin-bottom:8px}
+.r-card p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* project */
+.project{padding:36px;display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;overflow:hidden;position:relative}
+.project::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(var(--glow),transparent 70%);pointer-events:none}
+.award{display:inline-flex;gap:8px;align-items:center;font:600 12px var(--sans);color:var(--gold);padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.award svg{width:14px;height:14px}
+.project h3{font-size:clamp(24px,3vw,32px);margin:16px 0 12px;letter-spacing:-.03em}
+.project p{color:var(--muted);margin:0 0 18px}
+.proj-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.proj-meta div{padding:14px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line)}
+.proj-meta b{display:block;font-size:14px}
+.proj-meta span{font-size:12px;color:var(--dim)}
+.pipeline{position:relative;padding:22px;border-radius:16px;background:var(--bg-2);border:1px solid var(--line);font-family:var(--mono)}
+.pipe-title{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);letter-spacing:.06em;margin-bottom:16px}
+.pipe-title i{font-style:normal;color:var(--accent)}
+.stage{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);position:relative}
+.stage + .stage{margin-top:22px}
+.stage + .stage::before{content:"";position:absolute;left:30px;top:-23px;height:22px;width:1px;background:repeating-linear-gradient(var(--accent) 0 4px,transparent 4px 8px);background-size:1px 8px;animation:flow 1s linear infinite}
+@keyframes flow{to{background-position:0 8px}}
+.stage .sn{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:500;background:var(--surface-2);color:var(--accent);border:1px solid var(--line)}
+.stage b{font:600 14px var(--sans);display:block}
+.stage small{font-size:11.5px;color:var(--dim)}
+.stage em{font-style:normal;font-size:11px;padding:3px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
+.stage.hot{border-color:color-mix(in srgb,var(--accent) 50%,transparent);box-shadow:0 0 0 4px var(--glow)}
+.stage.hot em{background:var(--accent);color:#04231f}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.skill{padding:26px}
+.skill-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.skill-head h3{font-size:17px}
+.skill-head span{font:500 12px var(--mono);color:var(--dim)}
+
+/* certs */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{font:500 13px var(--sans);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.certs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cert{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:18px 20px;align-items:center}
+.cert .logo{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font:700 12px var(--sans);background:var(--surface-2);border:1px solid var(--line);color:var(--accent-2);letter-spacing:.02em}
+.cert h3{font-size:15px;letter-spacing:-.005em;line-height:1.35}
+.cert p{margin:4px 0 0;font-size:13px;color:var(--dim)}
+.cert.featured{grid-column:1/-1;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface));border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.cert.featured .logo{background:var(--accent);color:#04231f}
+.cert[hidden]{display:none}
+.training{margin-top:28px;padding:26px}
+.training-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.training-head h3{font-size:17px}
+
+/* education + pubs */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.edu{padding:28px}
+.edu .yr{font:500 12px var(--mono);color:var(--dim)}
+.edu h3{font-size:20px;margin:10px 0 4px}
+.edu .org{color:var(--accent-2);font-size:14.5px}
+.edu p{color:var(--muted);margin:14px 0 0;font-size:14.5px}
+.edu .badge{display:inline-block;margin-top:14px;font:600 12px var(--sans);color:var(--gold);padding:5px 10px;border-radius:8px;background:color-mix(in srgb,var(--gold) 10%,transparent)}
+
+.pubs{display:grid;gap:14px}
+.pub{display:grid;grid-template-columns:90px 1fr auto;gap:24px;padding:26px 28px;align-items:start}
+.pub .yr{font:600 28px/1 var(--sans);letter-spacing:-.03em;color:var(--dim)}
+.pub .kind{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.pub h3{font-size:18px;margin:8px 0 6px;line-height:1.35}
+.pub p{margin:0;color:var(--muted);font-size:14.5px}
+.pub .small-btn{font:500 12.5px var(--sans);padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;white-space:nowrap}
+.pub .small-btn:hover{color:var(--text);border-color:var(--line-2)}
+
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lang{padding:24px}
+.lang b{font:600 30px/1 var(--sans);letter-spacing:-.03em;color:var(--accent)}
+.lang h3{font-size:15px;margin:12px 0 4px}
+.lang p{margin:0;font-size:13px;color:var(--dim)}
+.meter{height:4px;border-radius:4px;background:var(--surface-2);margin-top:16px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:4px}
+
+/* contact */
+.contact{padding:56px;border-radius:28px;position:relative;overflow:hidden;
+  background:radial-gradient(600px 300px at 100% 0%,var(--glow),transparent 70%),var(--surface);border:1px solid var(--line)}
+.contact h2{font-size:clamp(32px,4.6vw,54px);max-width:16ch}
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+.c-links{display:grid;gap:12px}
+.c-link{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2);transition:border-color .2s,transform .2s}
+.c-link:hover{border-color:var(--accent);transform:translateX(4px)}
+.c-link small{display:block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.c-link b{font-weight:500;font-size:15px;word-break:break-all}
+.c-link .arr{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent)}
+.c-link .arr svg{width:16px;height:16px}
+.copy{border:0;cursor:pointer;color:inherit;font:inherit;text-align:left;width:100%}
+
+footer{padding:36px 0 48px;color:var(--dim);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+footer a:hover{color:var(--text)}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:12px;background:var(--text);color:var(--bg);font-size:14px;font-weight:500;transition:.3s;z-index:80;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero-grid,.about-grid,.project,.contact-grid{grid-template-columns:1fr}
+  .portrait{max-width:440px}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .timeline::before{left:7px}
+  .t-item{grid-template-columns:1fr}
+  .t-when{text-align:left;padding:0 0 8px 28px}
+  .t-card{margin-left:28px}
+  .t-card::before{left:-27px}
+}
+@media (max-width:680px){
+  section{padding:76px 0}
+  .grid-4,.skills,.certs,.two,.langs,.proj-meta{grid-template-columns:1fr}
+  .pub{grid-template-columns:1fr;gap:10px}
+  .project,.contact{padding:26px}
+  .stat b{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+@media print{
+  body::before,body::after,.nav,.progress,.cta,.filters,.photo-ring::after,.toast,.small-btn{display:none!important}
+  body{background:#fff;color:#000}
+  section{padding:24px 0;break-inside:avoid}
+  .card,.portrait,.contact{border-color:#ccc;background:#fff}
+  .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
-<body>
-  <div class="site-shell">
-    <header class="header" id="top">
-      <a class="brand" href="#top" aria-label="Habibullah Nangraj, home">
-        <span class="brand-mark">HN</span>
-        <span>Habibullah Nangraj</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#research"><span aria-hidden="true">◇</span> Research</a>
-        <a href="#projects"><span aria-hidden="true">⌁</span> Projects</a>
-        <a href="#contact"><span aria-hidden="true">↗</span> Contact</a>
-      </nav>
-    </header>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> Computer Science · Cybersecurity</p>
-          <h1 id="hero-title">Building knowledge.<br><em>Securing the future.</em></h1>
-          <p class="hero-description">
-            Lecturer at the University of Sindh, Jamshoro, with over seven years of
-            university teaching experience and a focus on cybersecurity, machine learning,
-            and computer science education.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="mailto:Habibullah.nangraj@usindh.edu.pk">
-              Get in touch
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a class="button button-secondary" href="#research">Explore research</a>
-          </div>
-        </div>
-
-        <div class="portrait" aria-label="Portrait of Habibullah Nangraj">
-          <div class="portrait-ring">
-            <img src="photo.jpg" alt="Habibullah Nangraj">
-          </div>
-          <div class="portrait-caption">
-            <span class="status-dot"></span>
-            <div>
-              <strong>Open to collaboration</strong>
-              <small>Research &amp; Academic Projects</small>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="metrics" aria-label="Professional highlights">
-        <article>
-          <strong>7+</strong>
-          <span>Years teaching</span>
-        </article>
-        <article>
-          <strong>MPhil</strong>
-          <span>Computer Science</span>
-        </article>
-        <article>
-          <strong>4</strong>
-          <span>Core disciplines</span>
-        </article>
-      </section>
-
-      <section class="section experience-section" aria-labelledby="experience-title">
-        <div class="section-heading">
-          <p class="eyebrow"><span></span> Career</p>
-          <h2 id="experience-title">Experience</h2>
-        </div>
-        <div class="experience-list">
-          <article class="experience-item">
-            <div class="experience-meta">
-              <span>Present</span>
-            </div>
-            <div class="experience-copy">
-              <h3>Lecturer</h3>
-              <p class="experience-place">University of Sindh, Jamshoro</p>
-              <ul>
-                <li>Teaching undergraduate courses in Information Security, Machine Learning, and Object-Oriented Programming (Java).</li>
-                <li>Mentoring students and guiding their projects.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="experience-item">
-            <div class="experience-meta">
-              <span>Jan 2019 – Present</span>
-            </div>
-            <div class="experience-copy">
-              <h3>Academic Faculty</h3>
-              <p class="experience-place">University of Sindh</p>
-              <ul>
-                <li>Taught undergraduate computer science courses.</li>
-                <li>Supervised final-year projects of 54 BS Computer Science students, counselling and mentoring students in research.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="experience-item">
-            <div class="experience-meta">
-              <span>Apr 2025 – Jul 2026</span>
-            </div>
-            <div class="experience-copy">
-              <h3>Deputy Director — PMU</h3>
-              <p class="experience-place">Benazir Bhutto Shaheed Human Resource Research and Development Board, Sindh</p>
-              <ul>
-                <li>Managed youth skills-training programmes across Sindh, including delivery, quality assurance, and monitoring.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="research">
-        <div class="section-heading">
-          <p class="eyebrow"><span></span> Areas of focus</p>
-          <h2>Research interests</h2>
-        </div>
-        <div class="research-grid">
-          <article class="research-card">
-            <span class="card-number">01</span>
-            <div class="card-icon" aria-hidden="true">◇</div>
-            <h3>Cybersecurity</h3>
-            <p>Protecting systems, networks, and digital trust through applied security research.</p>
-          </article>
-          <article class="research-card">
-            <span class="card-number">02</span>
-            <div class="card-icon" aria-hidden="true">⌁</div>
-            <h3>Data Science</h3>
-            <p>Turning complex data into meaningful insights and evidence-based decisions.</p>
-          </article>
-          <article class="research-card">
-            <span class="card-number">03</span>
-            <div class="card-icon" aria-hidden="true">✦</div>
-            <h3>Artificial Intelligence</h3>
-            <p>Advancing practical, responsible, and human-centered intelligent systems.</p>
-          </article>
-          <article class="research-card">
-            <span class="card-number">04</span>
-            <div class="card-icon" aria-hidden="true">△</div>
-            <h3>Computer Science Education</h3>
-            <p>Creating engaging approaches that prepare the next generation of technology professionals.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section skills-section" aria-labelledby="skills-title">
-        <div class="section-heading">
-          <p class="eyebrow"><span></span> Technical expertise</p>
-          <h2 id="skills-title">Skills</h2>
-        </div>
-        <div class="skills-grid">
-          <article class="skills-card">
-            <span class="skills-number">01</span>
-            <h3>Security tools</h3>
-            <div class="skill-tags">
-              <span>Suricata</span>
-              <span>Splunk</span>
-              <span>FortiGate</span>
-              <span>Shuffle SOAR</span>
-              <span>Cowrie</span>
-              <span>Kali Linux</span>
-              <span>Nmap</span>
-              <span>Burp Suite</span>
-              <span>Wireshark</span>
-            </div>
-          </article>
-          <article class="skills-card">
-            <span class="skills-number">02</span>
-            <h3>Frameworks &amp; practice</h3>
-            <div class="skill-tags">
-              <span>MITRE ATT&amp;CK</span>
-              <span>Detection engineering</span>
-              <span>Penetration testing</span>
-              <span>Incident response</span>
-              <span>Vulnerability scanning</span>
-            </div>
-          </article>
-          <article class="skills-card">
-            <span class="skills-number">03</span>
-            <h3>Programming</h3>
-            <div class="skill-tags">
-              <span>Python</span>
-              <span>Bash</span>
-              <span>C/C++</span>
-              <span>Java</span>
-              <span>SQL</span>
-            </div>
-          </article>
-          <article class="skills-card">
-            <span class="skills-number">04</span>
-            <h3>Platforms &amp; data</h3>
-            <div class="skill-tags">
-              <span>Ubuntu/Linux</span>
-              <span>Git</span>
-              <span>Docker</span>
-              <span>scikit-learn</span>
-              <span>pandas</span>
-              <span>PyTorch</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section projects-section" id="projects">
-        <div class="section-heading">
-          <p class="eyebrow"><span></span> Selected work</p>
-          <h2>Projects</h2>
-        </div>
-        <div class="project-placeholder">
-          <div>
-            <p class="project-kicker">2026 · Purple team laboratory</p>
-            <h3>Automated Threat Detection &amp; Response</h3>
-          </div>
-          <p>End-to-end SOC lab integrating FortiGate, Suricata, Splunk, Cowrie, and Shuffle SOAR to detect attacks and automate firewall response.</p>
-          <a href="mailto:Habibullah.nangraj@usindh.edu.pk" aria-label="Ask about current projects">Discuss a project <span>↗</span></a>
-        </div>
-      </section>
-
-      <section class="section certifications-section" aria-labelledby="certifications-title">
-        <div class="section-heading">
-          <p class="eyebrow"><span></span> Professional development</p>
-          <h2 id="certifications-title">Certifications &amp; Specializations</h2>
-        </div>
-        <div class="certification-list">
-          <article class="certification-item">
-            <span class="certification-index">01</span>
-            <div>
-              <h3>Certified Cybersecurity Educator Professional (CCEP)</h3>
-              <p>Red Team Leaders · 2025</p>
-            </div>
-          </article>
-          <article class="certification-item">
-            <span class="certification-index">02</span>
-            <div>
-              <h3>IBM Cybersecurity Analyst Professional Certificate</h3>
-              <p>IBM</p>
-            </div>
-          </article>
-          <article class="certification-item">
-            <span class="certification-index">03</span>
-            <div>
-              <h3>Information Security Analyst Professional Certificate</h3>
-              <p>EC-Council · 5 courses</p>
-            </div>
-          </article>
-          <article class="certification-item">
-            <span class="certification-index">04</span>
-            <div>
-              <h3>Cybersecurity Attack and Defense Fundamentals Specialization</h3>
-              <p>EC-Council · Ethical Hacking Essentials · Network Defense Essentials · Digital Forensics Essentials</p>
-            </div>
-          </article>
-          <article class="certification-item">
-            <span class="certification-index">05</span>
-            <div>
-              <h3>Certified in Cybersecurity Specialization</h3>
-              <p>ISC2 · 5 courses</p>
-            </div>
-          </article>
-          <article class="certification-item">
-            <span class="certification-index">06</span>
-            <div>
-              <h3>CompTIA Security+ (SY0-701): The Total Course Specialization</h3>
-              <p>Packt</p>
-            </div>
-          </article>
-          <article class="certification-item">
-            <span class="certification-index">07</span>
-            <div>
-              <h3>CompTIA PenTest+ (PT0-002) Specialization</h3>
-              <p>Packt</p>
-            </div>
-          </article>
-          <article class="certification-item">
-            <span class="certification-index">08</span>
-            <div>
-              <h3>SIEM Splunk Hands-On Guide Specialization</h3>
-              <p>Packt</p>
-            </div>
-          </article>
-          <article class="certification-item">
-            <span class="certification-index">09</span>
-            <div>
-              <h3>The Complete Ethical Hacking Bootcamp: Beginner to Advanced Specialization</h3>
-              <p>Packt</p>
-            </div>
-          </article>
-          <article class="certification-item">
-            <span class="certification-index">10</span>
-            <div>
-              <h3>Ethical Hacking Specialization</h3>
-              <p>LearnKartS · 4 courses</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section training-section" aria-labelledby="training-title">
-        <div class="section-heading">
-          <p class="eyebrow"><span></span> Continuous learning</p>
-          <h2 id="training-title">Additional Training</h2>
-        </div>
-        <div class="training-panel">
-          <div class="training-tags" aria-label="Additional training subjects">
-            <span>Ethical Hacking with Kali Linux</span>
-            <span>Penetration Testing</span>
-            <span>Threat Hunting</span>
-            <span>Cryptography</span>
-            <span>Incident Response</span>
-            <span>Digital Forensics</span>
-            <span>Computer Networks &amp; Network Security</span>
-            <span>Cybersecurity Compliance Frameworks &amp; Standards</span>
-            <span>Foundations of Cybersecurity</span>
-            <span>Security Risk Management — Google</span>
-            <span>Web Hacking</span>
-            <span>Hands-On Web App Pentesting</span>
-            <span>Offensive Hacking — Packt</span>
-            <span>Python for Cybersecurity — Infosec</span>
-            <span>Usable Security — University of Maryland</span>
-            <span>Burp Suite</span>
-            <span>Wireshark</span>
-            <span>Nmap</span>
-          </div>
-          <a class="training-link" href="https://www.credly.com/users/habibullah-nangraj" target="_blank" rel="noreferrer">
-            <span>
-              <small>Verified credentials</small>
-              <strong>View full Credly profile</strong>
-            </span>
-            <b aria-hidden="true">↗</b>
-          </a>
-        </div>
-      </section>
-
-      <section class="section education-section" aria-labelledby="education-title">
-        <div class="section-heading">
-          <p class="eyebrow"><span></span> Academic background</p>
-          <h2 id="education-title">Education</h2>
-        </div>
-        <div class="education-list">
-          <article class="education-item">
-            <div class="education-years">2019 – 2023</div>
-            <div class="education-copy">
-              <h3>M.Phil. in Computer Science</h3>
-              <p class="education-place">University of Sindh, Jamshoro</p>
-              <p class="education-detail">
-                Thesis: “Towards Efficient Mutation Testing” — an HEC-funded NRPU research project.
-              </p>
-            </div>
-          </article>
-          <article class="education-item">
-            <div class="education-years">2013 – 2016</div>
-            <div class="education-copy">
-              <h3>BS in Computer Science</h3>
-              <p class="education-place">University of Sindh, Jamshoro</p>
-              <p class="education-detail">Second position in class.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section achievements-section" aria-labelledby="achievements-title">
-        <div class="section-heading">
-          <p class="eyebrow"><span></span> Recognition &amp; research</p>
-          <h2 id="achievements-title">Publications &amp; Awards</h2>
-        </div>
-        <div class="achievement-list">
-          <article class="achievement-item">
-            <div class="achievement-year">2026</div>
-            <div>
-              <p class="achievement-type">Award · Scientific Abstract Presentation</p>
-              <h3>3rd Position</h3>
-              <p>“An End-to-End Purple Team Laboratory for Automated Threat Detection &amp; Response,” 6th International Conference of Indus Medical College &amp; Hospital and The University of Modern Sciences, Pakistan.</p>
-            </div>
-          </article>
-          <article class="achievement-item">
-            <div class="achievement-year">2022</div>
-            <div>
-              <p class="achievement-type">Publication · ICETIET</p>
-              <h3>Exploring and Assessing the Trivial Compiler Equivalence</h3>
-              <p>H. Nangraj and G. Laghari, ICETIET 2022.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section languages-section" aria-labelledby="languages-title">
-        <div class="section-heading">
-          <p class="eyebrow"><span></span> Language qualifications</p>
-          <h2 id="languages-title">English &amp; IELTS</h2>
-        </div>
-        <div class="language-list">
-          <article class="language-item">
-            <span class="language-level">B2.1</span>
-            <div>
-              <h3>English Upper Intermediate</h3>
-              <p>Università di Napoli Federico II</p>
-            </div>
-          </article>
-          <article class="language-item">
-            <span class="language-level">B1</span>
-            <div>
-              <h3>English Intermediate Specialization</h3>
-              <p>Università di Napoli Federico II · 2025</p>
-            </div>
-          </article>
-          <article class="language-item">
-            <span class="language-level">IELTS</span>
-            <div>
-              <h3>IELTS Preparation Specialization</h3>
-              <p>IELTS preparation qualification</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section contact-section" id="contact">
-        <div>
-          <p class="eyebrow light"><span></span> Let’s connect</p>
-          <h2>Have an idea or a<br>research opportunity?</h2>
-        </div>
-        <div class="contact-links">
-          <a href="mailto:Habibullah.nangraj@usindh.edu.pk">
-            <span>Email</span>
-            <strong>Habibullah.nangraj@usindh.edu.pk</strong>
-            <b aria-hidden="true">↗</b>
-          </a>
-          <a href="https://www.linkedin.com/in/habibullah-nangraj-1782b49b/" target="_blank" rel="noreferrer">
-            <span>Professional network</span>
-            <strong>LinkedIn</strong>
-            <b aria-hidden="true">↗</b>
-          </a>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <span>© <span id="year"></span> Habibullah Nangraj</span>
-      <a href="#top">Back to top ↑</a>
-    </footer>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Habibullah Nangraj — home">
+      <span class="mono-badge">HN</span>
+      <span>Habibullah Nangraj<small>CS · CYBERSECURITY</small></span>
+    </a>
+    <nav class="links" id="links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme" aria-label="Toggle light and dark theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
+</header>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+<main id="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Computer Science · Cybersecurity</span>
+        <h1>Building knowledge.<em>Securing the future.</em></h1>
+        <div class="role" aria-live="polite"><span class="sr-only">Roles: </span>&gt; <b id="typed">Lecturer, University of Sindh</b><span class="caret" aria-hidden="true"></span></div>
+        <p class="lead">Lecturer at the University of Sindh, Jamshoro, with over seven years of university teaching experience. I work at the intersection of <strong style="color:var(--text);font-weight:600">cybersecurity</strong>, <strong style="color:var(--text);font-weight:600">machine learning</strong> and <strong style="color:var(--text);font-weight:600">computer science education</strong> — building hands-on security labs and preparing the next generation of security professionals.</p>
+        <div class="cta">
+          <a class="btn primary" href="mailto:Habibullah.nangraj@usindh.edu.pk">
+            Get in touch
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="btn" href="#projects">View featured work</a>
+        </div>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/habibullah-nangraj-1782b49b/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
+          <a href="https://www.credly.com/users/habibullah-nangraj" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg>Credly</a>
+          <a href="mailto:Habibullah.nangraj@usindh.edu.pk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+        </div>
+      </div>
+
+      <aside class="portrait reveal" aria-label="Profile">
+        <div class="photo-ring">
+          <div class="photo">
+            <img src="photo.jpg" alt="Portrait of Habibullah Nangraj" width="280" height="280"
+                 onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://nangrajhabib.github.io/photo.jpg'}else{this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback',textContent:'HN'}))}">
+          </div>
+        </div>
+        <div class="status">
+          <span class="dot" aria-hidden="true"></span>
+          <div><strong>Open to collaboration</strong><span>Research, academic projects &amp; security training</span></div>
+        </div>
+        <div class="affil"><span>UNIVERSITY OF SINDH</span><span>JAMSHORO · PK</span></div>
+      </aside>
+    </div>
+
+    <div class="stats reveal" role="list">
+      <div class="stat" role="listitem"><b data-count="7">7<sup>+</sup></b><span>Years of university teaching</span></div>
+      <div class="stat" role="listitem"><b data-count="54">54</b><span>Final-year students supervised</span></div>
+      <div class="stat" role="listitem"><b data-count="10">10<sup>+</sup></b><span>Security specializations completed</span></div>
+      <div class="stat" role="listitem"><b>MPhil</b><span>Computer Science, HEC-funded research</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <span class="eyebrow">About</span>
+      <h2>Teaching security <em>by building it.</em></h2>
+      <p style="margin-top:22px">I am a Lecturer in Computer Science at the University of Sindh, Jamshoro, where I teach Information Security, Machine Learning and Object-Oriented Programming, and mentor students through their final-year research projects.</p>
+      <p>My recent work centres on practical defensive security — designing an end-to-end purple-team laboratory that unites firewalling, intrusion detection, SIEM, honeypots and SOAR automation to detect attacks and respond automatically. The work received an award for scientific abstract presentation in 2026.</p>
+      <p>Alongside academia, I served as Deputy Director of the Project Management Unit at the Benazir Bhutto Shaheed Human Resource Research and Development Board, managing youth skills-training programmes across Sindh.</p>
+    </div>
+    <div class="pillars">
+      <div class="card pillar reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <div><h3>Applied cybersecurity</h3><p>Detection engineering, SOC operations, incident response and offensive testing.</p></div>
+      </div>
+      <div class="card pillar reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+        <div><h3>Education &amp; mentorship</h3><p>Seven-plus years teaching undergraduates; 54 BS CS final-year projects supervised.</p></div>
+      </div>
+      <div class="card pillar reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg></span>
+        <div><h3>Research</h3><p>Software testing (mutation testing), machine learning and security automation.</p></div>
+      </div>
+      <div class="card pillar reveal">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3M8 17h6"/></svg></span>
+        <div><h3>Programme leadership</h3><p>Delivery, quality assurance and monitoring of province-wide skills programmes.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Career</span><h2>Professional <em>experience</em></h2></div>
+      <p>Academic teaching and research, complemented by public-sector programme management.</p>
+    </div>
+    <div class="timeline">
+      <article class="t-item reveal">
+        <div class="t-when"><span class="now">PRESENT</span><br>JAN 2019 – PRESENT</div>
+        <div class="card t-card">
+          <h3>Lecturer, Computer Science</h3>
+          <div class="t-org">University of Sindh, Jamshoro</div>
+          <ul>
+            <li>Teach undergraduate courses in Information Security, Machine Learning, and Object-Oriented Programming (Java), along with other core computer science courses.</li>
+            <li>Supervised the final-year projects of 54 BS Computer Science students, counselling and mentoring them in research.</li>
+            <li>Designed a hands-on purple-team SOC laboratory used to demonstrate real-world attack detection and automated response.</li>
+          </ul>
+          <div class="tags"><span class="tag">Information Security</span><span class="tag">Machine Learning</span><span class="tag">Java / OOP</span><span class="tag">Research Supervision</span></div>
+        </div>
+      </article>
+      <article class="t-item reveal">
+        <div class="t-when">APR 2025 – JUL 2026</div>
+        <div class="card t-card">
+          <h3>Deputy Director — Project Management Unit</h3>
+          <div class="t-org">Benazir Bhutto Shaheed Human Resource Research and Development Board, Sindh</div>
+          <ul>
+            <li>Managed youth skills-training programmes across Sindh.</li>
+            <li>Oversaw programme delivery, quality assurance, and monitoring.</li>
+          </ul>
+          <div class="tags"><span class="tag">Programme Management</span><span class="tag">Quality Assurance</span><span class="tag">Monitoring &amp; Evaluation</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Areas of focus</span><h2>Research <em>interests</em></h2></div>
+      <p>Open to collaboration with researchers, institutions and industry partners in these areas.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card r-card reveal"><span class="num">01</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg></div>
+        <h3>Cybersecurity</h3><p>Protecting systems, networks and digital trust through applied security research and automation.</p></div>
+      <div class="card r-card reveal"><span class="num">02</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
+        <h3>Data Science</h3><p>Turning complex data into meaningful insights and evidence-based decisions.</p></div>
+      <div class="card r-card reveal"><span class="num">03</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+        <h3>Artificial Intelligence</h3><p>Advancing practical, responsible and human-centred intelligent systems.</p></div>
+      <div class="card r-card reveal"><span class="num">04</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+        <h3>CS Education</h3><p>Creating engaging approaches that prepare the next generation of technology professionals.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Selected work</span><h2>Featured <em>project</em></h2></div>
+      <p>A complete security operations pipeline — from first packet to automated containment.</p>
+    </div>
+    <article class="card project reveal">
+      <div>
+        <span class="award"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 9.5 8.5 3 9l5 4.5L6.5 20 12 16.5 17.5 20 16 13.5 21 9l-6.5-.5z"/></svg>Award-winning · 3rd Position, 2026</span>
+        <h3>End-to-End Purple Team Laboratory for Automated Threat Detection &amp; Response</h3>
+        <p>An integrated SOC lab that combines perimeter defence, network intrusion detection, deception, centralised log analytics and SOAR playbooks. Attacks are detected, correlated in the SIEM and answered with automated firewall response — with no analyst in the loop.</p>
+        <div class="proj-meta">
+          <div><b>Purple team</b><span>Red + blue workflow</span></div>
+          <div><b>Automated</b><span>SOAR-driven response</span></div>
+          <div><b>Presented</b><span>Int'l conference, 2026</span></div>
+        </div>
+        <div class="tags"><span class="tag">FortiGate</span><span class="tag">Suricata</span><span class="tag">Splunk</span><span class="tag">Cowrie</span><span class="tag">Shuffle SOAR</span><span class="tag">Kali Linux</span></div>
+        <div class="cta" style="margin-top:24px"><a class="btn" href="mailto:Habibullah.nangraj@usindh.edu.pk?subject=Purple%20Team%20Laboratory">Discuss this project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </div>
+      <div class="pipeline" aria-label="Detection and response pipeline">
+        <div class="pipe-title"><span>DETECTION → RESPONSE PIPELINE</span><i>● LIVE</i></div>
+        <div class="stage"><span class="sn">01</span><div><b>Adversary simulation</b><small>Kali Linux · offensive tooling</small></div><em>RED</em></div>
+        <div class="stage"><span class="sn">02</span><div><b>Perimeter &amp; deception</b><small>FortiGate firewall · Cowrie honeypot</small></div><em>EDGE</em></div>
+        <div class="stage"><span class="sn">03</span><div><b>Network detection</b><small>Suricata IDS signatures &amp; alerts</small></div><em>DETECT</em></div>
+        <div class="stage"><span class="sn">04</span><div><b>Correlation &amp; analytics</b><small>Splunk SIEM dashboards &amp; searches</small></div><em>SIEM</em></div>
+        <div class="stage hot"><span class="sn">05</span><div><b>Automated response</b><small>Shuffle SOAR → firewall block</small></div><em>RESPOND</em></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Technical expertise</span><h2>Skills &amp; <em>tooling</em></h2></div>
+      <p>The tools and practices I teach with and build on.</p>
+    </div>
+    <div class="skills">
+      <div class="card skill reveal"><div class="skill-head"><h3>Security tools</h3><span>01</span></div>
+        <div class="tags"><span class="tag">Suricata</span><span class="tag">Splunk</span><span class="tag">FortiGate</span><span class="tag">Shuffle SOAR</span><span class="tag">Cowrie</span><span class="tag">Kali Linux</span><span class="tag">Nmap</span><span class="tag">Burp Suite</span><span class="tag">Wireshark</span></div></div>
+      <div class="card skill reveal"><div class="skill-head"><h3>Frameworks &amp; practice</h3><span>02</span></div>
+        <div class="tags"><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Detection engineering</span><span class="tag">Penetration testing</span><span class="tag">Incident response</span><span class="tag">Vulnerability scanning</span><span class="tag">Threat hunting</span><span class="tag">Digital forensics</span></div></div>
+      <div class="card skill reveal"><div class="skill-head"><h3>Programming</h3><span>03</span></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">C/C++</span><span class="tag">Java</span><span class="tag">SQL</span></div></div>
+      <div class="card skill reveal"><div class="skill-head"><h3>Platforms &amp; data</h3><span>04</span></div>
+        <div class="tags"><span class="tag">Ubuntu / Linux</span><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">scikit-learn</span><span class="tag">pandas</span><span class="tag">PyTorch</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="credentials">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Professional development</span><h2>Certifications &amp; <em>specializations</em></h2></div>
+      <a class="btn" href="https://www.credly.com/users/habibullah-nangraj" target="_blank" rel="noopener">Verify on Credly <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+    <div class="filters reveal" role="group" aria-label="Filter certifications">
+      <button aria-pressed="true" data-f="all">All</button>
+      <button aria-pressed="false" data-f="ibm">IBM</button>
+      <button aria-pressed="false" data-f="ec">EC-Council</button>
+      <button aria-pressed="false" data-f="isc2">ISC2</button>
+      <button aria-pressed="false" data-f="packt">Packt</button>
+      <button aria-pressed="false" data-f="other">Other</button>
+    </div>
+    <div class="certs" id="certs">
+      <div class="card cert featured reveal" data-g="other"><span class="logo">CCEP</span><div><h3>Certified Cybersecurity Educator Professional (CCEP)</h3><p>Red Team Leaders · 2025</p></div></div>
+      <div class="card cert reveal" data-g="ibm"><span class="logo">IBM</span><div><h3>IBM Cybersecurity Analyst Professional Certificate</h3><p>IBM</p></div></div>
+      <div class="card cert reveal" data-g="ec"><span class="logo">EC</span><div><h3>Information Security Analyst Professional Certificate</h3><p>EC-Council · 5 courses</p></div></div>
+      <div class="card cert reveal" data-g="ec"><span class="logo">EC</span><div><h3>Cybersecurity Attack and Defense Fundamentals Specialization</h3><p>EC-Council · Ethical Hacking · Network Defense · Digital Forensics Essentials</p></div></div>
+      <div class="card cert reveal" data-g="isc2"><span class="logo">ISC2</span><div><h3>Certified in Cybersecurity Specialization</h3><p>ISC2 · 5 courses</p></div></div>
+      <div class="card cert reveal" data-g="packt"><span class="logo">PKT</span><div><h3>CompTIA Security+ (SY0-701): The Total Course Specialization</h3><p>Packt</p></div></div>
+      <div class="card cert reveal" data-g="packt"><span class="logo">PKT</span><div><h3>CompTIA PenTest+ (PT0-002) Specialization</h3><p>Packt</p></div></div>
+      <div class="card cert reveal" data-g="packt"><span class="logo">PKT</span><div><h3>SIEM Splunk Hands-On Guide Specialization</h3><p>Packt</p></div></div>
+      <div class="card cert reveal" data-g="packt"><span class="logo">PKT</span><div><h3>The Complete Ethical Hacking Bootcamp: Beginner to Advanced</h3><p>Packt</p></div></div>
+      <div class="card cert reveal" data-g="other"><span class="logo">LK</span><div><h3>Ethical Hacking Specialization</h3><p>LearnKartS · 4 courses</p></div></div>
+    </div>
+    <div class="card training reveal">
+      <div class="training-head"><h3>Additional training</h3><span class="tag">Continuous learning</span></div>
+      <div class="tags">
+        <span class="tag">Ethical Hacking with Kali Linux</span><span class="tag">Penetration Testing</span><span class="tag">Threat Hunting</span><span class="tag">Cryptography</span><span class="tag">Incident Response</span><span class="tag">Digital Forensics</span><span class="tag">Computer Networks &amp; Network Security</span><span class="tag">Cybersecurity Compliance Frameworks &amp; Standards</span><span class="tag">Foundations of Cybersecurity</span><span class="tag">Security Risk Management — Google</span><span class="tag">Web Hacking</span><span class="tag">Hands-On Web App Pentesting</span><span class="tag">Offensive Hacking — Packt</span><span class="tag">Python for Cybersecurity — Infosec</span><span class="tag">Usable Security — University of Maryland</span><span class="tag">Burp Suite</span><span class="tag">Wireshark</span><span class="tag">Nmap</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Academic background</span><h2><em>Education</em></h2></div>
+    </div>
+    <div class="two">
+      <div class="card edu reveal">
+        <span class="yr">2019 – 2023</span>
+        <h3>M.Phil. in Computer Science</h3>
+        <div class="org">University of Sindh, Jamshoro</div>
+        <p>Thesis: <em>“Towards Efficient Mutation Testing”</em> — conducted under an HEC-funded NRPU (National Research Program for Universities) research project.</p>
+        <span class="badge">HEC-funded research</span>
+      </div>
+      <div class="card edu reveal">
+        <span class="yr">2013 – 2016</span>
+        <h3>BS in Computer Science</h3>
+        <div class="org">University of Sindh, Jamshoro</div>
+        <p>Undergraduate degree in computer science with a strong academic record.</p>
+        <span class="badge">Second position in class</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Recognition &amp; research</span><h2>Publications &amp; <em>awards</em></h2></div>
+    </div>
+    <div class="pubs">
+      <article class="card pub reveal">
+        <span class="yr">2026</span>
+        <div>
+          <span class="kind">Award · Scientific abstract presentation</span>
+          <h3>3rd Position — “An End-to-End Purple Team Laboratory for Automated Threat Detection &amp; Response”</h3>
+          <p>6th International Conference of Indus Medical College &amp; Hospital and The University of Modern Sciences, Pakistan.</p>
+        </div>
+        <span class="award" style="align-self:center"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 9.5 8.5 3 9l5 4.5L6.5 20 12 16.5 17.5 20 16 13.5 21 9l-6.5-.5z"/></svg>Award</span>
+      </article>
+      <article class="card pub reveal">
+        <span class="yr">2022</span>
+        <div>
+          <span class="kind">Publication · Conference paper</span>
+          <h3>Exploring and Assessing the Trivial Compiler Equivalence</h3>
+          <p>H. Nangraj and G. Laghari, <em>ICETIET</em> 2022.</p>
+        </div>
+        <button class="small-btn" data-cite="H. Nangraj and G. Laghari, &quot;Exploring and Assessing the Trivial Compiler Equivalence,&quot; ICETIET, 2022.">Copy citation</button>
+      </article>
+    </div>
+
+    <div style="margin-top:72px" class="sec-head reveal">
+      <div><span class="eyebrow">Language qualifications</span><h2 style="font-size:clamp(24px,3vw,32px)">English &amp; <em>IELTS</em></h2></div>
+    </div>
+    <div class="langs">
+      <div class="card lang reveal"><b>B2.1</b><h3>English Upper Intermediate</h3><p>Università di Napoli Federico II</p><div class="meter"><i style="width:72%"></i></div></div>
+      <div class="card lang reveal"><b>B1</b><h3>English Intermediate Specialization</h3><p>Università di Napoli Federico II · 2025</p><div class="meter"><i style="width:56%"></i></div></div>
+      <div class="card lang reveal"><b>IELTS</b><h3>IELTS Preparation Specialization</h3><p>IELTS preparation qualification</p><div class="meter"><i style="width:64%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="contact-grid">
+        <div>
+          <span class="eyebrow">Let’s connect</span>
+          <h2 style="margin-top:16px">Have an idea or a <em>research opportunity?</em></h2>
+          <p class="lead" style="margin-top:18px">I welcome conversations about research collaboration, guest lectures, security training and student supervision.</p>
+        </div>
+        <div class="c-links">
+          <button class="c-link copy" data-copy="Habibullah.nangraj@usindh.edu.pk" aria-label="Copy email address">
+            <span><small>Email · click to copy</small><b>Habibullah.nangraj@usindh.edu.pk</b></span>
+            <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span>
+          </button>
+          <a class="c-link" href="https://www.linkedin.com/in/habibullah-nangraj-1782b49b/" target="_blank" rel="noopener">
+            <span><small>Professional network</small><b>LinkedIn</b></span>
+            <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </a>
+          <a class="c-link" href="https://www.credly.com/users/habibullah-nangraj" target="_blank" rel="noopener">
+            <span><small>Verified credentials</small><b>Credly</b></span>
+            <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Habibullah Nangraj · University of Sindh, Jamshoro</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  // theme
+  try{var t=localStorage.getItem('hn-theme');if(t)root.dataset.theme=t;}catch(e){}
+  document.getElementById('theme').addEventListener('click',function(){
+    var n=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=n;
+    try{localStorage.setItem('hn-theme',n);}catch(e){}
+  });
+  // mobile menu
+  var links=document.getElementById('links'),menu=document.getElementById('menu');
+  menu.addEventListener('click',function(){var o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o);});
+  links.addEventListener('click',function(e){if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false');}});
+  // scroll progress + nav border
+  var bar=document.querySelector('.progress'),nav=document.getElementById('nav');
+  function onScroll(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);bar.style.width=(p*100)+'%';nav.classList.toggle('scrolled',h.scrollTop>10);}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  // active link
+  var navA=[].slice.call(links.querySelectorAll('a'));
+  var secs=navA.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){navA.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(s){so.observe(s);});
+    var ro=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');ro.unobserve(en.target);}});},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});
+  }else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+  // typed roles
+  var roles=['Lecturer, University of Sindh','Cybersecurity educator','Purple-team lab builder','Machine learning researcher','Research mentor'];
+  var el=document.getElementById('typed'),ri=0,ci=roles[0].length,del=true;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tick(){var w=roles[ri];
+    if(del){ci--;if(ci<=0){del=false;ri=(ri+1)%roles.length;}}
+    else{ci++;if(ci>=roles[ri].length){del=true;el.textContent=roles[ri];return setTimeout(tick,2200);}}
+    el.textContent=roles[ri].slice(0,Math.max(ci,0));setTimeout(tick,del?35:70);}
+  if(!reduce)setTimeout(tick,2600);
+  // cert filters
+  var fb=[].slice.call(document.querySelectorAll('.filters button'));
+  fb.forEach(function(b){b.addEventListener('click',function(){
+    fb.forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+    document.querySelectorAll('#certs .cert').forEach(function(c){c.hidden=!(b.dataset.f==='all'||c.dataset.g===b.dataset.f);});
+  });});
+  // copy helpers
+  var toast=document.getElementById('toast'),tt;
+  function show(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show');},1800);}
+  function copy(txt,msg){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){show(msg);},function(){show(txt);});}
+    else{show(txt);}
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copy(b.dataset.copy,'Email address copied');});});
+  document.querySelectorAll('[data-cite]').forEach(function(b){b.addEventListener('click',function(){copy(b.dataset.cite,'Citation copied');});});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
