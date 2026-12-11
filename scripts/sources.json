@@ -1,0 +1,16 @@
+{
+  "_note": "Official RSS feeds published by university job boards for syndication. Add or remove feeds here; each needs a name and url.",
+  "feeds": [
+    { "name": "University of Nottingham", "country": "United Kingdom", "url": "https://jobs.nottingham.ac.uk/rss/rss.aspx?cat=600" },
+    { "name": "University of Bath", "country": "United Kingdom", "url": "https://www.bath.ac.uk/jobs/rss/rss.aspx?cat=360" },
+    { "name": "University of Surrey", "country": "United Kingdom", "url": "https://jobs.surrey.ac.uk/rss/rss.aspx?cat=493" },
+    { "name": "Aston University", "country": "United Kingdom", "url": "https://jobs.aston.ac.uk/rss/rss.aspx?cat=1484" }
+  ],
+  "keywords": [
+    "computer", "computing", "computation", "cyber", "security", "artificial intelligence", " ai ", "machine learning",
+    "deep learning", "data science", "data scien", "software", "informatics", "information systems", "robotics",
+    "computer vision", "nlp", "natural language", "algorithm", "network", "digital", "hci", "human-computer",
+    "quantum comput", "blockchain", "cloud", "iot", "internet of things", "programming"
+  ],
+  "exclude": ["internal only", "internal candidates only", "open to employees of the university of nottingham only"]
+}

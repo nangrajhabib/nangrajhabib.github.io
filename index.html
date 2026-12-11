@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Habibullah Nangraj — Lecturer, Computer Science & Cybersecurity | University of Sindh</title>
-<meta name="claude:search" content="A personal academic portfolio website for a computer science lecturer specialising in cybersecurity. Visitors read about experience, research interests, a featured purple-team SOC lab project, skills, certifications, education, publications and contact details. Dark navy design with teal accents, light/dark toggle and a detection-to-response pipeline graphic. Also called a faculty profile, CV site or personal homepage.">
+<meta name="claude:search" content="A personal academic portfolio website for a computer science lecturer specialising in cybersecurity. Visitors read about experience, research, a featured purple-team SOC lab, certifications with issuer logos, datasets, course materials, SDG-aligned final-year project ideas and daily-updated CS PhD and academic positions. Dark navy design with teal accents, light/dark toggle and a detection-to-response pipeline graphic. Also called a faculty profile, CV site or personal homepage.">
 
 <meta name="description" content="Habibullah Nangraj is a Lecturer in Computer Science at the University of Sindh, Jamshoro, working in cybersecurity, detection engineering, machine learning and computer science education.">
 <meta name="author" content="Habibullah Nangraj">
@@ -101,7 +101,7 @@ img{max-width:100%;display:block}
 .icon-btn:hover{border-color:var(--line-2)}
 .icon-btn svg{width:18px;height:18px}
 .menu-btn{display:none}
-@media (max-width:980px){
+@media (max-width:1180px){
   .links{position:fixed;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px 16px 20px;gap:2px;
     background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .3s ease;z-index:-1}
   .links.open{transform:none}
@@ -303,6 +303,111 @@ footer a:hover{color:var(--text)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:12px;background:var(--text);color:var(--bg);font-size:14px;font-weight:500;transition:.3s;z-index:80;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* logos */
+.logo svg,.iss-logo svg{width:24px;height:24px}
+.cert .logo.brand{background:#fff;border-color:transparent}
+.logo[data-t="ibm"],.iss-logo[data-t="ibm"]{color:#0f62fe;font:800 13px var(--sans);letter-spacing:.06em}
+.logo[data-t="ec"],.iss-logo[data-t="ec"]{color:#e31b23;font:800 13px var(--sans)}
+.mini{display:inline-flex;vertical-align:-2px;margin-right:4px}
+.mini svg{width:13px;height:13px}
+.issuers{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.iss{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;font-weight:500;color:var(--muted)}
+.iss-logo{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#fff;font-size:10px;font-weight:700;color:#333}
+.iss-logo svg{width:18px;height:18px}
+
+/* tabs + toolbars */
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--line);background:var(--surface);margin-bottom:24px}
+.tabs button{font:600 14px var(--sans);padding:10px 16px;border-radius:9px;border:0;background:none;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--text);color:var(--bg)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.toolbar input,.toolbar select{font:400 15px var(--sans);padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);min-height:44px}
+.toolbar input{flex:1 1 240px}
+.toolbar select{flex:0 0 auto}
+.count{font:500 12.5px var(--mono);color:var(--dim)}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.empty h3{color:var(--text);font-size:19px;margin-bottom:8px}
+.empty code{font:500 13px var(--mono);background:var(--surface-2);padding:2px 6px;border-radius:6px}
+
+/* datasets */
+.ds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ds{padding:24px;display:flex;flex-direction:column;gap:12px}
+.ds-top{display:flex;gap:14px;align-items:center}
+.ds-ic{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+.ds-ic svg{width:24px;height:24px}
+.ds h3{font-size:18px}
+.ds p{margin:0;color:var(--muted);font-size:14.5px}
+.ds-meta{display:flex;flex-wrap:wrap;gap:14px;font:500 12.5px var(--mono);color:var(--dim)}
+.ds-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.btn.sm{padding:10px 14px;font-size:13px;border-radius:10px}
+
+/* courses */
+.courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.course{padding:26px;display:flex;flex-direction:column;gap:14px}
+.course-top{display:flex;gap:14px;align-items:center}
+.course-top .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:var(--accent);border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,transparent),transparent);flex:none}
+.course-top .ic svg{width:22px;height:22px}
+.course h3{font-size:19px}
+.course small{color:var(--dim);font-size:12.5px}
+.course p{margin:0;color:var(--muted);font-size:14.5px}
+.course details summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--accent-2)}
+.course details ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14px;columns:2;column-gap:24px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto}
+.res a,.res span{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);font-size:13.5px;font-weight:500}
+.res a:hover{border-color:var(--accent)}
+.res span{color:var(--dim)}
+.res em{font-style:normal;font-size:11px;color:var(--dim);font-weight:500}
+.res a em{color:var(--accent)}
+
+/* fyp */
+.sdg-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.sdg-chips button{min-width:44px;height:40px;border-radius:9px;border:2px solid transparent;color:#fff;font:700 13px var(--sans);cursor:pointer;opacity:.55;padding:0 10px}
+.sdg-chips button[aria-pressed="true"]{opacity:1;border-color:var(--text)}
+.sdg-chips button.all{background:var(--surface-2);color:var(--text);opacity:1}
+.fyp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fyp{padding:20px;display:flex;flex-direction:column;gap:10px}
+.fyp h3{font-size:16px;line-height:1.3}
+.fyp p{margin:0;color:var(--muted);font-size:14px}
+.fyp-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sdg{display:inline-grid;place-items:center;min-width:30px;height:26px;padding:0 6px;border-radius:6px;color:#fff;font:700 11.5px var(--sans)}
+.gen{font:600 11.5px var(--sans);padding:4px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
+.fyp .stack{font:500 12px var(--mono);color:var(--dim);margin-top:auto}
+.lvl{font:600 11.5px var(--sans);color:var(--accent-2)}
+
+/* positions */
+.pos-list{display:grid;gap:14px}
+.pos{padding:24px 26px}
+.pos-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.pos-type{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.pos h3{font-size:19px;margin:6px 0 4px;line-height:1.3}
+.pos .inst{color:var(--accent-2);font-size:14.5px;font-weight:500}
+.dl{flex:none;text-align:right;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2)}
+.dl b{display:block;font-size:15px}
+.dl span{font:500 11.5px var(--mono);color:var(--dim)}
+.dl.soon{border-color:color-mix(in srgb,#f87171 50%,transparent)}
+.dl.soon span{color:#f87171}
+.pos > p{color:var(--muted);font-size:14.5px;margin:14px 0 0}
+.pos details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.pos summary{cursor:pointer;font-weight:600;font-size:14px}
+.pos dl{display:grid;grid-template-columns:150px 1fr;gap:12px 20px;margin:14px 0 0;font-size:14px}
+.pos dt{color:var(--dim);font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+.pos dd{margin:0;color:var(--muted)}
+.pos dd a{color:var(--accent-2);text-decoration:underline;text-underline-offset:3px}
+.pos-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.portals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.portal{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 20px}
+.portal b{display:block;font-size:15px}
+.portal span{font-size:13.5px;color:var(--muted)}
+.portal:hover{border-color:var(--accent)}
+.note{font-size:13px;color:var(--dim);margin-top:18px}
+@media (max-width:980px){.fyp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){
+  .ds-grid,.courses,.fyp-grid,.portals,.res{grid-template-columns:minmax(0,1fr)}
+  .course details ul{columns:1}
+  .pos dl{grid-template-columns:1fr;gap:4px}
+  .pos dd{margin-bottom:10px}
+  .dl{text-align:left}
+}
+
 /* reveal */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
@@ -356,7 +461,9 @@ footer a:hover{color:var(--text)}
       <a href="#research">Research</a>
       <a href="#projects">Projects</a>
       <a href="#credentials">Credentials</a>
-      <a href="#publications">Publications</a>
+      <a href="#datasets">Datasets</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#opportunities">Opportunities</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-actions">
@@ -573,6 +680,15 @@ footer a:hover{color:var(--text)}
       <div><span class="eyebrow">Professional development</span><h2>Certifications &amp; <em>specializations</em></h2></div>
       <a class="btn" href="https://www.credly.com/users/habibullah-nangraj" target="_blank" rel="noopener">Verify on Credly <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
+    <div class="issuers reveal" aria-label="Issuing organisations">
+      <span class="iss"><span class="iss-logo" data-t="ibm">IBM</span>IBM</span>
+      <span class="iss"><span class="iss-logo" data-i="google">G</span>Google</span>
+      <span class="iss"><span class="iss-logo" data-i="isc2">ISC2</span>ISC2</span>
+      <span class="iss"><span class="iss-logo" data-t="ec">EC</span>EC-Council</span>
+      <span class="iss"><span class="iss-logo" data-i="comptia">C</span>CompTIA</span>
+      <span class="iss"><span class="iss-logo" data-i="packt">P</span>Packt</span>
+      <span class="iss"><span class="iss-logo" data-i="credly">C</span>Credly</span>
+    </div>
     <div class="filters reveal" role="group" aria-label="Filter certifications">
       <button aria-pressed="true" data-f="all">All</button>
       <button aria-pressed="false" data-f="ibm">IBM</button>
@@ -582,21 +698,21 @@ footer a:hover{color:var(--text)}
       <button aria-pressed="false" data-f="other">Other</button>
     </div>
     <div class="certs" id="certs">
-      <div class="card cert featured reveal" data-g="other"><span class="logo">CCEP</span><div><h3>Certified Cybersecurity Educator Professional (CCEP)</h3><p>Red Team Leaders · 2025</p></div></div>
-      <div class="card cert reveal" data-g="ibm"><span class="logo">IBM</span><div><h3>IBM Cybersecurity Analyst Professional Certificate</h3><p>IBM</p></div></div>
-      <div class="card cert reveal" data-g="ec"><span class="logo">EC</span><div><h3>Information Security Analyst Professional Certificate</h3><p>EC-Council · 5 courses</p></div></div>
-      <div class="card cert reveal" data-g="ec"><span class="logo">EC</span><div><h3>Cybersecurity Attack and Defense Fundamentals Specialization</h3><p>EC-Council · Ethical Hacking · Network Defense · Digital Forensics Essentials</p></div></div>
-      <div class="card cert reveal" data-g="isc2"><span class="logo">ISC2</span><div><h3>Certified in Cybersecurity Specialization</h3><p>ISC2 · 5 courses</p></div></div>
-      <div class="card cert reveal" data-g="packt"><span class="logo">PKT</span><div><h3>CompTIA Security+ (SY0-701): The Total Course Specialization</h3><p>Packt</p></div></div>
-      <div class="card cert reveal" data-g="packt"><span class="logo">PKT</span><div><h3>CompTIA PenTest+ (PT0-002) Specialization</h3><p>Packt</p></div></div>
-      <div class="card cert reveal" data-g="packt"><span class="logo">PKT</span><div><h3>SIEM Splunk Hands-On Guide Specialization</h3><p>Packt</p></div></div>
-      <div class="card cert reveal" data-g="packt"><span class="logo">PKT</span><div><h3>The Complete Ethical Hacking Bootcamp: Beginner to Advanced</h3><p>Packt</p></div></div>
-      <div class="card cert reveal" data-g="other"><span class="logo">LK</span><div><h3>Ethical Hacking Specialization</h3><p>LearnKartS · 4 courses</p></div></div>
+      <div class="card cert featured reveal" data-g="other"><span class="logo" data-t="rtl">RTL</span><div><h3>Certified Cybersecurity Educator Professional (CCEP)</h3><p>Red Team Leaders · 2025</p></div></div>
+      <div class="card cert reveal" data-g="ibm"><span class="logo" data-t="ibm">IBM</span><div><h3>IBM Cybersecurity Analyst Professional Certificate</h3><p>IBM</p></div></div>
+      <div class="card cert reveal" data-g="ec"><span class="logo" data-t="ec">EC</span><div><h3>Information Security Analyst Professional Certificate</h3><p>EC-Council · 5 courses</p></div></div>
+      <div class="card cert reveal" data-g="ec"><span class="logo" data-t="ec">EC</span><div><h3>Cybersecurity Attack and Defense Fundamentals Specialization</h3><p>EC-Council · Ethical Hacking · Network Defense · Digital Forensics Essentials</p></div></div>
+      <div class="card cert reveal" data-g="isc2"><span class="logo" data-i="isc2">ISC2</span><div><h3>Certified in Cybersecurity Specialization</h3><p>ISC2 · 5 courses</p></div></div>
+      <div class="card cert reveal" data-g="packt"><span class="logo" data-i="packt">PKT</span><div><h3>CompTIA Security+ (SY0-701): The Total Course Specialization</h3><p>Packt · CompTIA exam track</p></div></div>
+      <div class="card cert reveal" data-g="packt"><span class="logo" data-i="packt">PKT</span><div><h3>CompTIA PenTest+ (PT0-002) Specialization</h3><p>Packt · CompTIA exam track</p></div></div>
+      <div class="card cert reveal" data-g="packt"><span class="logo" data-i="packt">PKT</span><div><h3>SIEM Splunk Hands-On Guide Specialization</h3><p>Packt</p></div></div>
+      <div class="card cert reveal" data-g="packt"><span class="logo" data-i="packt">PKT</span><div><h3>The Complete Ethical Hacking Bootcamp: Beginner to Advanced</h3><p>Packt</p></div></div>
+      <div class="card cert reveal" data-g="other"><span class="logo" data-t="lk">LK</span><div><h3>Ethical Hacking Specialization</h3><p>LearnKartS · 4 courses</p></div></div>
     </div>
     <div class="card training reveal">
       <div class="training-head"><h3>Additional training</h3><span class="tag">Continuous learning</span></div>
       <div class="tags">
-        <span class="tag">Ethical Hacking with Kali Linux</span><span class="tag">Penetration Testing</span><span class="tag">Threat Hunting</span><span class="tag">Cryptography</span><span class="tag">Incident Response</span><span class="tag">Digital Forensics</span><span class="tag">Computer Networks &amp; Network Security</span><span class="tag">Cybersecurity Compliance Frameworks &amp; Standards</span><span class="tag">Foundations of Cybersecurity</span><span class="tag">Security Risk Management — Google</span><span class="tag">Web Hacking</span><span class="tag">Hands-On Web App Pentesting</span><span class="tag">Offensive Hacking — Packt</span><span class="tag">Python for Cybersecurity — Infosec</span><span class="tag">Usable Security — University of Maryland</span><span class="tag">Burp Suite</span><span class="tag">Wireshark</span><span class="tag">Nmap</span>
+        <span class="tag">Ethical Hacking with Kali Linux</span><span class="tag">Penetration Testing</span><span class="tag">Threat Hunting</span><span class="tag">Cryptography</span><span class="tag">Incident Response</span><span class="tag">Digital Forensics</span><span class="tag">Computer Networks &amp; Network Security</span><span class="tag">Cybersecurity Compliance Frameworks &amp; Standards</span><span class="tag">Foundations of Cybersecurity</span><span class="tag"><span class="mini" data-i="google"></span>Security Risk Management — Google</span><span class="tag">Web Hacking</span><span class="tag">Hands-On Web App Pentesting</span><span class="tag">Offensive Hacking — Packt</span><span class="tag">Python for Cybersecurity — Infosec</span><span class="tag">Usable Security — University of Maryland</span><span class="tag">Burp Suite</span><span class="tag">Wireshark</span><span class="tag">Nmap</span>
       </div>
     </div>
   </div>
@@ -665,6 +781,72 @@ footer a:hover{color:var(--text)}
   </div>
 </section>
 
+<!-- DATASETS -->
+<section id="datasets">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Open data</span><h2>Research <em>datasets</em></h2></div>
+      <p>Datasets I have created or curated for security and machine-learning research, free to download for teaching and research.</p>
+    </div>
+    <div class="ds-grid" id="ds-grid"></div>
+  </div>
+</section>
+
+<!-- TEACHING / ACADEMIC REPOSITORY -->
+<section id="teaching">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Academic repository</span><h2>Teaching &amp; <em>resources</em></h2></div>
+      <p>Course materials — lecture slides, lab manuals and outlines — plus final-year project ideas aligned with the UN Sustainable Development Goals.</p>
+    </div>
+    <div class="tabs reveal" role="tablist" aria-label="Teaching resources">
+      <button role="tab" id="tab-courses" aria-selected="true" aria-controls="panel-courses">Courses</button>
+      <button role="tab" id="tab-fyp" aria-selected="false" aria-controls="panel-fyp">Final-year project ideas</button>
+    </div>
+    <div role="tabpanel" id="panel-courses" aria-labelledby="tab-courses">
+      <div class="courses" id="courses"></div>
+    </div>
+    <div role="tabpanel" id="panel-fyp" aria-labelledby="tab-fyp" hidden>
+      <div class="sdg-chips" id="sdg-chips" role="group" aria-label="Filter by Sustainable Development Goal"></div>
+      <div class="toolbar">
+        <input type="search" id="fyp-q" placeholder="Search ideas, e.g. phishing, IoT, health" aria-label="Search project ideas">
+        <select id="fyp-area" aria-label="Filter by area"></select>
+        <select id="fyp-lvl" aria-label="Filter by difficulty"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+        <span class="count" id="fyp-count"></span>
+      </div>
+      <div class="fyp-grid" id="fyp-grid"></div>
+      <p class="note">SDG numbers refer to the United Nations Sustainable Development Goals. Students are welcome to adapt any idea — email me to discuss supervision.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OPPORTUNITIES -->
+<section id="opportunities">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">For students &amp; researchers</span><h2>Scholarships &amp; <em>positions</em></h2></div>
+      <p>Computer-science PhD studentships, scholarships and academic jobs, refreshed daily from official university job feeds.</p>
+    </div>
+    <div class="tabs reveal" role="tablist" aria-label="Opportunities">
+      <button role="tab" id="tab-pos" aria-selected="true" aria-controls="panel-pos">Open positions</button>
+      <button role="tab" id="tab-portals" aria-selected="false" aria-controls="panel-portals">Scholarship portals</button>
+    </div>
+    <div role="tabpanel" id="panel-pos" aria-labelledby="tab-pos">
+      <div class="toolbar">
+        <input type="search" id="pos-q" placeholder="Search title, topic or university" aria-label="Search positions">
+        <select id="pos-type" aria-label="Position type"><option value="">All types</option><option>PhD &amp; Scholarships</option><option>Faculty</option><option>Research / Postdoc</option><option>Other</option></select>
+        <select id="pos-sort" aria-label="Sort"><option value="deadline">Closing soonest</option><option value="posted">Newest first</option></select>
+        <span class="count" id="pos-count"></span>
+      </div>
+      <div class="pos-list" id="pos-list"><div class="card empty">Loading positions…</div></div>
+      <p class="note" id="pos-note">Listings are collected automatically from official university vacancy feeds. Always confirm details and deadlines on the official page before applying.</p>
+    </div>
+    <div role="tabpanel" id="panel-portals" aria-labelledby="tab-portals" hidden>
+      <div class="portals" id="portals"></div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact">
   <div class="wrap">
@@ -702,6 +884,126 @@ footer a:hover{color:var(--text)}
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data/icons.js"></script>
+<script src="data/content.js"></script>
+<script>
+{
+  const I = window.ICONS || {}, S = window.SITE || {datasets:[],courses:[],fyp:[],portals:[]};
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl = u => /^https?:\/\//i.test(u || '') ? esc(u) : '';
+  const svg = k => I[k] ? `<svg viewBox="0 0 24 24" role="img" aria-label="${esc(I[k].t)}"><path fill="${I[k].c}" d="${I[k].p}"/></svg>` : '';
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  const down = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>';
+
+  // brand logos
+  document.querySelectorAll('[data-i]').forEach(el => { const s = svg(el.dataset.i); if (s) { el.innerHTML = s; if (el.classList.contains('logo')) el.classList.add('brand'); } });
+  document.querySelectorAll('.logo[data-t="ibm"],.logo[data-t="ec"]').forEach(el => el.classList.add('brand'));
+
+  // tabs
+  document.querySelectorAll('[role="tablist"]').forEach(list => {
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const pick = t => tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; pick(n); n.focus(); } }); });
+  });
+
+  // datasets
+  const dg = document.getElementById('ds-grid');
+  dg.innerHTML = S.datasets.length ? S.datasets.map(d => `
+    <article class="card ds">
+      <div class="ds-top"><span class="ds-ic">${svg(d.host) || '<svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>'}</span>
+        <div><h3>${esc(d.name)}</h3><small class="count">${esc([d.year, d.license].filter(Boolean).join(' · '))}</small></div></div>
+      <p>${esc(d.description)}</p>
+      <div class="ds-meta">${[d.format, d.size, d.records].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div>
+      ${(d.tags || []).length ? `<div class="tags">${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+      <div class="ds-act">
+        ${safeUrl(d.download) ? `<a class="btn primary sm" href="${safeUrl(d.download)}" target="_blank" rel="noopener">Download ${down}</a>` : ''}
+        ${safeUrl(d.page) ? `<a class="btn sm" href="${safeUrl(d.page)}" target="_blank" rel="noopener">Dataset page ${arrow}</a>` : ''}
+        ${d.cite ? `<button class="btn sm" data-cite="${esc(d.cite)}">Copy citation</button>` : ''}
+      </div>
+    </article>`).join('') : `<div class="card empty" style="grid-column:1/-1"><h3>Datasets are being prepared</h3><p>Research datasets from the purple-team laboratory and ML projects will be published here with descriptions and download links.</p></div>`;
+
+  // courses
+  const CI = {
+    shield: '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    brain: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+    code: '<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>',
+    phone: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>'
+  };
+  document.getElementById('courses').innerHTML = S.courses.map(c => `
+    <article class="card course">
+      <div class="course-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${CI[c.icon] || CI.code}</svg></span>
+        <div><h3>${esc(c.name)}</h3><small>${esc(c.level)}</small></div></div>
+      <p>${esc(c.about)}</p>
+      <details><summary>Course topics (${c.topics.length})</summary><ul>${c.topics.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>
+      <div class="res">${c.resources.map(r => safeUrl(r.url)
+        ? `<a href="${safeUrl(r.url)}" target="_blank" rel="noopener">${esc(r.label)}<em>Open ↗</em></a>`
+        : `<span>${esc(r.label)}<em>Coming soon</em></span>`).join('')}</div>
+    </article>`).join('');
+
+  // FYP ideas
+  const SDG = {1:['No Poverty','#E5243B'],2:['Zero Hunger','#DDA63A'],3:['Good Health','#4C9F38'],4:['Quality Education','#C5192D'],5:['Gender Equality','#FF3A21'],6:['Clean Water','#26BDE2'],7:['Clean Energy','#FCC30B'],8:['Decent Work','#A21942'],9:['Industry & Innovation','#FD6925'],10:['Reduced Inequalities','#DD1367'],11:['Sustainable Cities','#FD9D24'],12:['Responsible Consumption','#BF8B2E'],13:['Climate Action','#3F7E44'],14:['Life Below Water','#0A97D9'],15:['Life on Land','#56C02B'],16:['Peace & Justice','#00689D'],17:['Partnerships','#19486A']};
+  const used = [...new Set(S.fyp.flatMap(f => f.sdg))].sort((a, b) => a - b);
+  const chips = document.getElementById('sdg-chips');
+  chips.innerHTML = `<button class="all" aria-pressed="true" data-s="">All</button><button class="all" aria-pressed="false" data-s="sdg">All SDG</button><button class="all" aria-pressed="false" data-s="gen">General</button>` +
+    used.map(n => `<button aria-pressed="false" data-s="${n}" style="background:${SDG[n][1]}" title="SDG ${n}: ${SDG[n][0]}">${n}</button>`).join('');
+  const areas = [...new Set(S.fyp.map(f => f.area))].sort();
+  document.getElementById('fyp-area').innerHTML = '<option value="">All areas</option>' + areas.map(a => `<option>${esc(a)}</option>`).join('');
+  let sdgF = '';
+  const drawFyp = () => {
+    const q = document.getElementById('fyp-q').value.trim().toLowerCase(), ar = document.getElementById('fyp-area').value, lv = document.getElementById('fyp-lvl').value;
+    const list = S.fyp.filter(f => (!sdgF || (sdgF === 'sdg' ? f.sdg.length : sdgF === 'gen' ? !f.sdg.length : f.sdg.includes(+sdgF)))
+      && (!ar || f.area === ar) && (!lv || f.lvl === lv) && (!q || (f.t + ' ' + f.d + ' ' + f.stack + ' ' + f.area).toLowerCase().includes(q)));
+    document.getElementById('fyp-count').textContent = `${list.length} of ${S.fyp.length} ideas`;
+    document.getElementById('fyp-grid').innerHTML = list.length ? list.map(f => `
+      <article class="card fyp">
+        <div class="fyp-meta">${f.sdg.length ? f.sdg.map(n => `<span class="sdg" style="background:${SDG[n][1]}" title="SDG ${n}: ${SDG[n][0]}">SDG ${n}</span>`).join('') : '<span class="gen">General</span>'}<span class="lvl">${esc(f.lvl)}</span></div>
+        <h3>${esc(f.t)}</h3><p>${esc(f.d)}</p>
+        <div class="stack">${esc(f.area)} · ${esc(f.stack)}</div>
+      </article>`).join('') : '<div class="card empty" style="grid-column:1/-1">No ideas match these filters.</div>';
+  };
+  chips.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sdgF = b.dataset.s; chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawFyp(); });
+  ['fyp-q', 'fyp-area', 'fyp-lvl'].forEach(id => document.getElementById(id).addEventListener('input', drawFyp));
+  drawFyp();
+
+  // portals
+  document.getElementById('portals').innerHTML = S.portals.map(p => `
+    <a class="card portal" href="${safeUrl(p.url)}" target="_blank" rel="noopener"><div><b>${esc(p.name)}</b><span>${esc(p.note)}</span></div><span class="arr" style="color:var(--accent)">${arrow.replace('<svg', '<svg width="18" height="18"')}</span></a>`).join('');
+
+  // positions
+  let POS = [];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const fmt = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}); };
+  const daysLeft = iso => { if (!iso) return null; const [y, m, d] = iso.split('-').map(Number); return Math.round((new Date(y, m - 1, d) - today) / 864e5); };
+  const drawPos = () => {
+    const q = document.getElementById('pos-q').value.trim().toLowerCase(), ty = document.getElementById('pos-type').value, so = document.getElementById('pos-sort').value;
+    let list = POS.filter(p => { const dl = daysLeft(p.deadline); return (dl === null || dl >= 0) && (!ty || p.type === ty) && (!q || [p.title, p.institution, p.summary, p.country].join(' ').toLowerCase().includes(q)); });
+    list.sort((a, b) => so === 'posted' ? (b.posted || '').localeCompare(a.posted || '') : (a.deadline || '9999').localeCompare(b.deadline || '9999'));
+    document.getElementById('pos-count').textContent = `${list.length} open`;
+    document.getElementById('pos-list').innerHTML = list.length ? list.map(p => {
+      const dl = daysLeft(p.deadline), c = p.contacts || [];
+      return `<article class="card pos">
+        <div class="pos-head"><div><span class="pos-type">${esc(p.type)}${p.reference ? ' · Ref ' + esc(p.reference) : ''}</span>
+          <h3>${esc(p.title)}</h3><div class="inst">${esc(p.institution)}${p.country ? ' · ' + esc(p.country) : ''}</div></div>
+          <div class="dl${dl !== null && dl <= 14 ? ' soon' : ''}"><b>${p.deadline ? fmt(p.deadline) : 'Open'}</b><span>${dl === null ? 'No fixed deadline' : dl === 0 ? 'Closes today' : dl + ' days left'}</span></div></div>
+        <p>${esc(p.summary)}</p>
+        <details><summary>Eligibility, how to apply &amp; contact</summary><dl>
+          <dt>Eligibility</dt><dd>${esc(p.eligibility || 'See the official vacancy page for full eligibility criteria.')}</dd>
+          <dt>How to apply</dt><dd>${esc(p.how_to_apply)}</dd>
+          <dt>Contact</dt><dd>${c.length ? c.map(x => `${x.name ? esc(x.name) + ' — ' : ''}<a href="mailto:${esc(x.email)}">${esc(x.email)}</a>`).join('<br>') : 'Listed on the official vacancy page.'}</dd>
+          <dt>Posted</dt><dd>${p.posted ? fmt(p.posted) : '—'}</dd>
+        </dl></details>
+        <div class="pos-act">${safeUrl(p.apply_url) ? `<a class="btn primary sm" href="${safeUrl(p.apply_url)}" target="_blank" rel="noopener">View &amp; apply ${arrow}</a>` : ''}
+          ${c[0] ? `<a class="btn sm" href="mailto:${esc(c[0].email)}?subject=${encodeURIComponent('Enquiry: ' + p.title)}">Email contact</a>` : ''}</div>
+      </article>`; }).join('') : '<div class="card empty"><h3>No matching positions right now</h3><p>New listings are added daily. Meanwhile, browse the scholarship portals tab.</p></div>';
+  };
+  ['pos-q', 'pos-type', 'pos-sort'].forEach(id => document.getElementById(id).addEventListener('input', drawPos));
+  fetch('data/positions.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+    POS = d.positions || [];
+    if (d.updated) document.getElementById('pos-note').textContent = `Last updated ${new Date(d.updated).toLocaleString('en-GB', {dateStyle: 'medium', timeStyle: 'short'})} from ${(d.sources || []).length} official university vacancy feeds. Always confirm details and deadlines on the official page before applying.`;
+    drawPos();
+  }).catch(() => { document.getElementById('pos-list').innerHTML = '<div class="card empty"><h3>Listings unavailable</h3><p>Please check the scholarship portals tab.</p></div>'; });
+}
+</script>
 
 <script>
 (function(){
