@@ -101,7 +101,7 @@ terminalForm.addEventListener('submit', async event => {
 
   if (rawCommand.toLowerCase() === 'clear') {
     terminalLines.replaceChildren();
-    terminalOutput.scrollTop = 0;
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
     terminalAnnouncer.textContent = 'Terminal cleared.';
     return;
   }

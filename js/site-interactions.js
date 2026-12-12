@@ -24,12 +24,26 @@ const sections = Object.entries(sectionGroups).map(([id, group]) => {
 
 const headerLinks = [...document.querySelectorAll('#links [data-nav-group]')];
 const sectionDots = [...document.querySelectorAll('#section-dots [data-nav-group]')];
+const hero = document.querySelector('.hero');
 let scrollSpyPaused = false;
 let resumeScrollSpyTimer;
 let activeScrollEndHandler;
 let scrollSpy;
 
+const isHeroInView = () => window.scrollY < hero.offsetHeight - 100;
+
+const clearActiveGroup = () => {
+  [...headerLinks, ...sectionDots].forEach(link => {
+    link.classList.remove('active');
+    link.removeAttribute('aria-current');
+  });
+};
+
 const setActiveGroup = group => {
+  if (isHeroInView()) {
+    clearActiveGroup();
+    return;
+  }
   headerLinks.forEach(link => {
     const active = link.dataset.navGroup === group;
     link.classList.toggle('active', active);
@@ -43,6 +57,14 @@ const setActiveGroup = group => {
     else dot.removeAttribute('aria-current');
   });
 };
+
+clearActiveGroup();
+window.addEventListener('scroll', () => {
+  if (isHeroInView()) clearActiveGroup();
+}, {passive: true});
+window.addEventListener('resize', () => {
+  if (isHeroInView()) clearActiveGroup();
+}, {passive: true});
 
 const nearestSectionAtCenter = candidates => {
   const center = window.innerHeight / 2;
@@ -83,7 +105,6 @@ headerLinks.forEach(link => {
     const target = document.getElementById(link.hash.slice(1));
     if (!target) return;
     event.preventDefault();
-    setActiveGroup(link.dataset.navGroup);
     pauseScrollSpy();
     if (window.location.hash !== link.hash) history.pushState(null, '', link.hash);
     target.scrollIntoView({behavior: reducedMotion ? 'auto' : 'smooth', block: 'start'});
@@ -94,13 +115,13 @@ headerLinks.forEach(link => {
 if ('IntersectionObserver' in window) {
   const visible = new Set();
   scrollSpy = new IntersectionObserver(entries => {
-    if (scrollSpyPaused) return;
     entries.forEach(entry => {
       const item = sections.find(candidate => candidate.section === entry.target);
       if (!item) return;
       if (entry.isIntersecting) visible.add(item);
       else visible.delete(item);
     });
+    if (scrollSpyPaused) return;
     const current = nearestSectionAtCenter([...visible]);
     if (current) setActiveGroup(current.group);
   }, {rootMargin: '-45% 0px -50% 0px'});

@@ -92,8 +92,7 @@ img{max-width:100%;display:block}
 .brand-photo{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);background:var(--surface-2)}
 .brand small{display:block;font:500 11px var(--mono);color:var(--dim);letter-spacing:.04em}
 .links{display:flex;align-items:center;gap:4px}
-.links a{font-size:14px;color:var(--muted);padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
-.links a:hover{color:var(--text)}
+.links a{font-size:14.5px;color:var(--muted);padding:6px 10px;border-radius:999px;transition:background .2s}
 .links a.active{color:var(--text);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
 .nav-actions{display:flex;align-items:center;gap:8px}
 .icon-btn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;transition:border-color .2s}
@@ -103,16 +102,16 @@ img{max-width:100%;display:block}
 .cmd-trigger{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:38px;padding:0 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);font:500 11px var(--mono);cursor:pointer}
 .cmd-trigger:hover{border-color:var(--line-2);color:var(--text)}
 .section-dots{display:none}
-@media (min-width:1024px) and (max-width:1279px){
+@media (min-width:1150px) and (max-width:1279px){
   .nav .wrap{gap:10px}
   .brand{gap:8px;font-size:12px}
   .brand small{display:none}
-  .links{flex:1;justify-content:flex-end;gap:0}
-  .links a{font-size:clamp(10px,1vw,12px);padding:8px clamp(2px,.3vw,4px)}
+  .links{flex:1;justify-content:flex-end;gap:4px}
+  .links a{font-size:14.5px;padding:6px 10px}
   .nav-actions{gap:4px}
   .cmd-trigger{min-width:40px;padding-inline:7px}
 }
-@media (max-width:1023px){
+@media (max-width:1149px){
   .links{position:fixed;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px 16px 20px;gap:2px;
     background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .3s ease;z-index:-1}
   .links.open{transform:none}
@@ -128,10 +127,11 @@ img{max-width:100%;display:block}
   .cmd-trigger{min-width:40px;padding:0 7px}
 }
 .brand>span{white-space:nowrap}
-.focus-pill{position:fixed;top:76px;left:50%;z-index:49;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:7px 10px 7px 13px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--muted);font:500 12px var(--mono);box-shadow:0 8px 24px rgba(0,0,0,.2);transform:translateX(-50%)}
+.focus-pill{position:fixed;top:auto;bottom:24px;left:50%;z-index:70;display:flex;align-items:center;max-width:calc(100vw - 24px);padding:8px 12px 8px 16px;border:1px solid var(--accent);border-radius:999px;background:color-mix(in srgb,var(--surface) 95%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--muted);font:500 12px var(--mono);box-shadow:0 8px 24px rgba(0,0,0,.2);transform:translateX(-50%);white-space:nowrap}
 .focus-pill[hidden]{display:none}
-.focus-pill button{display:grid;width:24px;height:24px;place-items:center;padding:0;border:0;border-radius:50%;background:var(--surface-2);color:var(--text);font:600 16px/1 var(--sans);cursor:pointer}
+.focus-pill button{display:grid;width:24px;height:24px;flex:none;place-items:center;margin-left:8px;padding:0;border:0;border-radius:50%;background:var(--surface-2);color:var(--text);font:600 15px/1 var(--sans);cursor:pointer}
 .focus-pill button:hover{color:var(--accent)}
+@media (max-width:1279px){.brand small{display:none}}
 @media (min-width:1200px){
   .section-dots{position:fixed;z-index:40;top:50%;right:18px;display:flex;flex-direction:column;gap:14px;transform:translateY(-50%)}
   .section-dots a{position:relative;display:grid;width:14px;height:14px;place-items:center;border-radius:50%;color:var(--muted)}
@@ -171,13 +171,13 @@ section{padding-block:clamp(48px,6vw,72px);position:relative}
 .hero h1 em{display:block;font-size:.98em}
 .role{font:500 15px var(--mono);color:var(--muted);margin-bottom:18px;min-height:24px}
 .role b{color:var(--text);font-weight:500}
-.terminal{max-width:620px;min-height:0;margin-bottom:18px}
-.terminal-form{display:flex;align-items:center;gap:8px;min-width:0}
+.term{display:flex;flex-direction:column;width:100%;max-width:620px;height:160px;max-height:160px;min-height:160px;margin-bottom:18px;padding:8px 12px;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--bg-2)}
+.term-output{flex:1 1 auto;min-height:0;overflow-y:auto;margin:0;padding:0;color:var(--muted);font:400 12px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:var(--line-2) transparent}
+.term-input-row{position:static;flex:0 0 auto;display:flex;align-items:center;gap:8px;min-width:0;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 .terminal-prompt{color:var(--accent);flex:none}
 .terminal-input{flex:1;min-width:0;padding:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;caret-color:var(--accent)}
 .terminal-input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
 .terminal-input::placeholder{color:var(--dim);opacity:1}
-.terminal-output{min-height:44px;max-height:140px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);color:var(--muted);font:400 12px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:var(--line-2) transparent}
 .terminal-lines{min-height:0}
 .terminal-lines:empty{display:none}
 .terminal-command{color:var(--accent)}
@@ -274,7 +274,7 @@ body[data-focus="artificial-intelligence"] #skills [data-tags~="artificial-intel
 body[data-focus="cs-education"] #skills [data-tags~="cs-education"],body[data-focus="cs-education"] #certifications [data-tags~="cs-education"],body[data-focus="cs-education"] #projects [data-tags~="cs-education"],body[data-focus="cs-education"] #teaching .fyp[data-tags~="cs-education"]{opacity:1;outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 0 14px var(--glow)}
 
 /* project */
-.project{padding:36px;display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;overflow:hidden;position:relative}
+.project{padding:36px;display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start;overflow:hidden;position:relative}
 .project>div:first-child{align-self:start}
 .project::after{content:"";position:absolute;right:0;top:-120px;width:min(360px,40%);height:360px;border-radius:50%;background:radial-gradient(var(--glow),transparent 70%);pointer-events:none}
 .award{display:inline-flex;gap:8px;align-items:center;font:600 12px var(--sans);color:var(--gold);padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);background:color-mix(in srgb,var(--gold) 10%,transparent)}
@@ -312,11 +312,9 @@ body[data-focus="cs-education"] #skills [data-tags~="cs-education"],body[data-fo
 .simulation-dot{position:absolute;z-index:4;left:52px;top:0;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--glow),0 0 18px var(--accent);opacity:0;transform:translate(-50%,-50%);pointer-events:none}
 .pipeline.is-running .simulation-dot{opacity:1;transition:top .55s cubic-bezier(.2,.8,.2,1),opacity .2s}
 .pipeline.is-complete .simulation-dot{opacity:0;transition:opacity .3s .25s}
-.simulation-console{height:42px;flex:none;margin:12px 0 0;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--muted);font:400 11px/1.55 var(--mono);overflow:hidden;scrollbar-color:var(--line-2) transparent;transition:height .25s ease}
-.simulation-console.has-output{height:150px;overflow:auto}
+.simulation-console{width:100%;height:150px;flex:none;margin:16px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--muted);font:400 11px/1.55 var(--mono);overflow-y:auto;scrollbar-color:var(--line-2) transparent}
 .simulation-console[hidden]{display:none}
-.sim-console-head{display:none;margin-bottom:7px;color:var(--accent);font-size:10px;letter-spacing:.08em}
-.simulation-console.has-output .sim-console-head{display:block}
+.sim-console-head{margin-bottom:7px;color:var(--accent);font-size:10px;letter-spacing:.08em}
 .sim-console-lines{display:grid;gap:3px}
 .sim-console-lines div{overflow-wrap:anywhere}
 .sim-console-lines div:last-child{color:var(--accent-2)}
@@ -332,15 +330,17 @@ body[data-focus="cs-education"] #skills [data-tags~="cs-education"],body[data-fo
 .skill-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
 .skill-tool{position:relative;z-index:0;display:flex;min-width:0;min-height:94px;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 6px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--muted);text-align:center;transition:border-color .2s,background .2s,color .2s}
 .skill-tool:hover,.skill-tool:focus-visible{z-index:4;border-color:var(--line-2);background:var(--surface-2);color:var(--text);outline:2px solid var(--accent);outline-offset:2px}
-.skill-mark{position:relative;display:grid;width:28px;height:28px;place-items:center;color:var(--accent)}
-.skill-mark.has-icon .skill-fallback{opacity:0}
+.logo-box{width:32px;height:32px;display:grid;place-items:center;flex:none;color:var(--accent)}
+.logo-box img,.logo-box svg{max-width:100%;max-height:100%;object-fit:contain;position:static}
+.logo-box.has-icon .skill-fallback{opacity:0}
+.skill-fallback,.skill-icon,.skill-svg-icon,.skill-icon-pair{grid-area:1/1}
 .skill-fallback{display:grid;place-items:center;transition:opacity .15s}
 .skill-fallback svg{width:28px;height:28px}
-.skill-icon{position:absolute;inset:0;width:28px;height:28px;object-fit:contain;filter:brightness(0) invert(1);opacity:0;transition:opacity .15s}
-.skill-svg-icon{width:28px;height:28px;object-fit:contain;color:#e6edf3}
+.skill-icon{position:static;width:32px;height:32px;filter:brightness(0) invert(1);opacity:0;transition:opacity .15s}
+.skill-svg-icon{width:32px;height:32px;color:#e6edf3}
 .skill-icon.is-loaded{opacity:1}
-.skill-icon-pair{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1px}
-.skill-icon-pair .skill-icon{position:static;width:14px;height:24px;opacity:0}
+.skill-icon-pair{display:flex;align-items:center;justify-content:center;gap:1px}
+.skill-icon-pair .skill-icon{width:14px;height:24px;opacity:0}
 .skill-icon-pair .skill-icon.is-loaded{opacity:1}
 .skill-name{font-size:11.5px;line-height:1.25;overflow-wrap:anywhere}
 .skill-tooltip{position:absolute;z-index:8;left:50%;bottom:calc(100% + 8px);width:max-content;max-width:min(230px,calc(100vw - 48px));padding:8px 11px;border:1px solid var(--line-2);border-radius:9px;background:var(--text);color:var(--bg);font:500 11px/1.4 var(--sans);text-align:left;opacity:0;visibility:hidden;transform:translate(calc(-50% + var(--tooltip-shift-x,0px)),4px);transition:opacity .16s,transform .16s,visibility .16s;pointer-events:none}
@@ -348,7 +348,7 @@ body[data-focus="cs-education"] #skills [data-tags~="cs-education"],body[data-fo
 .skill-practices{display:flex;flex-wrap:wrap;gap:8px}
 .skill-practice{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg-2);color:var(--muted);font-size:12px;transition:border-color .2s,background .2s,color .2s}
 .skill-practice:hover,.skill-practice:focus-visible{z-index:4;border-color:var(--line-2);background:var(--surface-2);color:var(--text);outline:2px solid var(--accent);outline-offset:2px}
-.skill-practice .skill-mark{width:18px;height:18px}
+.skill-practice .logo-box{width:18px;height:18px}
 .skill-practice .skill-fallback svg{width:17px;height:17px}
 .skill-practice-name{line-height:1.2}
 .skill-practice-tooltip{left:50%;transform:translate(calc(-50% + var(--tooltip-shift-x,0px)),4px)}
@@ -626,7 +626,7 @@ footer a:hover{color:var(--text)}
 </header>
 <div class="focus-pill" id="focus-pill" role="status" hidden>
   <span id="focus-pill-label"></span>
-  <button id="focus-pill-clear" type="button" aria-label="Clear research focus filter">×</button>
+  <button id="focus-pill-clear" type="button" aria-label="Clear research focus filter">✕</button>
 </div>
 <nav class="section-dots" id="section-dots" aria-label="Page sections">
   <a href="#about" data-nav-group="about" aria-label="About"><span>About</span></a>
@@ -649,17 +649,17 @@ footer a:hover{color:var(--text)}
       <div class="reveal">
         <span class="eyebrow">Computer Science · Cybersecurity</span>
         <h1>Building knowledge.<em>Securing the future.</em></h1>
-        <div class="role terminal" aria-label="Interactive terminal">
-          <div class="terminal-output" id="terminal-output">
+        <div class="role term" aria-label="Interactive terminal">
+          <div class="term-output" id="terminal-output">
             <div class="terminal-lines" id="terminal-lines" aria-hidden="true"></div>
-            <form class="terminal-form" id="terminal-form">
-              <label class="sr-only" for="terminal-input">Terminal command</label>
-              <span class="terminal-prompt" aria-hidden="true">&gt;</span>
-              <input class="terminal-input" id="terminal-input" type="text" placeholder="try: help" autocomplete="off" autocapitalize="off" spellcheck="false" aria-keyshortcuts="ArrowUp ArrowDown Enter">
-            </form>
           </div>
-          <span class="sr-only" id="terminal-announcer" aria-live="polite" aria-atomic="true"></span>
+          <form class="term-input-row" id="terminal-form">
+            <label class="sr-only" for="terminal-input">Terminal command</label>
+            <span class="terminal-prompt" aria-hidden="true">&gt;</span>
+            <input class="terminal-input" id="terminal-input" type="text" placeholder="try: help" autocomplete="off" autocapitalize="off" spellcheck="false" aria-keyshortcuts="ArrowUp ArrowDown Enter">
+          </form>
         </div>
+        <span class="sr-only" id="terminal-announcer" aria-live="polite" aria-atomic="true"></span>
         <p class="lead">Lecturer at the University of Sindh — teaching cybersecurity by building real labs.</p>
         <div class="cta">
           <a class="btn primary" href="mailto:Habibullah.nangraj@usindh.edu.pk">
@@ -850,6 +850,11 @@ footer a:hover{color:var(--text)}
         </div>
         <div class="tags"><span class="tag">FortiGate</span><span class="tag">Suricata</span><span class="tag">Splunk</span><span class="tag">Cowrie</span><span class="tag">Shuffle SOAR</span><span class="tag">Kali Linux</span></div>
         <div class="cta" style="margin-top:24px"><a class="btn" href="mailto:Habibullah.nangraj@usindh.edu.pk?subject=Purple%20Team%20Laboratory">Discuss this project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        <div class="simulation-console" id="simulation-console" role="log" aria-live="polite" aria-relevant="additions" aria-label="Simulated attack console output" tabindex="0">
+          <div class="sim-console-head">SIMULATION · NO NETWORK TRAFFIC GENERATED</div>
+          <div class="sim-console-empty">Ready — press ▶ Simulate attack</div>
+          <div class="sim-console-lines" id="simulation-console-lines"></div>
+        </div>
       </div>
       <div class="sim-column">
         <button class="btn sm simulate-btn" id="simulate-attack" type="button" aria-controls="simulation-console" aria-label="Run simulated attack sequence; no network traffic will be generated">▶ Simulate attack</button>
@@ -876,11 +881,6 @@ footer a:hover{color:var(--text)}
             <span class="sn" aria-hidden="true">05</span><div><b>Automated response</b><small>Shuffle SOAR → firewall block</small></div><em>RESPOND</em>
             <span class="stage-tooltip" aria-hidden="true">Triggers a simulated defensive block.</span>
           </div>
-        </div>
-        <div class="simulation-console" id="simulation-console" role="log" aria-live="polite" aria-relevant="additions" aria-label="Simulated attack console output" tabindex="0">
-          <div class="sim-console-head">SIMULATION · NO NETWORK TRAFFIC GENERATED</div>
-          <div class="sim-console-empty">Ready — press ▶ Simulate attack</div>
-          <div class="sim-console-lines" id="simulation-console-lines"></div>
         </div>
       </div>
     </article>

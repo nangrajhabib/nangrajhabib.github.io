@@ -139,6 +139,32 @@ const lineSvg = name => {
 };
 
 const addSimpleIcon = (slug, mark, loaded, name) => {
+  if (name === 'Splunk') {
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const tile = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    const glyph = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    icon.classList.add('skill-svg-icon');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('fill', 'none');
+    icon.setAttribute('aria-hidden', 'true');
+    tile.setAttribute('x', '1');
+    tile.setAttribute('y', '1');
+    tile.setAttribute('width', '22');
+    tile.setAttribute('height', '22');
+    tile.setAttribute('rx', '5');
+    tile.setAttribute('fill', 'currentColor');
+    glyph.setAttribute('d', 'M9 7l6 5-6 5');
+    glyph.setAttribute('fill', 'none');
+    glyph.setAttribute('stroke', 'var(--bg)');
+    glyph.setAttribute('stroke-width', '2.5');
+    glyph.setAttribute('stroke-linecap', 'round');
+    glyph.setAttribute('stroke-linejoin', 'round');
+    icon.append(tile, glyph);
+    mark.append(icon);
+    mark.classList.add('has-icon');
+    return;
+  }
+
   if (simpleIconPaths[name]) {
     const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -184,7 +210,7 @@ const renderSkill = (name, container, category) => {
   tile.setAttribute('aria-describedby', `skill-usage-${idFor(name)}`);
 
   const mark = document.createElement('span');
-  mark.className = 'skill-mark';
+  mark.className = 'logo-box';
   mark.setAttribute('aria-hidden', 'true');
   const fallback = document.createElement('span');
   fallback.className = 'skill-fallback';
@@ -252,6 +278,16 @@ const simulationDot = required('.simulation-dot');
 const simulationConsole = required('#simulation-console');
 const simulationLines = required('#simulation-console-lines');
 const simulationEmpty = required('.sim-console-empty');
+const projectCopy = required('#projects .project > div:first-child');
+const simColumn = required('.sim-column');
+
+const positionSimulationConsole = () => {
+  const destination = window.matchMedia('(max-width: 980px)').matches ? simColumn : projectCopy;
+  if (simulationConsole.parentElement !== destination) destination.append(simulationConsole);
+};
+
+positionSimulationConsole();
+window.addEventListener('resize', positionSimulationConsole, {passive: true});
 
 if (stages.length !== 5) throw new Error(`Expected five simulation stages; found ${stages.length}.`);
 
@@ -310,10 +346,6 @@ simulateButton.addEventListener('click', async () => {
   const startLine = document.createElement('div');
   startLine.textContent = 'Simulation started — no network traffic generated.';
   simulationLines.append(startLine);
-  const pipelineRect = pipeline.getBoundingClientRect();
-  if (pipelineRect.top < 0 || pipelineRect.bottom > window.innerHeight) {
-    pipeline.scrollIntoView({behavior: reducedMotion ? 'auto' : 'smooth', block: 'center'});
-  }
 
   const startedAt = performance.now();
   for (const event of simulationEvents) {
