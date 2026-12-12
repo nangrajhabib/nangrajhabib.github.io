@@ -164,12 +164,16 @@ section{padding:104px 0;position:relative}
 .status span{font-size:12.5px;color:var(--muted)}
 .affil{display:flex;justify-content:space-between;margin-top:12px;font:500 11.5px var(--mono);color:var(--dim);letter-spacing:.04em}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
-.stat{padding:26px 24px;border-right:1px solid var(--line)}
-.stat:last-child{border-right:0}
-.stat b{display:block;font:600 36px/1 var(--sans);letter-spacing:-.03em}
-.stat b sup{font-size:.5em;color:var(--accent);margin-left:2px}
-.stat span{display:block;margin-top:8px;font-size:13.5px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:64px;padding:10px;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(12px)}
+.stat{position:relative;min-width:0;padding:24px 22px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,var(--surface-2),var(--surface));overflow:hidden;transition:transform .25s,border-color .25s,background .25s}
+.stat::after{content:"";position:absolute;width:90px;height:90px;right:-48px;bottom:-58px;border-radius:50%;background:var(--accent);filter:blur(30px);opacity:.08;pointer-events:none}
+.stat:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 38%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 8%,var(--surface-2)),var(--surface))}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stat b{display:block;font:700 38px/1 var(--sans);letter-spacing:-.04em}
+.stat b sup{font-size:.48em;color:var(--accent);margin-left:3px}
+.stat-mark{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:10px;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 18%,var(--line))}
+.stat-mark svg{width:17px;height:17px}
+.stat-label{display:block;margin-top:10px;font-size:13.5px;line-height:1.35;color:var(--muted)}
 
 /* about */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
@@ -278,6 +282,8 @@ section{padding:104px 0;position:relative}
 .lang b{font:600 30px/1 var(--sans);letter-spacing:-.03em;color:var(--accent)}
 .lang h3{font-size:15px;margin:12px 0 4px}
 .lang p{margin:0;font-size:13px;color:var(--dim)}
+.lang-issuer{display:flex;align-items:center;gap:10px}
+.lang-logo{width:38px;height:38px;object-fit:contain;flex:none;padding:5px;border-radius:10px;background:#fff;border:1px solid rgba(148,197,255,.14)}
 .meter{height:4px;border-radius:4px;background:var(--surface-2);margin-top:16px;overflow:hidden}
 .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:4px}
 
@@ -520,10 +526,22 @@ footer a:hover{color:var(--text)}
     </div>
 
     <div class="stats reveal" role="list">
-      <div class="stat" role="listitem"><b data-count="7">7<sup>+</sup></b><span>Years of university teaching</span></div>
-      <div class="stat" role="listitem"><b data-count="54">54</b><span>Final-year students supervised</span></div>
-      <div class="stat" role="listitem"><b data-count="10">10<sup>+</sup></b><span>Security specializations completed</span></div>
-      <div class="stat" role="listitem"><b>MPhil</b><span>Computer Science, HEC-funded research</span></div>
+      <div class="stat" role="listitem">
+        <div class="stat-top"><b data-count="7">7<sup>+</sup></b><span class="stat-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V8l8-4 8 4v11"/><path d="M8 11v5m4-7v7m4-5v5M3 19h18"/></svg></span></div>
+        <span class="stat-label">Years of university teaching</span>
+      </div>
+      <div class="stat" role="listitem">
+        <div class="stat-top"><b data-count="54">54</b><span class="stat-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></div>
+        <span class="stat-label">Final-year students supervised</span>
+      </div>
+      <div class="stat" role="listitem">
+        <div class="stat-top"><b data-count="10">10<sup>+</sup></b><span class="stat-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span></div>
+        <span class="stat-label">Security specializations completed</span>
+      </div>
+      <div class="stat" role="listitem">
+        <div class="stat-top"><b>MPhil</b><span class="stat-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span></div>
+        <span class="stat-label">Computer Science, HEC-funded research</span>
+      </div>
     </div>
   </div>
 </section>
@@ -786,8 +804,8 @@ footer a:hover{color:var(--text)}
       <div><span class="eyebrow">Language qualifications</span><h2 style="font-size:clamp(24px,3vw,32px)">English &amp; <em>IELTS</em></h2></div>
     </div>
     <div class="langs">
-      <div class="card lang reveal"><b>B2.1</b><h3>English Upper Intermediate</h3><p>Università di Napoli Federico II</p><div class="meter"><i style="width:72%"></i></div></div>
-      <div class="card lang reveal"><b>B1</b><h3>English Intermediate Specialization</h3><p>Università di Napoli Federico II · 2025</p><div class="meter"><i style="width:56%"></i></div></div>
+      <div class="card lang reveal"><b>B2.1</b><h3>English Upper Intermediate</h3><div class="lang-issuer"><img class="lang-logo" src="federico-ii-logo.png" alt="Università di Napoli Federico II logo" width="38" height="38"><p>Università di Napoli Federico II</p></div><div class="meter"><i style="width:72%"></i></div></div>
+      <div class="card lang reveal"><b>B1</b><h3>English Intermediate Specialization</h3><div class="lang-issuer"><img class="lang-logo" src="federico-ii-logo.png" alt="Università di Napoli Federico II logo" width="38" height="38"><p>Università di Napoli Federico II · 2025</p></div><div class="meter"><i style="width:56%"></i></div></div>
       <div class="card lang reveal"><b>IELTS</b><h3>IELTS Preparation Specialization</h3><p>IELTS preparation qualification</p><div class="meter"><i style="width:64%"></i></div></div>
     </div>
   </div>
@@ -798,7 +816,6 @@ footer a:hover{color:var(--text)}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="eyebrow">Open data</span><h2>Research <em>datasets</em></h2></div>
-      <p>Ranked by citations across 14,301 IEEE Xplore papers (2020–2026). Citation totals are counted for papers that name each dataset in the title, abstract or author keywords; 2026 results run through 10 December.</p>
     </div>
     <div class="ds-grid" id="ds-grid"></div>
   </div>
