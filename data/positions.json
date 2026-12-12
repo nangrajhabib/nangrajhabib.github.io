@@ -1,13 +1,116 @@
 {
- "updated": "2026-12-11T19:16:54Z",
+ "updated": "2026-12-12T11:20:28Z",
  "sources": [
   {
    "source": "University of Nottingham",
    "ok": true,
    "count": 1
+  },
+  {
+   "source": "University of Bath",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "source": "University of Surrey",
+   "ok": true,
+   "count": 4
+  },
+  {
+   "source": "Aston University",
+   "ok": true,
+   "count": 0
   }
  ],
  "positions": [
+  {
+   "id": "universityofsu-055826",
+   "title": "Research Fellow A / B in Advanced Signal Processing for Future Communications Systems",
+   "reference": "055826",
+   "institution": "University of Surrey",
+   "country": "United Kingdom",
+   "type": "Research / Postdoc",
+   "category": "Research &amp; Teaching",
+   "posted": "2026-11-13",
+   "deadline": "2026-12-21",
+   "summary": "The University of Surrey is a global community of ideas and people, dedicated to life-changing education and research. We are ambitious and have a bold vision of what we want to achieve - shaping ourselves into one of the best universities in the world, which we are achieving through the talents and endeavour of every employee. Our culture empowers people to achieve this aim and to collectively, and individually,…",
+   "eligibility": "The Institute for Communication Systems (ICS) home of the 5G and 6G Innovation Centre (5GIC/6GIC) is looking to recruit a Research Fellow in Advanced Signal Processing for Future Communications Systems. The successful candidate will be part of the Wireless Systems Lab group and will have the opportunity to work very close with our industrial partners as well as with academic partners all over the world. The research will focus on the design, analysis and evaluation of advanced transceiver processing algorithms. Topics include MIMO, non-orthogonal multiple access (NOMA), low-complexity non-linear detection, channel coding, and PHY design for non-terrestrial networks (NTN). The role combines…",
+   "how_to_apply": "How to apply To apply, please submit your application with a CV and Cover Letter explaining how you meet the selection criteria outlined in the person specification.",
+   "apply_url": "https://jobs.surrey.ac.uk/rss/click.aspx?ref=055826",
+   "contacts": [
+    {
+     "name": "",
+     "email": "k.nikitopoulos@surrey.ac.uk"
+    }
+   ]
+  },
+  {
+   "id": "universityofsu-055726",
+   "title": "Research Fellow A / B in Neuromorphic and Quantum-Inspired Computing: Foundations and Applications in Wireless Communications",
+   "reference": "055726",
+   "institution": "University of Surrey",
+   "country": "United Kingdom",
+   "type": "Research / Postdoc",
+   "category": "Research &amp; Teaching",
+   "posted": "2026-11-13",
+   "deadline": "2026-12-21",
+   "summary": "The University of Surrey is a global community of ideas and people, dedicated to life-changing education and research. We are ambitious and have a bold vision of what we want to achieve - shaping ourselves into one of the best universities in the world, which we are achieving through the talents and endeavour of every employee. Our culture empowers people to achieve this aim and to collectively, and individually,…",
+   "eligibility": "The Institute for Communication Systems (ICS) home of the 5G and 6G Innovation Centre (5GIC/6GIC) is looking to recruit a Research Fellow in Neuromorphic and Quantum-Inspired Computing: Foundations and Applications in Wireless Communications. The successful candidate will be part of the Wireless Systems Lab group and will have the opportunity to work very close with our industrial partners as well as with academic partners all over the world. The post is part of a major EU-funded 6G research project in which the University of Surrey leads the work on cross-layer co-design of RAN workloads for emerging-computing accelerators. The project investigates how next-generation radio access networks…",
+   "how_to_apply": "How to apply To apply, please submit your application with a CV and Cover Letter explaining how you meet the selection criteria outlined in the person specification.",
+   "apply_url": "https://jobs.surrey.ac.uk/rss/click.aspx?ref=055726",
+   "contacts": [
+    {
+     "name": "",
+     "email": "k.nikitopoulos@surrey.ac.uk"
+    }
+   ]
+  },
+  {
+   "id": "universityofsu-058826",
+   "title": "Research Fellow in Semiconductor Devices for Physical Credentials",
+   "reference": "058826",
+   "institution": "University of Surrey",
+   "country": "United Kingdom",
+   "type": "Research / Postdoc",
+   "category": "Research &amp; Teaching",
+   "posted": "2026-12-01",
+   "deadline": "2027-01-03",
+   "summary": "The Role We seek a full-time Research Fellow in Semiconductor Devices for Trusted Visual Sensing to work on CREDENCE: Physical Credentials for Digital Provenance, an ARIA-funded project led by Prof John Collomosse, with Dr Radu Sporea leading the semiconductor device hardware activity. The role is for up to12 months, with an anticipated start in January 2027. In this role, the researcher will undertake experimental…",
+   "eligibility": "Special Requirements The role is primarily experimental and will involve laboratory-based semiconductor and sensor characterisation, data acquisition and analysis. Appropriate health and safety training will be required for laboratory work. The University of Surrey is a research-intensive university based in Guildford. The Advanced Technology Institute is a multidisciplinary research environment spanning nanotechnology, energy, and large-area electronics, with specialist facilities supporting device fabrication and characterisation. The University is committed to equality, diversity, and inclusion. Research staff are supported in their career development through mentoring, training, and a…",
+   "how_to_apply": "How to Apply Please submit a CV and cover letter with your application via the University of Surrey website. For further enquiries, contact Dr Radu Sporea, r.a.sporea@surrey.ac.uk The University of Surrey reserves the right to close this vacancy early or extend based on Volume and Calibre of applications.",
+   "apply_url": "https://jobs.surrey.ac.uk/rss/click.aspx?ref=058826",
+   "contacts": [
+    {
+     "name": "Dr Radu Sporea",
+     "email": "r.a.sporea@surrey.ac.uk"
+    }
+   ]
+  },
+  {
+   "id": "universityofsu-058426",
+   "title": "Research Fellow in Applied Cryptography and Trusted Computing",
+   "reference": "058426",
+   "institution": "University of Surrey",
+   "country": "United Kingdom",
+   "type": "Research / Postdoc",
+   "category": "Research &amp; Teaching",
+   "posted": "2026-11-30",
+   "deadline": "2027-01-04",
+   "summary": "The Computer Science Research Centre at the University of Surrey is seeking to recruit an outstanding research fellow in the field of applied cryptography and trusted computing for a full-time position. The role The post holder will be contributing to an EU-funded research project “Secure Wallets for Operational Reliability in Data-space Federation, Interoperability, Security & Zero-Knowledge PETs” (the project’s…",
+   "eligibility": "The position offers a platform for the research fellow to develop skills to become an independent researcher. The successful candidate will work under the direction of Professor Liqun Chen and Dr Nada El Kassem. The research fellow will also work with the other colleagues of the Surrey Centre for Cyber Security and collaborate with the other partners of the SWORDFISH project consortium. About you We are looking for applicants who demonstrate strong research and protocol design skills, have strong communication skills, and have enthusiasm for developing their own research ideas. Applicants should have knowledge and experience in the design of cryptographic protocols for trusted computing and…",
+   "how_to_apply": "How to apply To apply please submit your application with a CV and Cover Letter explaining how you meet the selection criteria outlined in the person specification.",
+   "apply_url": "https://jobs.surrey.ac.uk/rss/click.aspx?ref=058426",
+   "contacts": [
+    {
+     "name": "Professor Liqun Chen",
+     "email": "liqun.chen@surrey.ac.uk"
+    },
+    {
+     "name": "Professor Liqun Chen",
+     "email": "nada.elkassem@surrey.ac.uk"
+    }
+   ]
+  },
   {
    "id": "universityofno-SCI3076",
    "title": "PhD Studentship: EPSRC Doctoral Landscape Award",
@@ -20,7 +123,7 @@
    "deadline": "2027-01-06",
    "summary": "Applications are invited from Home and International students for several fully funded PhD studentships starting on 01/10/2027. Funded by the EPSRC Doctoral Landscape Award at the University of Nottingham, these studentships provide an opportunity to undertake ambitious, challenging and rewarding research in a vibrant academic environment. The topics for the studentships are open, but your research proposal should…",
    "eligibility": "Entry Requirements: Applicants are normally expected to have a 2:1 Bachelor or Master’s degree (or international equivalent) in a related discipline. Any offer will be subject to the University admissions requirements. An IELTS score of 6.5 (with 6.0 in each element) or another English Language qualification is also required for candidates who do not have English as a first language.",
-   "how_to_apply": "Application Process: Applications to be informally made direct to the division/supervisor first. Post interview, application to be made through the MyNottingham system stating the supervisor’s name and project title. Please check your eligibility against the entry requirements prior to proceeding. If you are interested in applying, please contact potential supervisors to discuss your research proposal. We require you to submit a CV, research proposal and transcripts from your previous study when you submit documents for the application. Do not submit your application via the My Nottingham platform without having confirmed support of a supervisor first.",
+   "how_to_apply": "Application Process: Applications to be informally made direct to the division/supervisor first. Post interview, application to be made through the MyNottingham system stating the supervisor’s name and project title. Please check your eligibility against the entry requirements prior to proceeding. If you are interested in applying, please contact potential supervisors to discuss your research proposal. If the supervisor wishes to support your application post interview, they will direct you to make an official application through the MyNottingham system. You will be required to state the name of your supervisor and the studentship reference number in your application. We require you to…",
    "apply_url": "https://jobs.nottingham.ac.uk/rss/click.aspx?ref=SCI3076",
    "contacts": []
   }
