@@ -19,16 +19,18 @@ const sectionAliases = {
   career: 'experience',
   careers: 'experience',
   experience: 'experience',
-  research: 'research',
+  research: 'research-interests',
+  'research interests': 'research-interests',
   project: 'projects',
   projects: 'projects',
   skills: 'skills',
-  certs: 'credentials',
-  certifications: 'credentials',
-  credentials: 'credentials',
+  certs: 'certifications',
+  certifications: 'certifications',
+  credentials: 'certifications',
   education: 'education',
   publication: 'publications',
   publications: 'publications',
+  languages: 'languages',
   datasets: 'datasets',
   teaching: 'teaching',
   opportunities: 'opportunities',
@@ -97,13 +99,19 @@ terminalForm.addEventListener('submit', async event => {
   historyIndex = terminalHistory.length;
 
   if (rawCommand.toLowerCase() === 'clear') {
-    terminalOutput.replaceChildren();
-    terminalOutput.hidden = true;
+    const hint = document.createElement('div');
+    hint.className = 'terminal-hint';
+    hint.append('Enter a command — try ');
+    const code = document.createElement('code');
+    code.textContent = 'help';
+    hint.append(code, '.');
+    terminalOutput.replaceChildren(hint);
+    terminalOutput.scrollTop = 0;
     terminalAnnouncer.textContent = 'Terminal cleared.';
     return;
   }
 
-  terminalOutput.hidden = false;
+  terminalOutput.querySelector('.terminal-hint')?.remove();
   addTerminalLine(`> ${rawCommand}`, 'terminal-command');
   const result = commandOutput(rawCommand);
   const response = result.lines.join('\n');

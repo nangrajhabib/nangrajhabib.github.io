@@ -95,11 +95,15 @@ img{max-width:100%;display:block}
 .links a{font-size:14px;color:var(--muted);padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
 .links a:hover{color:var(--text);background:var(--surface-2)}
 .links a.active{color:var(--text);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
+.links a:focus:not(:focus-visible){outline:none;box-shadow:none}
 .nav-actions{display:flex;align-items:center;gap:8px}
 .icon-btn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;transition:border-color .2s}
 .icon-btn:hover{border-color:var(--line-2)}
 .icon-btn svg{width:18px;height:18px}
 .menu-btn{display:none}
+.cmd-trigger{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:38px;padding:0 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);font:500 11px var(--mono);cursor:pointer}
+.cmd-trigger:hover{border-color:var(--line-2);color:var(--text)}
+.section-dots{display:none}
 @media (min-width:1024px) and (max-width:1180px){
   .nav .wrap{gap:10px}
   .brand{gap:8px;font-size:13px}
@@ -113,6 +117,22 @@ img{max-width:100%;display:block}
   .links.open{transform:none}
   .links a{padding:12px 14px;border-radius:10px}
   .menu-btn{display:grid}
+}
+@media (max-width:680px){
+  .nav .wrap{gap:8px}
+  .nav-actions{gap:4px}
+  .brand{gap:8px;font-size:13px}
+  .brand small{max-width:118px;font-size:9.5px;line-height:1.2}
+  .brand-photo{width:32px;height:32px}
+  .cmd-trigger{min-width:40px;padding:0 7px}
+}
+@media (min-width:1200px){
+  .section-dots{position:fixed;z-index:40;top:50%;right:18px;display:flex;flex-direction:column;gap:14px;transform:translateY(-50%)}
+  .section-dots a{position:relative;display:grid;width:14px;height:14px;place-items:center;border-radius:50%;color:var(--muted)}
+  .section-dots a::before{content:"";width:7px;height:7px;border:1px solid var(--dim);border-radius:50%;background:var(--bg);transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+  .section-dots a:hover::before,.section-dots a:focus-visible::before,.section-dots a.active::before{transform:scale(1.25);border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px var(--glow)}
+  .section-dots span{position:absolute;right:calc(100% + 10px);padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--text);font:500 11px var(--sans);white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
+  .section-dots a:hover span,.section-dots a:focus-visible span{opacity:1;visibility:visible}
 }
 
 /* buttons */
@@ -130,7 +150,7 @@ h2{font:600 clamp(30px,4vw,44px)/1.1 var(--sans);letter-spacing:-.03em;margin-to
 h2 em,h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent);letter-spacing:-.01em}
 .lead{color:var(--muted);font-size:17px;max-width:62ch}
 
-section{padding-block:clamp(56px,8vw,96px);position:relative}
+section{padding-block:clamp(56px,7vw,88px);position:relative}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
 .sec-head p{margin:0;max-width:44ch;color:var(--muted)}
 
@@ -140,21 +160,19 @@ section{padding-block:clamp(56px,8vw,96px);position:relative}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 
 /* hero */
-.hero{padding:38px 0 42px}
 .hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center}
 .hero h1{font:700 clamp(40px,5.8vw,70px)/1.02 var(--sans);letter-spacing:-.045em;margin:18px 0}
 .hero h1 em{display:block;font-size:.98em}
 .role{font:500 15px var(--mono);color:var(--muted);margin-bottom:18px;min-height:24px}
 .role b{color:var(--text);font-weight:500}
-.caret{display:inline-block;width:8px;height:18px;background:var(--accent);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
 .terminal{max-width:620px}
 .terminal-form{display:flex;align-items:center;gap:8px;min-width:0}
 .terminal-prompt{color:var(--accent);flex:none}
 .terminal-input{flex:1;min-width:0;padding:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;caret-color:var(--accent)}
 .terminal-input::placeholder{color:var(--dim);opacity:1}
-.terminal-output{max-height:8.7em;overflow:auto;margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);color:var(--muted);font:400 12px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:var(--line-2) transparent}
-.terminal-output[hidden]{display:none}
+.terminal-output{height:120px;overflow:auto;margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);color:var(--muted);font:400 12px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:var(--line-2) transparent}
+.terminal-hint{color:var(--dim)}
+.terminal-output .terminal-hint code{color:var(--accent);font:inherit}
 .terminal-command{color:var(--accent)}
 .terminal-response{color:var(--muted)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
@@ -234,16 +252,23 @@ section{padding-block:clamp(56px,8vw,96px);position:relative}
 .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .r-card{padding:26px 22px;position:relative;overflow:hidden}
 .r-card:hover{transform:translateY(-4px)}
+.r-card[role="button"]{width:100%;font:inherit;text-align:left;color:inherit;cursor:pointer}
+.r-card[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 4px var(--glow)}
 .r-card .num{font:500 12px var(--mono);color:var(--dim)}
 .r-card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin:18px 0 20px;
   background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,transparent),transparent);border:1px solid var(--line);color:var(--accent)}
 .r-card .ic svg{width:22px;height:22px}
 .r-card h3{font-size:18px;margin-bottom:8px}
 .r-card p{margin:0;color:var(--muted);font-size:14.5px}
+body[data-focus] #skills [data-tags],body[data-focus] #certifications [data-tags],body[data-focus] #projects [data-tags],body[data-focus] #teaching .fyp[data-tags]{opacity:.4;transition:opacity .2s,box-shadow .2s,outline-color .2s}
+body[data-focus="cybersecurity"] #skills [data-tags~="cybersecurity"],body[data-focus="cybersecurity"] #certifications [data-tags~="cybersecurity"],body[data-focus="cybersecurity"] #projects [data-tags~="cybersecurity"],body[data-focus="cybersecurity"] #teaching .fyp[data-tags~="cybersecurity"],
+body[data-focus="data-science"] #skills [data-tags~="data-science"],body[data-focus="data-science"] #certifications [data-tags~="data-science"],body[data-focus="data-science"] #projects [data-tags~="data-science"],body[data-focus="data-science"] #teaching .fyp[data-tags~="data-science"],
+body[data-focus="artificial-intelligence"] #skills [data-tags~="artificial-intelligence"],body[data-focus="artificial-intelligence"] #certifications [data-tags~="artificial-intelligence"],body[data-focus="artificial-intelligence"] #projects [data-tags~="artificial-intelligence"],body[data-focus="artificial-intelligence"] #teaching .fyp[data-tags~="artificial-intelligence"],
+body[data-focus="cs-education"] #skills [data-tags~="cs-education"],body[data-focus="cs-education"] #certifications [data-tags~="cs-education"],body[data-focus="cs-education"] #projects [data-tags~="cs-education"],body[data-focus="cs-education"] #teaching .fyp[data-tags~="cs-education"]{opacity:1;outline:2px solid var(--accent);outline-offset:3px;box-shadow:0 0 0 6px var(--glow)}
 
 /* project */
 .project{padding:36px;display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;overflow:hidden;position:relative}
-.project::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(var(--glow),transparent 70%);pointer-events:none}
+.project::after{content:"";position:absolute;right:0;top:-120px;width:min(360px,40%);height:360px;border-radius:50%;background:radial-gradient(var(--glow),transparent 70%);pointer-events:none}
 .award{display:inline-flex;gap:8px;align-items:center;font:600 12px var(--sans);color:var(--gold);padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);background:color-mix(in srgb,var(--gold) 10%,transparent)}
 .award svg{width:14px;height:14px}
 .project h3{font-size:clamp(24px,3vw,32px);margin:16px 0 12px;letter-spacing:-.03em}
@@ -266,24 +291,27 @@ section{padding-block:clamp(56px,8vw,96px);position:relative}
 .stage small{font-size:11.5px;color:var(--dim)}
 .stage em{font-style:normal;font-size:11px;padding:3px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
 .sim-column{min-width:0}
-.simulate-btn{margin-bottom:12px}
+.simulate-btn{min-width:176px;margin-bottom:12px}
 .pipeline{overflow:visible}
 .stage{z-index:0}
 .stage.is-active{z-index:1;border-color:color-mix(in srgb,var(--accent) 50%,transparent);box-shadow:0 0 0 4px var(--glow)}
-.stage:hover,.stage:focus{z-index:5}
+.stage:hover,.stage:focus-visible{z-index:5}
 .stage.is-active .sn,.stage.is-active em{background:var(--accent);color:#04231f}
 .stage:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .stage-tooltip{position:absolute;z-index:5;right:8px;bottom:calc(100% + 8px);max-width:min(260px,calc(100vw - 80px));padding:8px 11px;border:1px solid var(--line-2);border-radius:9px;background:var(--text);color:var(--bg);font:500 11px/1.4 var(--sans);letter-spacing:0;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .16s,transform .16s,visibility .16s;pointer-events:none}
-.stage:hover .stage-tooltip,.stage:focus .stage-tooltip{opacity:1;visibility:visible;transform:none}
+.stage:hover .stage-tooltip,.stage:focus-visible .stage-tooltip{opacity:1;visibility:visible;transform:none}
+.pipeline.tooltips-hidden .stage-tooltip{opacity:0!important;visibility:hidden!important}
 .simulation-dot{position:absolute;z-index:4;left:52px;top:0;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--glow),0 0 18px var(--accent);opacity:0;transform:translate(-50%,-50%);pointer-events:none}
 .pipeline.is-running .simulation-dot{opacity:1;transition:top .55s cubic-bezier(.2,.8,.2,1),opacity .2s}
 .pipeline.is-complete .simulation-dot{opacity:0;transition:opacity .3s .25s}
-.simulation-console{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--muted);font:400 11px/1.55 var(--mono);overflow:auto}
+.simulation-console{height:150px;flex:none;margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--muted);font:400 11px/1.55 var(--mono);overflow:auto;scrollbar-color:var(--line-2) transparent}
 .simulation-console[hidden]{display:none}
 .sim-console-head{margin-bottom:7px;color:var(--accent);font-size:10px;letter-spacing:.08em}
 .sim-console-lines{display:grid;gap:3px}
 .sim-console-lines div{overflow-wrap:anywhere}
 .sim-console-lines div:last-child{color:var(--accent-2)}
+.sim-console-empty{color:var(--dim)}
+.simulation-console.has-output .sim-console-empty{display:none}
 
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
@@ -294,13 +322,26 @@ section{padding-block:clamp(56px,8vw,96px);position:relative}
 .skill-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
 .skill-tool{position:relative;z-index:0;display:flex;min-width:0;min-height:94px;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 6px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--muted);text-align:center;transition:border-color .2s,background .2s,color .2s}
 .skill-tool:hover,.skill-tool:focus-visible{z-index:4;border-color:var(--line-2);background:var(--surface-2);color:var(--text);outline:2px solid var(--accent);outline-offset:2px}
-.skill-mark{position:relative;display:grid;width:34px;height:34px;place-items:center;color:var(--accent);font:700 11px var(--mono)}
-.skill-mark.has-icon{color:transparent}
+.skill-mark{position:relative;display:grid;width:34px;height:34px;place-items:center;color:var(--accent)}
+.skill-mark.has-icon .skill-fallback{opacity:0}
+.skill-fallback{display:grid;place-items:center;transition:opacity .15s}
+.skill-fallback svg{width:28px;height:28px}
 .skill-icon{position:absolute;inset:2px;width:30px;height:30px;object-fit:contain;filter:brightness(0) invert(1);opacity:0;transition:opacity .15s}
 .skill-icon.is-loaded{opacity:1}
+.skill-icon-pair{position:absolute;inset:2px;display:flex;align-items:center;justify-content:center;gap:1px}
+.skill-icon-pair .skill-icon{position:static;width:15px;height:25px;opacity:0}
+.skill-icon-pair .skill-icon.is-loaded{opacity:1}
 .skill-name{font-size:11.5px;line-height:1.25;overflow-wrap:anywhere}
 .skill-tooltip{position:absolute;z-index:8;left:50%;bottom:calc(100% + 8px);width:max-content;max-width:min(230px,calc(100vw - 48px));padding:8px 11px;border:1px solid var(--line-2);border-radius:9px;background:var(--text);color:var(--bg);font:500 11px/1.4 var(--sans);text-align:left;opacity:0;visibility:hidden;transform:translate(calc(-50% + var(--tooltip-shift-x,0px)),4px);transition:opacity .16s,transform .16s,visibility .16s;pointer-events:none}
-.skill-tool:hover .skill-tooltip,.skill-tool:focus .skill-tooltip{opacity:1;visibility:visible;transform:translate(calc(-50% + var(--tooltip-shift-x,0px)),0)}
+.skill-tool:hover .skill-tooltip,.skill-tool:focus-visible .skill-tooltip,.skill-practice:hover .skill-tooltip,.skill-practice:focus-visible .skill-tooltip{opacity:1;visibility:visible;transform:translate(calc(-50% + var(--tooltip-shift-x,0px)),0)}
+.skill-practices{display:flex;flex-wrap:wrap;gap:8px}
+.skill-practice{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg-2);color:var(--muted);font-size:12px;transition:border-color .2s,background .2s,color .2s}
+.skill-practice:hover,.skill-practice:focus-visible{z-index:4;border-color:var(--line-2);background:var(--surface-2);color:var(--text);outline:2px solid var(--accent);outline-offset:2px}
+.skill-practice .skill-mark{width:18px;height:18px}
+.skill-practice .skill-fallback svg{width:17px;height:17px}
+.skill-practice-name{line-height:1.2}
+.skill-practice-tooltip{left:50%;transform:translate(calc(-50% + var(--tooltip-shift-x,0px)),4px)}
+.skill-practice:hover .skill-practice-tooltip,.skill-practice:focus-visible .skill-practice-tooltip{transform:translate(calc(-50% + var(--tooltip-shift-x,0px)),0)}
 
 /* certs */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
@@ -328,7 +369,8 @@ section{padding-block:clamp(56px,8vw,96px);position:relative}
 .edu .badge{display:inline-block;margin-top:14px;font:600 12px var(--sans);color:var(--gold);padding:5px 10px;border-radius:8px;background:color-mix(in srgb,var(--gold) 10%,transparent)}
 
 .pubs{display:grid;gap:14px}
-.pub{display:grid;grid-template-columns:minmax(120px,.2fr) minmax(0,1fr) auto;gap:24px;padding:26px 28px;align-items:start}
+.pub{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:24px;padding:26px 28px;align-items:start}
+.pub-actions{display:flex;flex-direction:column;gap:8px;align-items:stretch}
 .pub .yr{font:600 28px/1 var(--sans);letter-spacing:-.03em;color:var(--dim);overflow-wrap:anywhere}
 .pub .kind{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .pub h3{font-size:18px;margin:8px 0 6px;line-height:1.35}
@@ -366,6 +408,22 @@ footer a:hover{color:var(--text)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:12px;background:var(--text);color:var(--bg);font-size:14px;font-weight:500;transition:.3s;z-index:80;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+.command-palette{position:fixed;inset:0;z-index:100;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:min(12vh,96px) 20px 20px;border:0;background:transparent;color:var(--text);overflow:auto}
+.command-palette::backdrop{background:rgba(3,8,16,.72);backdrop-filter:blur(8px)}
+.command-panel{width:min(640px,100%);margin:0 auto;border:1px solid var(--line-2);border-radius:18px;background:var(--surface);box-shadow:0 24px 80px rgba(0,0,0,.4);overflow:hidden}
+.command-search{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.command-search svg{width:19px;height:19px;flex:none;color:var(--accent)}
+.command-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:400 16px var(--sans)}
+.command-search kbd{flex:none;padding:4px 7px;border:1px solid var(--line);border-radius:6px;color:var(--dim);font:500 10px var(--mono)}
+.command-results{max-height:min(56vh,480px);overflow:auto;padding:8px}
+.command-option{display:grid;width:100%;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.command-option[aria-selected="true"],.command-option:hover{background:var(--surface-2)}
+.command-option b{font-size:14px;font-weight:500}
+.command-option small{grid-column:1;color:var(--dim);font-size:11.5px}
+.command-option .command-kind{grid-column:2;grid-row:1/3;color:var(--accent);font:500 10px var(--mono);text-transform:uppercase}
+.command-empty{margin:0;padding:24px 14px;text-align:center;color:var(--muted);font-size:13px}
+.command-hint{margin:0;padding:12px 18px;border-top:1px solid var(--line);color:var(--dim);font:400 10.5px var(--mono)}
+
 /* logos */
 .logo svg,.iss-logo svg{width:24px;height:24px}
 .cert .logo.brand{background:#fff;border-color:transparent}
@@ -374,9 +432,13 @@ footer a:hover{color:var(--text)}
 .mini{display:inline-flex;vertical-align:-2px;margin-right:4px}
 .mini svg{width:13px;height:13px}
 .issuers{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-.iss{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;font-weight:500;color:var(--muted)}
+.iss{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font:500 13.5px var(--sans);color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.iss:hover,.iss[aria-pressed="true"]{color:var(--text);border-color:var(--line-2);background:var(--surface-2)}
+.iss[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--accent)}
 .iss-logo{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#fff;font-size:10px;font-weight:700;color:#333}
 .iss-logo svg{width:18px;height:18px}
+.iss-neutral{background:var(--surface-2);color:var(--accent)}
+.cert.is-last-single{grid-column:1/-1}
 
 /* tabs + toolbars */
 .tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--line);background:var(--surface);margin-bottom:24px}
@@ -463,6 +525,7 @@ footer a:hover{color:var(--text)}
 .portal:hover{border-color:var(--accent)}
 .note{font-size:13px;color:var(--dim);margin-top:18px}
 .resources-empty{color:var(--dim)!important;font-size:13px!important}
+.dataset-toolbar{margin:0 0 16px}
 .dataset-filters{margin:0 0 18px}
 .ds-toggle-wrap{display:flex;justify-content:center;margin-top:18px}
 .ds-toggle-wrap[hidden]{display:none}
@@ -503,7 +566,6 @@ footer a:hover{color:var(--text)}
   .about-panel{min-height:0;padding:22px}
   .pub{grid-template-columns:1fr;gap:10px}
   .project,.contact{padding:26px}
-  .hero{padding:30px 0 34px}
   .stat b{font-size:28px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -530,17 +592,18 @@ footer a:hover{color:var(--text)}
       <span>Habibullah Nangraj<small>CS · CYBERSECURITY</small></span>
     </a>
     <nav class="links" id="links" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#research">Research</a>
-      <a href="#projects">Projects</a>
-      <a href="#credentials">Credentials</a>
-      <a href="#datasets">Datasets</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#opportunities">Opportunities</a>
-      <a href="#contact">Contact</a>
+      <a href="#about" data-nav-group="about">About</a>
+      <a href="#experience" data-nav-group="experience">Experience</a>
+      <a href="#research-interests" data-nav-group="research">Research</a>
+      <a href="#projects" data-nav-group="projects">Projects</a>
+      <a href="#certifications" data-nav-group="credentials">Credentials</a>
+      <a href="#datasets" data-nav-group="datasets">Datasets</a>
+      <a href="#teaching" data-nav-group="teaching">Teaching</a>
+      <a href="#opportunities" data-nav-group="opportunities">Opportunities</a>
+      <a href="#contact" data-nav-group="contact">Contact</a>
     </nav>
     <div class="nav-actions">
+      <button class="cmd-trigger" id="command-open" type="button" aria-label="Open command palette">⌘K</button>
       <button class="icon-btn" id="theme" aria-label="Toggle light and dark theme">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
@@ -550,6 +613,17 @@ footer a:hover{color:var(--text)}
     </div>
   </div>
 </header>
+<nav class="section-dots" id="section-dots" aria-label="Page sections">
+  <a href="#about" data-nav-group="about" aria-label="About"><span>About</span></a>
+  <a href="#experience" data-nav-group="experience" aria-label="Experience"><span>Experience</span></a>
+  <a href="#research-interests" data-nav-group="research" aria-label="Research"><span>Research</span></a>
+  <a href="#projects" data-nav-group="projects" aria-label="Projects"><span>Projects</span></a>
+  <a href="#certifications" data-nav-group="credentials" aria-label="Credentials"><span>Credentials</span></a>
+  <a href="#datasets" data-nav-group="datasets" aria-label="Datasets"><span>Datasets</span></a>
+  <a href="#teaching" data-nav-group="teaching" aria-label="Teaching"><span>Teaching</span></a>
+  <a href="#opportunities" data-nav-group="opportunities" aria-label="Opportunities"><span>Opportunities</span></a>
+  <a href="#contact" data-nav-group="contact" aria-label="Contact"><span>Contact</span></a>
+</nav>
 
 <main id="main">
 
@@ -561,12 +635,11 @@ footer a:hover{color:var(--text)}
         <span class="eyebrow">Computer Science · Cybersecurity</span>
         <h1>Building knowledge.<em>Securing the future.</em></h1>
         <div class="role terminal" aria-label="Interactive terminal">
-          <div class="terminal-output" id="terminal-output" aria-hidden="true" hidden></div>
+          <div class="terminal-output" id="terminal-output" aria-hidden="true"><div class="terminal-hint">Enter a command — try <code>help</code>.</div></div>
           <form class="terminal-form" id="terminal-form">
             <label class="sr-only" for="terminal-input">Terminal command</label>
             <span class="terminal-prompt" aria-hidden="true">&gt;</span>
             <input class="terminal-input" id="terminal-input" type="text" placeholder="try: help" autocomplete="off" autocapitalize="off" spellcheck="false" aria-keyshortcuts="ArrowUp ArrowDown Enter">
-            <span class="caret" aria-hidden="true"></span>
           </form>
           <span class="sr-only" id="terminal-announcer" aria-live="polite" aria-atomic="true"></span>
         </div>
@@ -717,25 +790,25 @@ footer a:hover{color:var(--text)}
 </section>
 
 <!-- RESEARCH -->
-<section id="research">
+<section id="research-interests">
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="eyebrow">Areas of focus</span><h2>Research <em>interests</em></h2></div>
       <p>Open to collaboration with researchers, institutions and industry partners in these areas.</p>
     </div>
     <div class="grid-4">
-      <div class="card r-card reveal"><span class="num">01</span>
+      <article class="card r-card reveal" role="button" tabindex="0" aria-pressed="false" data-focus="cybersecurity"><span class="num">01</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg></div>
-        <h3>Cybersecurity</h3><p>Protecting systems, networks and digital trust through applied security research and automation.</p></div>
-      <div class="card r-card reveal"><span class="num">02</span>
+        <h3>Cybersecurity</h3><p>Protecting systems, networks and digital trust through applied security research and automation.</p></article>
+      <article class="card r-card reveal" role="button" tabindex="0" aria-pressed="false" data-focus="data-science"><span class="num">02</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
-        <h3>Data Science</h3><p>Turning complex data into meaningful insights and evidence-based decisions.</p></div>
-      <div class="card r-card reveal"><span class="num">03</span>
+        <h3>Data Science</h3><p>Turning complex data into meaningful insights and evidence-based decisions.</p></article>
+      <article class="card r-card reveal" role="button" tabindex="0" aria-pressed="false" data-focus="artificial-intelligence"><span class="num">03</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
-        <h3>Artificial Intelligence</h3><p>Advancing practical, responsible and human-centred intelligent systems.</p></div>
-      <div class="card r-card reveal"><span class="num">04</span>
+        <h3>Artificial Intelligence</h3><p>Advancing practical, responsible and human-centred intelligent systems.</p></article>
+      <article class="card r-card reveal" role="button" tabindex="0" aria-pressed="false" data-focus="cs-education"><span class="num">04</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
-        <h3>CS Education</h3><p>Creating engaging approaches that prepare the next generation of technology professionals.</p></div>
+        <h3>CS Education</h3><p>Creating engaging approaches that prepare the next generation of technology professionals.</p></article>
     </div>
   </div>
 </section>
@@ -747,7 +820,7 @@ footer a:hover{color:var(--text)}
       <div><span class="eyebrow">Selected work</span><h2>Featured <em>project</em></h2></div>
       <p>A complete security operations pipeline — from first packet to automated containment.</p>
     </div>
-    <article class="card project reveal">
+    <article class="card project reveal" tabindex="-1" data-tags="cybersecurity data-science artificial-intelligence">
       <div>
         <span class="award"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 9.5 8.5 3 9l5 4.5L6.5 20 12 16.5 17.5 20 16 13.5 21 9l-6.5-.5z"/></svg>Award-winning · 3rd Position, 2026</span>
         <h3>End-to-End Purple Team Laboratory for Automated Threat Detection &amp; Response</h3>
@@ -763,6 +836,11 @@ footer a:hover{color:var(--text)}
       </div>
       <div class="sim-column">
         <button class="btn sm simulate-btn" id="simulate-attack" type="button" aria-controls="simulation-console" aria-label="Run simulated attack sequence; no network traffic will be generated">▶ Simulate attack</button>
+        <div class="simulation-console" id="simulation-console" role="log" aria-live="polite" aria-relevant="additions" aria-label="Simulated attack console output" tabindex="0">
+          <div class="sim-console-head">SIMULATION · NO NETWORK TRAFFIC GENERATED</div>
+          <div class="sim-console-empty">Ready. Run the demonstration to see the simulated event stream.</div>
+          <div class="sim-console-lines" id="simulation-console-lines"></div>
+        </div>
         <div class="pipeline" role="group" aria-labelledby="pipe-heading">
           <span class="simulation-dot" aria-hidden="true" hidden></span>
           <div class="pipe-title"><span id="pipe-heading">DETECTION → RESPONSE PIPELINE</span><i>● SIMULATED</i></div>
@@ -786,10 +864,6 @@ footer a:hover{color:var(--text)}
             <span class="sn" aria-hidden="true">05</span><div><b>Automated response</b><small>Shuffle SOAR → firewall block</small></div><em>RESPOND</em>
             <span class="stage-tooltip" aria-hidden="true">Triggers a simulated defensive block.</span>
           </div>
-        </div>
-        <div class="simulation-console" id="simulation-console" role="log" aria-live="polite" aria-relevant="additions" aria-label="Simulated attack console output" tabindex="0" hidden>
-          <div class="sim-console-head">SIMULATION · NO NETWORK TRAFFIC GENERATED</div>
-          <div class="sim-console-lines" id="simulation-console-lines"></div>
         </div>
       </div>
     </article>
@@ -817,38 +891,31 @@ footer a:hover{color:var(--text)}
 </section>
 
 <!-- CREDENTIALS -->
-<section id="credentials">
+<section id="certifications">
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="eyebrow">Professional development</span><h2>Certifications &amp; <em>specializations</em></h2></div>
       <a class="btn" href="https://www.credly.com/users/habibullah-nangraj" target="_blank" rel="noopener">Verify on Credly <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
-    <div class="issuers reveal" aria-label="Issuing organisations">
-      <span class="iss"><span class="iss-logo" data-t="ibm">IBM</span>IBM</span>
-      <span class="iss"><span class="iss-logo" data-t="ec">EC</span>EC-Council</span>
-      <span class="iss"><span class="iss-logo" data-i="isc2">ISC2</span>ISC2</span>
-      <span class="iss"><span class="iss-logo" data-i="packt">P</span>Packt</span>
-      <span class="iss"><span class="iss-logo" data-t="other">+</span>Other</span>
-    </div>
-    <div class="filters reveal" role="group" aria-label="Filter certifications">
-      <button aria-pressed="true" data-f="all">All</button>
-      <button aria-pressed="false" data-f="ibm">IBM</button>
-      <button aria-pressed="false" data-f="ec">EC-Council</button>
-      <button aria-pressed="false" data-f="isc2">ISC2</button>
-      <button aria-pressed="false" data-f="packt">Packt</button>
-      <button aria-pressed="false" data-f="other">Other</button>
+    <div class="issuers reveal" role="group" aria-label="Filter certifications by issuer">
+      <button class="iss" type="button" aria-pressed="true" data-f="all"><span class="iss-logo iss-neutral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="1.5" fill="currentColor"/><circle cx="15" cy="12" r="1.5" fill="currentColor"/><circle cx="10" cy="19" r="1.5" fill="currentColor"/></svg></span>All</button>
+      <button class="iss" type="button" aria-pressed="false" data-f="ibm"><span class="iss-logo" data-t="ibm" aria-hidden="true">IBM</span>IBM</button>
+      <button class="iss" type="button" aria-pressed="false" data-f="ec"><span class="iss-logo" data-t="ec" aria-hidden="true">EC</span>EC-Council</button>
+      <button class="iss" type="button" aria-pressed="false" data-f="isc2"><span class="iss-logo" data-i="isc2" aria-hidden="true">ISC2</span>ISC2</button>
+      <button class="iss" type="button" aria-pressed="false" data-f="packt"><span class="iss-logo" data-i="packt" aria-hidden="true">P</span>Packt</button>
+      <button class="iss" type="button" aria-pressed="false" data-f="other"><span class="iss-logo iss-neutral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.2 1.4 2.6.1 1.1 2.3 2.1 1.5-.6 2.6.6 2.6-2.1 1.5-1.1 2.3-2.6.1L12 19l-2.2-1.4-2.6-.1-1.1-2.3L4 13.7l.6-2.6L4 8.5l2.1-1.5 1.1-2.3 2.6-.1z"/><path d="m9 11 2 2 4-4"/></svg></span>Other</button>
     </div>
     <div class="certs" id="certs">
-      <div class="card cert featured reveal" data-g="other"><span class="logo" data-t="rtl">RTL</span><div><h3>Certified Cybersecurity Educator Professional (CCEP)</h3><p>Red Team Leaders · 2025</p></div></div>
-      <div class="card cert reveal" data-g="ibm"><span class="logo" data-t="ibm">IBM</span><div><h3>IBM Cybersecurity Analyst Professional Certificate</h3><p>IBM</p></div></div>
-      <div class="card cert reveal" data-g="ec"><span class="logo" data-t="ec">EC</span><div><h3>Information Security Analyst Professional Certificate</h3><p>EC-Council · 5 courses</p></div></div>
-      <div class="card cert reveal" data-g="ec"><span class="logo" data-t="ec">EC</span><div><h3>Cybersecurity Attack and Defense Fundamentals Specialization</h3><p>EC-Council · Ethical Hacking · Network Defense · Digital Forensics Essentials</p></div></div>
-      <div class="card cert reveal" data-g="isc2"><span class="logo" data-i="isc2">ISC2</span><div><h3>Certified in Cybersecurity Specialization</h3><p>ISC2 · 5 courses</p></div></div>
-      <div class="card cert reveal" data-g="packt"><span class="logo" data-i="packt">PKT</span><div><h3>CompTIA Security+ (SY0-701): The Total Course Specialization</h3><p>Packt · CompTIA exam track</p></div></div>
-      <div class="card cert reveal" data-g="packt"><span class="logo" data-i="packt">PKT</span><div><h3>CompTIA PenTest+ (PT0-002) Specialization</h3><p>Packt · CompTIA exam track</p></div></div>
-      <div class="card cert reveal" data-g="packt"><span class="logo" data-i="packt">PKT</span><div><h3>SIEM Splunk Hands-On Guide Specialization</h3><p>Packt</p></div></div>
-      <div class="card cert reveal" data-g="packt"><span class="logo" data-i="packt">PKT</span><div><h3>The Complete Ethical Hacking Bootcamp: Beginner to Advanced</h3><p>Packt</p></div></div>
-      <div class="card cert reveal" data-g="other"><span class="logo" data-t="lk">LK</span><div><h3>Ethical Hacking Specialization</h3><p>LearnKartS · 4 courses</p></div></div>
+      <div class="card cert featured reveal" tabindex="-1" data-tags="cybersecurity cs-education" data-g="other"><span class="logo" data-t="rtl">RTL</span><div><h3>Certified Cybersecurity Educator Professional (CCEP)</h3><p>Red Team Leaders · 2025</p></div></div>
+      <div class="card cert reveal" tabindex="-1" data-tags="cybersecurity" data-g="ibm"><span class="logo" data-t="ibm">IBM</span><div><h3>IBM Cybersecurity Analyst Professional Certificate</h3><p>IBM</p></div></div>
+      <div class="card cert reveal" tabindex="-1" data-tags="cybersecurity" data-g="ec"><span class="logo" data-t="ec">EC</span><div><h3>Information Security Analyst Professional Certificate</h3><p>EC-Council · 5 courses</p></div></div>
+      <div class="card cert reveal" tabindex="-1" data-tags="cybersecurity" data-g="ec"><span class="logo" data-t="ec">EC</span><div><h3>Cybersecurity Attack and Defense Fundamentals Specialization</h3><p>EC-Council · Ethical Hacking · Network Defense · Digital Forensics Essentials</p></div></div>
+      <div class="card cert reveal" tabindex="-1" data-tags="cybersecurity" data-g="isc2"><span class="logo" data-i="isc2">ISC2</span><div><h3>Certified in Cybersecurity Specialization</h3><p>ISC2 · 5 courses</p></div></div>
+      <div class="card cert reveal" tabindex="-1" data-tags="cybersecurity" data-g="packt"><span class="logo" data-i="packt">PKT</span><div><h3>CompTIA Security+ (SY0-701): The Total Course Specialization</h3><p>Packt · CompTIA exam track</p></div></div>
+      <div class="card cert reveal" tabindex="-1" data-tags="cybersecurity" data-g="packt"><span class="logo" data-i="packt">PKT</span><div><h3>CompTIA PenTest+ (PT0-002) Specialization</h3><p>Packt · CompTIA exam track</p></div></div>
+      <div class="card cert reveal" tabindex="-1" data-tags="cybersecurity" data-g="packt"><span class="logo" data-i="packt">PKT</span><div><h3>SIEM Splunk Hands-On Guide Specialization</h3><p>Packt</p></div></div>
+      <div class="card cert reveal" tabindex="-1" data-tags="cybersecurity" data-g="packt"><span class="logo" data-i="packt">PKT</span><div><h3>The Complete Ethical Hacking Bootcamp: Beginner to Advanced</h3><p>Packt</p></div></div>
+      <div class="card cert reveal" tabindex="-1" data-tags="cybersecurity" data-g="other"><span class="logo" data-t="lk">LK</span><div><h3>Ethical Hacking Specialization</h3><p>LearnKartS · 4 courses</p></div></div>
     </div>
     <div class="card training reveal">
       <div class="training-head"><h3>Additional training</h3><span class="tag">Continuous learning</span></div>
@@ -892,7 +959,7 @@ footer a:hover{color:var(--text)}
       <div><span class="eyebrow">Recognition &amp; research</span><h2>Publications &amp; <em>awards</em></h2></div>
     </div>
     <div class="pubs">
-      <article class="card pub reveal">
+      <article class="card pub reveal" tabindex="-1">
         <span class="yr">M.Phil.</span>
         <div>
           <span class="kind">Thesis · Software engineering</span>
@@ -902,7 +969,7 @@ footer a:hover{color:var(--text)}
         </div>
         <span class="award" style="align-self:center">M.Phil.</span>
       </article>
-      <article class="card pub reveal">
+      <article class="card pub reveal" tabindex="-1">
         <span class="yr">2026</span>
         <div>
           <span class="kind">Award · Scientific abstract presentation</span>
@@ -912,17 +979,25 @@ footer a:hover{color:var(--text)}
         </div>
         <span class="award" style="align-self:center"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 9.5 8.5 3 9l5 4.5L6.5 20 12 16.5 17.5 20 16 13.5 21 9l-6.5-.5z"/></svg>Award</span>
       </article>
-      <article class="card pub reveal">
+      <article class="card pub reveal" tabindex="-1">
         <span class="yr">2022</span>
         <div>
           <span class="kind">Publication · Conference paper</span>
           <h3>Exploring and Assessing the Trivial Compiler Equivalence</h3>
           <p>H. Nangraj and G. Laghari, <em>ICETIET</em> 2022.</p>
         </div>
-        <button class="small-btn" data-cite="H. Nangraj and G. Laghari, &quot;Exploring and Assessing the Trivial Compiler Equivalence,&quot; ICETIET, 2022.">Copy citation</button>
+        <div class="pub-actions">
+          <button class="small-btn" data-cite="H. Nangraj and G. Laghari, &quot;Exploring and Assessing the Trivial Compiler Equivalence,&quot; ICETIET, 2022.">Copy citation</button>
+          <button class="small-btn" data-bibtex="@inproceedings{nangraj2022compiler,&#10;  author = {Nangraj, Habibullah and Laghari, Gulsher},&#10;  title = {Exploring and Assessing the Trivial Compiler Equivalence},&#10;  booktitle = {ICETIET},&#10;  year = {2022}&#10;}">Copy BibTeX</button>
+        </div>
       </article>
     </div>
+  </div>
+</section>
 
+<!-- LANGUAGES -->
+<section id="languages">
+  <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="eyebrow">LANGUAGE</span><h2>Language <em>courses</em></h2></div>
     </div>
@@ -939,6 +1014,12 @@ footer a:hover{color:var(--text)}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="eyebrow">Open data</span><h2>Research <em>datasets</em></h2></div>
+    </div>
+    <div class="toolbar dataset-toolbar reveal">
+      <input type="search" id="ds-q" placeholder="Search datasets, source or category" aria-label="Search datasets">
+      <label class="sr-only" for="ds-sort">Sort datasets</label>
+      <select id="ds-sort" aria-label="Sort datasets"><option value="citations">Most citations</option><option value="year">Newest year</option><option value="name">Name A–Z</option></select>
+      <span class="count" id="ds-count" aria-live="polite"></span>
     </div>
     <div class="filters dataset-filters reveal" id="dataset-filters" role="group" aria-label="Filter datasets by category"></div>
     <div class="ds-grid" id="ds-grid"></div>
@@ -974,35 +1055,6 @@ footer a:hover{color:var(--text)}
   </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="wrap">
-    <div class="contact reveal">
-      <div class="contact-grid">
-        <div>
-          <span class="eyebrow">Let’s connect</span>
-          <h2 style="margin-top:16px">Have an idea or a <em>research opportunity?</em></h2>
-          <p class="lead" style="margin-top:18px">I welcome conversations about research collaboration, guest lectures, security training and student supervision.</p>
-        </div>
-        <div class="c-links">
-          <button class="c-link copy" data-copy="Habibullah.nangraj@usindh.edu.pk" aria-label="Copy email address">
-            <span><small>Email · click to copy</small><b>Habibullah.nangraj@usindh.edu.pk</b></span>
-            <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span>
-          </button>
-          <a class="c-link" href="https://www.linkedin.com/in/habibullah-nangraj-1782b49b/" target="_blank" rel="noopener">
-            <span><small>Professional network</small><b>LinkedIn</b></span>
-            <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-          </a>
-          <a class="c-link" href="https://www.credly.com/users/habibullah-nangraj" target="_blank" rel="noopener">
-            <span><small>Verified credentials</small><b>Credly</b></span>
-            <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- OPPORTUNITIES -->
 <section id="opportunities">
   <div class="wrap">
@@ -1029,6 +1081,36 @@ footer a:hover{color:var(--text)}
     </div>
   </div>
 </section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="contact-grid">
+        <div>
+          <span class="eyebrow">Let’s connect</span>
+          <h2 style="margin-top:16px">Have an idea or a <em>research opportunity?</em></h2>
+          <p class="lead" style="margin-top:18px">I welcome conversations about research collaboration, guest lectures, security training and student supervision.</p>
+        </div>
+        <div class="c-links">
+          <button class="c-link copy" data-copy="Habibullah.nangraj@usindh.edu.pk" aria-label="Copy email address">
+            <span><small>Email · click to copy</small><b>Habibullah.nangraj@usindh.edu.pk</b></span>
+            <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span>
+          </button>
+          <a class="c-link" href="https://www.linkedin.com/in/habibullah-nangraj-1782b49b/" target="_blank" rel="noopener">
+            <span><small>Professional network</small><b>LinkedIn</b></span>
+            <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </a>
+          <a class="c-link" href="https://www.credly.com/users/habibullah-nangraj" target="_blank" rel="noopener">
+            <span><small>Verified credentials</small><b>Credly</b></span>
+            <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </a>
+          <a class="btn" href="habibullah-nangraj.vcf" download>Download vCard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -1038,6 +1120,18 @@ footer a:hover{color:var(--text)}
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="command-palette" id="command-palette" aria-labelledby="command-title" aria-describedby="command-hint">
+  <div class="command-panel">
+    <h2 class="sr-only" id="command-title">Command palette</h2>
+    <div class="command-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <input id="command-query" type="search" placeholder="Search sections, projects, credentials, datasets…" autocomplete="off" aria-label="Search the portfolio" aria-controls="command-results">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="command-results" id="command-results" role="listbox" aria-label="Search results" aria-live="polite"></div>
+    <p class="command-hint" id="command-hint">↑↓ to navigate · Enter to open · Esc to close</p>
+  </div>
+</dialog>
 <script src="data/icons.js"></script>
 <script src="data/content.js?v=ca19598"></script>
 <script>
@@ -1075,18 +1169,35 @@ footer a:hover{color:var(--text)}
   const datasetButtons = document.getElementById('dataset-filters');
   const datasetToggleWrap = document.getElementById('ds-toggle-wrap');
   const datasetToggle = document.getElementById('ds-toggle');
+  const datasetQuery = document.getElementById('ds-q');
+  const datasetSort = document.getElementById('ds-sort');
+  const datasetCount = document.getElementById('ds-count');
   let selectedDatasetFilter = '';
   let showAllDatasets = false;
-  datasetButtons.innerHTML = `<button type="button" aria-pressed="true" data-category="">All</button>` +
-    datasetFilters.map(group => `<button type="button" aria-pressed="false" data-category="${esc(group.label)}">${esc(group.label)}</button>`).join('');
+  const countForGroup = group => S.datasets.filter(d => !group || group.categories.includes(d.category)).length;
+  datasetButtons.innerHTML = `<button type="button" aria-pressed="true" data-category="">All (${S.datasets.length})</button>` +
+    datasetFilters.map(group => `<button type="button" aria-pressed="false" data-category="${esc(group.label)}">${esc(group.label)} (${countForGroup(group)})</button>`).join('');
   const drawDatasets = () => {
     const categories = datasetFilter(selectedDatasetFilter)?.categories;
-    const list = S.datasets.filter(d => !categories || categories.includes(d.category));
+    const query = datasetQuery.value.trim().toLocaleLowerCase('en-US');
+    const list = S.datasets.filter(d => {
+      const matchesCategory = !categories || categories.includes(d.category);
+      const searchable = [d.dataset, d.category, d.createdBy, d.released, d.access, d.about].join(' ').toLocaleLowerCase('en-US');
+      return matchesCategory && (!query || searchable.includes(query));
+    });
+    const yearOf = value => Number.parseInt(String(value || '').match(/\d{4}/)?.[0] || '0', 10);
+    list.sort((a, b) => {
+      if (datasetSort.value === 'name') return a.dataset.localeCompare(b.dataset);
+      if (datasetSort.value === 'year') return yearOf(b.released) - yearOf(a.released) || a.dataset.localeCompare(b.dataset);
+      return Number(b.citations) - Number(a.citations) || a.dataset.localeCompare(b.dataset);
+    });
     const visible = showAllDatasets ? list : list.slice(0, 6);
+    const hideRank = Boolean(query || selectedDatasetFilter);
+    datasetCount.textContent = `${list.length} ${list.length === 1 ? 'dataset' : 'datasets'}`;
     dg.innerHTML = visible.length ? visible.map(d => `
-    <article class="card ds">
+    <article class="card ds" tabindex="-1" data-dataset-name="${esc(d.dataset)}">
       <div class="ds-top"><span class="ds-ic">${svg(d.host) || '<svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>'}</span>
-        <div><h3>${esc(d.dataset)}</h3><small class="count">#${esc(d.rank)} · ${esc(d.category)}</small></div></div>
+        <div><h3>${esc(d.dataset)}</h3><small class="count">${hideRank ? '' : `#${esc(d.rank)} · `}${esc(d.category)}</small></div></div>
       <p>${esc(d.about)}</p>
       <div class="ds-meta">
         <span>${Number(d.citations).toLocaleString('en-US')} citations</span>
@@ -1098,7 +1209,7 @@ footer a:hover{color:var(--text)}
         ${safeUrl(d.url) ? `<a class="btn sm" href="${safeUrl(d.url)}" target="_blank" rel="noopener">Dataset page ${arrow}</a>` : ''}
       </div>
     </article>`).join('') : S.datasets.length
-      ? `<div class="card empty" style="grid-column:1/-1"><h3>No datasets in this category</h3></div>`
+      ? `<div class="card empty" style="grid-column:1/-1"><h3>No datasets match your search or filter</h3></div>`
       : `<div class="card empty" style="grid-column:1/-1"><h3>Datasets are being prepared</h3><p>Research datasets from the purple-team laboratory and ML projects will be published here with descriptions and download links.</p></div>`;
     datasetToggleWrap.hidden = list.length <= 6;
     datasetToggle.setAttribute('aria-expanded', String(showAllDatasets));
@@ -1109,9 +1220,12 @@ footer a:hover{color:var(--text)}
     if (!button) return;
     selectedDatasetFilter = button.dataset.category;
     showAllDatasets = false;
+    datasetQuery.value = '';
     datasetButtons.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     drawDatasets();
   });
+  datasetQuery.addEventListener('input', () => { showAllDatasets = false; drawDatasets(); });
+  datasetSort.addEventListener('change', drawDatasets);
   datasetToggle.addEventListener('click', () => {
     showAllDatasets = !showAllDatasets;
     drawDatasets();
@@ -1173,9 +1287,22 @@ footer a:hover{color:var(--text)}
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const fmt = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}); };
   const daysLeft = iso => { if (!iso) return null; const [y, m, d] = iso.split('-').map(Number); return Math.round((new Date(y, m - 1, d) - today) / 864e5); };
-  const positionKeywords = /\b(?:computer science|cyber(?:security)?|security|machine learning|artificial intelligence|ai|data|software|cryptography|networks?)\b/i;
-  const positionBoilerplate = /^(?:the university of\b.*\b(?:global community|ambitious|one of the best universities)\b|we are ambitious\b|our culture\b)/i;
+  const positionKeywords = /\b(?:computer|computing|cyber\w*|security\w*|data|ai|artificial intelligence|machine learning|software|cryptograph\w*|network\w*|digital)\b/i;
+  const positionStrongKeywords = /\b(?:cyber\w*|security\w*|ai|artificial intelligence|machine learning)\b/i;
+  const positionExcludedFields = /\b(?:semiconductor|signal processing)\b/i;
+  const positionBoilerplate = /^(?:the university of\b.*\b(?:global community|ambitious|one of the best universities|research-intensive university)\b|we are ambitious\b|we are a global community\b|our culture\b)/i;
   const positionRoleSentence = /\b(?:role|position|post|research fellow|researcher|studentship|ph\.?d|doctoral|lecturer|professor)\b/i;
+  const positionRelevant = p => {
+    const title = String(p.title || '');
+    const description = [p.description, p.summary].filter(Boolean).join(' ');
+    const searchable = `${title} ${description}`;
+    const topicText = `${p.type || ''} ${title} ${description}`;
+    const hasKeyword = positionKeywords.test(title) || positionKeywords.test(description);
+    const openTopicPhD = /\b(?:ph\.?d|doctoral|studentship)\b/i.test(topicText)
+      && /\b(?:topics?\s+(?:for\s+the\s+studentships?\s+)?are\s+open|open topics?|propose a research topic)\b/i.test(description);
+    return (hasKeyword || openTopicPhD)
+      && (!positionExcludedFields.test(searchable) || positionStrongKeywords.test(searchable));
+  };
   const positionSentences = p => [p.description, p.summary, p.eligibility]
     .filter(Boolean)
     .flatMap(text => String(text).replace(/<[^>]*>/g, ' ').split(/(?<=[.!?])\s+(?=[A-Z“])/u))
@@ -1184,6 +1311,7 @@ footer a:hover{color:var(--text)}
   const positionSnippet = p => {
     const sentences = positionSentences(p);
     const sentence = sentences.find(text => positionRoleSentence.test(text) && positionKeywords.test(text))
+      || sentences.find(text => positionRoleSentence.test(text))
       || sentences.find(text => positionKeywords.test(text))
       || sentences[0]
       || 'See the official listing for position details.';
@@ -1193,8 +1321,7 @@ footer a:hover{color:var(--text)}
     const q = document.getElementById('pos-q').value.trim().toLowerCase(), ty = document.getElementById('pos-type').value, so = document.getElementById('pos-sort').value;
     let list = POS.filter(p => {
       const dl = daysLeft(p.deadline);
-      const searchable = [p.title, p.description, p.summary].filter(Boolean).join(' ');
-      return (dl === null || dl >= 0) && positionKeywords.test(searchable) && (!ty || p.type === ty)
+      return (dl === null || dl >= 0) && positionRelevant(p) && (!ty || p.type === ty)
         && (!q || [p.title, p.institution, p.summary, p.country].join(' ').toLowerCase().includes(q));
     });
     list.sort((a, b) => so === 'posted' ? (b.posted || '').localeCompare(a.posted || '') : (a.deadline || '9999').localeCompare(b.deadline || '9999'));
@@ -1243,33 +1370,45 @@ footer a:hover{color:var(--text)}
   function onScroll(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);bar.style.width=(p*100)+'%';nav.classList.toggle('scrolled',h.scrollTop>10);}
   addEventListener('scroll',onScroll,{passive:true});onScroll();
   // active link
-  var navA=[].slice.call(links.querySelectorAll('a'));
-  var secs=navA.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
   if('IntersectionObserver' in window){
-    var so=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){navA.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
-    secs.forEach(function(s){so.observe(s);});
     var ro=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');ro.unobserve(en.target);}});},{threshold:.12});
     document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});
   }else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
   // cert filters
-  var fb=[].slice.call(document.querySelectorAll('.filters button'));
-  fb.forEach(function(b){b.addEventListener('click',function(){
-    fb.forEach(function(x){x.setAttribute('aria-pressed',x===b);});
-    document.querySelectorAll('#certs .cert').forEach(function(c){c.hidden=!(b.dataset.f==='all'||c.dataset.g===b.dataset.f);});
-  });});
+  var certButtons=[].slice.call(document.querySelectorAll('.issuers .iss'));
+  var certGrid=document.getElementById('certs');
+  var certCards=[].slice.call(certGrid.querySelectorAll('.cert'));
+  function updateLastCert(){
+    certCards.forEach(function(card){card.classList.remove('is-last-single');});
+    var columns=getComputedStyle(certGrid).gridTemplateColumns.split(' ').length;
+    var regular=certCards.filter(function(card){return !card.hidden&&!card.classList.contains('featured');});
+    if(columns>1&&regular.length%columns===1&&regular.length)regular[regular.length-1].classList.add('is-last-single');
+  }
+  certButtons.forEach(function(button){
+    button.addEventListener('click',function(){
+      certButtons.forEach(function(item){item.setAttribute('aria-pressed',String(item===button));});
+      certCards.forEach(function(card){card.hidden=!(button.dataset.f==='all'||card.dataset.g===button.dataset.f);});
+      updateLastCert();
+    });
+  });
+  window.addEventListener('resize',updateLastCert,{passive:true});
+  updateLastCert();
   // copy helpers
   var toast=document.getElementById('toast'),tt;
   function show(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show');},1800);}
   function copy(txt,msg){
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){show(msg);},function(){show(txt);});}
-    else{show(txt);}
+    if(!navigator.clipboard||!navigator.clipboard.writeText){show('Clipboard unavailable in this browser.');return;}
+    try{navigator.clipboard.writeText(txt).then(function(){show(msg);},function(){show('Copy failed. Check clipboard permissions.');});}
+    catch{show('Copy failed. Check clipboard permissions.');}
   }
   document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copy(b.dataset.copy,'Email address copied');});});
   document.querySelectorAll('[data-cite]').forEach(function(b){b.addEventListener('click',function(){copy(b.dataset.cite,'Citation copied');});});
+  document.querySelectorAll('[data-bibtex]').forEach(function(b){b.addEventListener('click',function(){copy(b.dataset.bibtex,'Copied!');});});
   document.getElementById('yr').textContent=new Date().getFullYear();
 })();
 </script>
 <script type="module" src="js/phase1.js"></script>
 <script type="module" src="js/phase2.js"></script>
+<script type="module" src="js/site-interactions.js"></script>
 </body>
 </html>
