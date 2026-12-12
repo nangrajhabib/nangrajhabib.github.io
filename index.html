@@ -265,8 +265,25 @@ section{padding-block:clamp(56px,8vw,96px);position:relative}
 .stage b{font:600 14px var(--sans);display:block}
 .stage small{font-size:11.5px;color:var(--dim)}
 .stage em{font-style:normal;font-size:11px;padding:3px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
-.stage.hot{border-color:color-mix(in srgb,var(--accent) 50%,transparent);box-shadow:0 0 0 4px var(--glow)}
-.stage.hot em{background:var(--accent);color:#04231f}
+.sim-column{min-width:0}
+.simulate-btn{margin-bottom:12px}
+.pipeline{overflow:visible}
+.stage{z-index:0}
+.stage.is-active{z-index:1;border-color:color-mix(in srgb,var(--accent) 50%,transparent);box-shadow:0 0 0 4px var(--glow)}
+.stage:hover,.stage:focus{z-index:5}
+.stage.is-active .sn,.stage.is-active em{background:var(--accent);color:#04231f}
+.stage:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.stage-tooltip{position:absolute;z-index:5;right:8px;bottom:calc(100% + 8px);max-width:min(260px,calc(100vw - 80px));padding:8px 11px;border:1px solid var(--line-2);border-radius:9px;background:var(--text);color:var(--bg);font:500 11px/1.4 var(--sans);letter-spacing:0;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .16s,transform .16s,visibility .16s;pointer-events:none}
+.stage:hover .stage-tooltip,.stage:focus .stage-tooltip{opacity:1;visibility:visible;transform:none}
+.simulation-dot{position:absolute;z-index:4;left:52px;top:0;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--glow),0 0 18px var(--accent);opacity:0;transform:translate(-50%,-50%);pointer-events:none}
+.pipeline.is-running .simulation-dot{opacity:1;transition:top .55s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.pipeline.is-complete .simulation-dot{opacity:0;transition:opacity .3s .25s}
+.simulation-console{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--muted);font:400 11px/1.55 var(--mono);overflow:auto}
+.simulation-console[hidden]{display:none}
+.sim-console-head{margin-bottom:7px;color:var(--accent);font-size:10px;letter-spacing:.08em}
+.sim-console-lines{display:grid;gap:3px}
+.sim-console-lines div{overflow-wrap:anywhere}
+.sim-console-lines div:last-child{color:var(--accent-2)}
 
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
@@ -274,6 +291,16 @@ section{padding-block:clamp(56px,8vw,96px);position:relative}
 .skill-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .skill-head h3{font-size:17px}
 .skill-head span{font:500 12px var(--mono);color:var(--dim)}
+.skill-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
+.skill-tool{position:relative;z-index:0;display:flex;min-width:0;min-height:94px;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 6px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--muted);text-align:center;transition:border-color .2s,background .2s,color .2s}
+.skill-tool:hover,.skill-tool:focus-visible{z-index:4;border-color:var(--line-2);background:var(--surface-2);color:var(--text);outline:2px solid var(--accent);outline-offset:2px}
+.skill-mark{position:relative;display:grid;width:34px;height:34px;place-items:center;color:var(--accent);font:700 11px var(--mono)}
+.skill-mark.has-icon{color:transparent}
+.skill-icon{position:absolute;inset:2px;width:30px;height:30px;object-fit:contain;filter:brightness(0) invert(1);opacity:0;transition:opacity .15s}
+.skill-icon.is-loaded{opacity:1}
+.skill-name{font-size:11.5px;line-height:1.25;overflow-wrap:anywhere}
+.skill-tooltip{position:absolute;z-index:8;left:50%;bottom:calc(100% + 8px);width:max-content;max-width:min(230px,calc(100vw - 48px));padding:8px 11px;border:1px solid var(--line-2);border-radius:9px;background:var(--text);color:var(--bg);font:500 11px/1.4 var(--sans);text-align:left;opacity:0;visibility:hidden;transform:translate(calc(-50% + var(--tooltip-shift-x,0px)),4px);transition:opacity .16s,transform .16s,visibility .16s;pointer-events:none}
+.skill-tool:hover .skill-tooltip,.skill-tool:focus .skill-tooltip{opacity:1;visibility:visible;transform:translate(calc(-50% + var(--tooltip-shift-x,0px)),0)}
 
 /* certs */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
@@ -734,13 +761,36 @@ footer a:hover{color:var(--text)}
         <div class="tags"><span class="tag">FortiGate</span><span class="tag">Suricata</span><span class="tag">Splunk</span><span class="tag">Cowrie</span><span class="tag">Shuffle SOAR</span><span class="tag">Kali Linux</span></div>
         <div class="cta" style="margin-top:24px"><a class="btn" href="mailto:Habibullah.nangraj@usindh.edu.pk?subject=Purple%20Team%20Laboratory">Discuss this project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
       </div>
-      <div class="pipeline" aria-label="Detection and response pipeline">
-        <div class="pipe-title"><span>DETECTION → RESPONSE PIPELINE</span><i>● LIVE</i></div>
-        <div class="stage"><span class="sn">01</span><div><b>Adversary simulation</b><small>Kali Linux · offensive tooling</small></div><em>RED</em></div>
-        <div class="stage"><span class="sn">02</span><div><b>Perimeter &amp; deception</b><small>FortiGate firewall · Cowrie honeypot</small></div><em>EDGE</em></div>
-        <div class="stage"><span class="sn">03</span><div><b>Network detection</b><small>Suricata IDS signatures &amp; alerts</small></div><em>DETECT</em></div>
-        <div class="stage"><span class="sn">04</span><div><b>Correlation &amp; analytics</b><small>Splunk SIEM dashboards &amp; searches</small></div><em>SIEM</em></div>
-        <div class="stage hot"><span class="sn">05</span><div><b>Automated response</b><small>Shuffle SOAR → firewall block</small></div><em>RESPOND</em></div>
+      <div class="sim-column">
+        <button class="btn sm simulate-btn" id="simulate-attack" type="button" aria-controls="simulation-console" aria-label="Run simulated attack sequence; no network traffic will be generated">▶ Simulate attack</button>
+        <div class="pipeline" role="group" aria-labelledby="pipe-heading">
+          <span class="simulation-dot" aria-hidden="true" hidden></span>
+          <div class="pipe-title"><span id="pipe-heading">DETECTION → RESPONSE PIPELINE</span><i>● SIMULATED</i></div>
+          <div class="stage" data-stage tabindex="0" role="group" aria-label="Stage 1, adversary simulation. Starts a lab-only controlled scan.">
+            <span class="sn" aria-hidden="true">01</span><div><b>Adversary simulation</b><small>Kali Linux · offensive tooling</small></div><em>RED</em>
+            <span class="stage-tooltip" aria-hidden="true">Starts the lab's controlled test scan.</span>
+          </div>
+          <div class="stage" data-stage tabindex="0" role="group" aria-label="Stage 2, perimeter and deception. Firewall and honeypot observe activity.">
+            <span class="sn" aria-hidden="true">02</span><div><b>Perimeter &amp; deception</b><small>FortiGate firewall · Cowrie honeypot</small></div><em>EDGE</em>
+            <span class="stage-tooltip" aria-hidden="true">Observes perimeter activity and deception.</span>
+          </div>
+          <div class="stage" data-stage tabindex="0" role="group" aria-label="Stage 3, network detection. Suricata identifies and raises alerts.">
+            <span class="sn" aria-hidden="true">03</span><div><b>Network detection</b><small>Suricata IDS signatures &amp; alerts</small></div><em>DETECT</em>
+            <span class="stage-tooltip" aria-hidden="true">Detects network behavior with Suricata.</span>
+          </div>
+          <div class="stage" data-stage tabindex="0" role="group" aria-label="Stage 4, correlation and analytics. Splunk correlates events and severity.">
+            <span class="sn" aria-hidden="true">04</span><div><b>Correlation &amp; analytics</b><small>Splunk SIEM dashboards &amp; searches</small></div><em>SIEM</em>
+            <span class="stage-tooltip" aria-hidden="true">Correlates alerts into a SIEM incident.</span>
+          </div>
+          <div class="stage" data-stage tabindex="0" role="group" aria-label="Stage 5, automated response. Shuffle SOAR simulates a firewall block.">
+            <span class="sn" aria-hidden="true">05</span><div><b>Automated response</b><small>Shuffle SOAR → firewall block</small></div><em>RESPOND</em>
+            <span class="stage-tooltip" aria-hidden="true">Triggers a simulated defensive block.</span>
+          </div>
+        </div>
+        <div class="simulation-console" id="simulation-console" role="log" aria-live="polite" aria-relevant="additions" aria-label="Simulated attack console output" tabindex="0" hidden>
+          <div class="sim-console-head">SIMULATION · NO NETWORK TRAFFIC GENERATED</div>
+          <div class="sim-console-lines" id="simulation-console-lines"></div>
+        </div>
       </div>
     </article>
   </div>
@@ -755,13 +805,13 @@ footer a:hover{color:var(--text)}
     </div>
     <div class="skills">
       <div class="card skill reveal"><div class="skill-head"><h3>Security tools</h3><span>01</span></div>
-        <div class="tags"><span class="tag">Suricata</span><span class="tag">Splunk</span><span class="tag">FortiGate</span><span class="tag">Shuffle SOAR</span><span class="tag">Cowrie</span><span class="tag">Kali Linux</span><span class="tag">Nmap</span><span class="tag">Burp Suite</span><span class="tag">Wireshark</span></div></div>
+        <div class="skill-tools" data-skill-category="security" role="list" aria-label="Security tools"></div></div>
       <div class="card skill reveal"><div class="skill-head"><h3>Frameworks &amp; practice</h3><span>02</span></div>
-        <div class="tags"><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Detection engineering</span><span class="tag">Penetration testing</span><span class="tag">Incident response</span><span class="tag">Vulnerability scanning</span><span class="tag">Threat hunting</span><span class="tag">Digital forensics</span></div></div>
+        <div class="skill-tools" data-skill-category="practice" role="list" aria-label="Frameworks and security practices"></div></div>
       <div class="card skill reveal"><div class="skill-head"><h3>Programming</h3><span>03</span></div>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">C/C++</span><span class="tag">Java</span><span class="tag">SQL</span></div></div>
+        <div class="skill-tools" data-skill-category="programming" role="list" aria-label="Programming languages"></div></div>
       <div class="card skill reveal"><div class="skill-head"><h3>Platforms &amp; data</h3><span>04</span></div>
-        <div class="tags"><span class="tag">Ubuntu / Linux</span><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">scikit-learn</span><span class="tag">pandas</span><span class="tag">PyTorch</span></div></div>
+        <div class="skill-tools" data-skill-category="platforms" role="list" aria-label="Platforms and data tools"></div></div>
     </div>
   </div>
 </section>
@@ -1220,5 +1270,6 @@ footer a:hover{color:var(--text)}
 })();
 </script>
 <script type="module" src="js/phase1.js"></script>
+<script type="module" src="js/phase2.js"></script>
 </body>
 </html>
