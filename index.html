@@ -100,7 +100,14 @@ img{max-width:100%;display:block}
 .icon-btn:hover{border-color:var(--line-2)}
 .icon-btn svg{width:18px;height:18px}
 .menu-btn{display:none}
-@media (max-width:1180px){
+@media (min-width:1024px) and (max-width:1180px){
+  .nav .wrap{gap:10px}
+  .brand{gap:8px;font-size:13px}
+  .brand small{font-size:10px}
+  .links{gap:0}
+  .links a{font-size:12px;padding:8px 4px}
+}
+@media (max-width:1023px){
   .links{position:fixed;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px 16px 20px;gap:2px;
     background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .3s ease;z-index:-1}
   .links.open{transform:none}
@@ -123,8 +130,8 @@ h2{font:600 clamp(30px,4vw,44px)/1.1 var(--sans);letter-spacing:-.03em;margin-to
 h2 em,h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent);letter-spacing:-.01em}
 .lead{color:var(--muted);font-size:17px;max-width:62ch}
 
-section{padding:104px 0;position:relative}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+section{padding-block:clamp(56px,8vw,96px);position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
 .sec-head p{margin:0;max-width:44ch;color:var(--muted)}
 
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .3s,transform .3s,background .3s}
@@ -133,15 +140,24 @@ section{padding:104px 0;position:relative}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 
 /* hero */
-.hero{padding:72px 0 64px}
+.hero{padding:38px 0 42px}
 .hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center}
-.hero h1{font:700 clamp(42px,6.4vw,76px)/1.02 var(--sans);letter-spacing:-.045em;margin:22px 0 22px}
+.hero h1{font:700 clamp(40px,5.8vw,70px)/1.02 var(--sans);letter-spacing:-.045em;margin:18px 0}
 .hero h1 em{display:block;font-size:.98em}
 .role{font:500 15px var(--mono);color:var(--muted);margin-bottom:18px;min-height:24px}
 .role b{color:var(--text);font-weight:500}
 .caret{display:inline-block;width:8px;height:18px;background:var(--accent);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.terminal{max-width:620px}
+.terminal-form{display:flex;align-items:center;gap:8px;min-width:0}
+.terminal-prompt{color:var(--accent);flex:none}
+.terminal-input{flex:1;min-width:0;padding:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;caret-color:var(--accent)}
+.terminal-input::placeholder{color:var(--dim);opacity:1}
+.terminal-output{max-height:8.7em;overflow:auto;margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);color:var(--muted);font:400 12px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:var(--line-2) transparent}
+.terminal-output[hidden]{display:none}
+.terminal-command{color:var(--accent)}
+.terminal-response{color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .socials{display:flex;gap:10px;margin-top:26px;align-items:center;color:var(--dim);font-size:13px}
 .socials a{color:var(--muted);display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--line)}
 .socials a:hover{color:var(--text);border-color:var(--line-2)}
@@ -176,14 +192,20 @@ section{padding:104px 0;position:relative}
 .stat-label{display:block;margin-top:10px;font-size:13.5px;line-height:1.35;color:var(--muted)}
 
 /* about */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.about-grid p{color:var(--muted);margin:0 0 16px}
-.pillars{display:grid;gap:12px}
-.pillar{display:flex;gap:16px;padding:20px;align-items:flex-start}
-.pillar .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);color:var(--accent)}
-.pillar .ic svg{width:20px;height:20px}
-.pillar h3{font-size:16px;margin-bottom:4px;letter-spacing:-.01em}
-.pillar p{margin:0;font-size:14.5px}
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;align-items:center}
+.about-heading h2{margin-bottom:24px}
+.about-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.about-tabs button{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font:500 14px var(--sans);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.about-tabs button:hover,.about-tabs button[aria-selected="true"]{color:var(--text);border-color:var(--line-2);background:var(--surface-2)}
+.about-tabs button[aria-selected="true"]{box-shadow:inset 0 0 0 1px var(--accent)}
+.about-tabs svg{width:17px;height:17px;color:var(--accent)}
+.about-panel{min-height:190px;padding:28px}
+.about-panel h3{font-size:21px;margin-bottom:14px}
+.about-panel p{margin:0;color:var(--muted);font-size:15px}
+.about-panel p+p{margin-top:8px}
+.full-bio{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;color:var(--muted)}
+.full-bio summary{width:max-content;max-width:100%;cursor:pointer;color:var(--accent-2);font-weight:600}
+.full-bio p{max-width:80ch;margin:14px 0 0}
 
 /* timeline */
 .timeline{position:relative;display:grid;gap:18px}
@@ -192,13 +214,21 @@ section{padding:104px 0;position:relative}
 .t-when{font:500 12.5px var(--mono);color:var(--dim);letter-spacing:.04em;padding-top:26px;padding-right:28px;text-align:right}
 .t-when .now{display:inline-block;color:var(--accent-ink);background:var(--accent);padding:2px 8px;border-radius:6px;font-weight:600;margin-bottom:6px}
 .t-card{position:relative;margin-left:28px;padding:24px 26px}
-.t-card::before{content:"";position:absolute;left:-34px;top:30px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.t-node{position:absolute;z-index:1;left:-40px;top:18px;width:24px;height:24px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.t-node::before{content:"";width:11px;height:11px;border:2px solid var(--accent);border-radius:50%;background:var(--bg);transition:background .2s,box-shadow .2s}
+.t-node[aria-expanded="true"]::before{background:var(--accent);box-shadow:0 0 0 5px var(--glow)}
 .t-card h3{font-size:19px;letter-spacing:-.015em}
-.t-org{color:var(--accent-2);font-size:14.5px;margin:4px 0 14px;font-weight:500}
-.t-card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.t-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.t-toggle svg{width:18px;height:18px;flex:none;color:var(--accent);transition:transform .25s}
+.t-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.t-org{color:var(--accent-2);font-size:14.5px;margin:4px 0 10px;font-weight:500}
+.t-detail{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s ease,opacity .25s ease}
+.t-detail.is-open{grid-template-rows:1fr;opacity:1}
+.t-detail-inner{min-height:0;overflow:hidden}
+.t-card ul{margin:0;padding:14px 0 0;list-style:none;display:grid;gap:8px}
 .t-card li{position:relative;padding-left:20px;color:var(--muted);font-size:15px}
 .t-card li::before{content:"";position:absolute;left:2px;top:10px;width:8px;height:2px;background:var(--accent)}
-.t-card .tags{margin-top:16px}
+.t-card .tags{margin-top:14px}
 
 /* research */
 .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -218,6 +248,8 @@ section{padding:104px 0;position:relative}
 .award svg{width:14px;height:14px}
 .project h3{font-size:clamp(24px,3vw,32px);margin:16px 0 12px;letter-spacing:-.03em}
 .project p{color:var(--muted);margin:0 0 18px}
+.project .tags{gap:6px}
+.project .tag{padding:5px 9px;font-size:12px}
 .proj-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
 .proj-meta div{padding:14px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line)}
 .proj-meta b{display:block;font-size:14px}
@@ -237,7 +269,7 @@ section{padding:104px 0;position:relative}
 .stage.hot em{background:var(--accent);color:#04231f}
 
 /* skills */
-.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
 .skill{padding:26px}
 .skill-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .skill-head h3{font-size:17px}
@@ -247,7 +279,7 @@ section{padding:104px 0;position:relative}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .filters button{font:500 13px var(--sans);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
-.certs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}
 .cert{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:18px 20px;align-items:center}
 .cert .logo{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font:700 12px var(--sans);background:var(--surface-2);border:1px solid var(--line);color:var(--accent-2);letter-spacing:.02em}
 .cert h3{font-size:15px;letter-spacing:-.005em;line-height:1.35}
@@ -269,8 +301,8 @@ section{padding:104px 0;position:relative}
 .edu .badge{display:inline-block;margin-top:14px;font:600 12px var(--sans);color:var(--gold);padding:5px 10px;border-radius:8px;background:color-mix(in srgb,var(--gold) 10%,transparent)}
 
 .pubs{display:grid;gap:14px}
-.pub{display:grid;grid-template-columns:90px 1fr auto;gap:24px;padding:26px 28px;align-items:start}
-.pub .yr{font:600 28px/1 var(--sans);letter-spacing:-.03em;color:var(--dim)}
+.pub{display:grid;grid-template-columns:minmax(120px,.2fr) minmax(0,1fr) auto;gap:24px;padding:26px 28px;align-items:start}
+.pub .yr{font:600 28px/1 var(--sans);letter-spacing:-.03em;color:var(--dim);overflow-wrap:anywhere}
 .pub .kind{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .pub h3{font-size:18px;margin:8px 0 6px;line-height:1.35}
 .pub p{margin:0;color:var(--muted);font-size:14.5px}
@@ -284,8 +316,7 @@ section{padding:104px 0;position:relative}
 .lang p{margin:0;font-size:13px;color:var(--dim)}
 .lang-issuer{display:flex;align-items:center;gap:10px}
 .lang-logo{width:38px;height:38px;object-fit:contain;flex:none;padding:5px;border-radius:10px;background:#fff;border:1px solid rgba(148,197,255,.14)}
-.meter{height:4px;border-radius:4px;background:var(--surface-2);margin-top:16px;overflow:hidden}
-.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:4px}
+.lang-issuer-mark{width:38px;height:38px;display:grid;place-items:center;flex:none;padding:5px;border-radius:10px;background:#fff;border:1px solid rgba(148,197,255,.14);color:#163d76;font:700 9px var(--mono);text-align:center}
 
 /* contact */
 .contact{padding:56px;border-radius:28px;position:relative;overflow:hidden;
@@ -381,7 +412,7 @@ footer a:hover{color:var(--text)}
 /* positions */
 .pos-list{display:grid;gap:14px}
 .pos{padding:24px 26px}
-.pos-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.pos-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
 .pos-type{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .pos h3{font-size:19px;margin:6px 0 4px;line-height:1.3}
 .pos .inst{color:var(--accent-2);font-size:14.5px;font-weight:500}
@@ -404,12 +435,19 @@ footer a:hover{color:var(--text)}
 .portal span{font-size:13.5px;color:var(--muted)}
 .portal:hover{border-color:var(--accent)}
 .note{font-size:13px;color:var(--dim);margin-top:18px}
+.resources-empty{color:var(--dim)!important;font-size:13px!important}
+.dataset-filters{margin:0 0 18px}
+.ds-toggle-wrap{display:flex;justify-content:center;margin-top:18px}
+.ds-toggle-wrap[hidden]{display:none}
 @media (max-width:980px){.fyp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:680px){
-  .ds-grid,.courses,.fyp-grid,.portals,.res{grid-template-columns:minmax(0,1fr)}
-  .course details ul{columns:1}
   .pos dl{grid-template-columns:1fr;gap:4px}
   .pos dd{margin-bottom:10px}
+}
+@media (max-width:639px){
+  .ds-grid,.courses,.fyp-grid,.portals,.res{grid-template-columns:minmax(0,1fr)}
+  .course details ul{columns:1}
+  .pos-head{grid-template-columns:minmax(0,1fr)}
   .dl{text-align:left}
 }
 
@@ -418,7 +456,9 @@ footer a:hover{color:var(--text)}
 .reveal.in{opacity:1;transform:none}
 
 @media (max-width:980px){
-  .hero-grid,.about-grid,.project,.contact-grid{grid-template-columns:1fr}
+  .hero-grid,.about-layout,.project,.contact-grid{grid-template-columns:1fr}
+  .hero-grid{gap:36px}
+  .about-layout{gap:20px}
   .portrait{max-width:440px}
   .grid-4{grid-template-columns:repeat(2,1fr)}
   .stats{grid-template-columns:repeat(2,1fr)}
@@ -428,13 +468,15 @@ footer a:hover{color:var(--text)}
   .t-item{grid-template-columns:1fr}
   .t-when{text-align:left;padding:0 0 8px 28px}
   .t-card{margin-left:28px}
-  .t-card::before{left:-27px}
+  .t-node{left:-33px}
 }
 @media (max-width:680px){
-  section{padding:76px 0}
   .grid-4,.skills,.certs,.two,.langs,.proj-meta{grid-template-columns:1fr}
+  .about-tabs button{flex:1 1 auto;justify-content:center}
+  .about-panel{min-height:0;padding:22px}
   .pub{grid-template-columns:1fr;gap:10px}
   .project,.contact{padding:26px}
+  .hero{padding:30px 0 34px}
   .stat b{font-size:28px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -457,7 +499,7 @@ footer a:hover{color:var(--text)}
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="#top" class="brand" aria-label="Habibullah Nangraj — home">
-      <img class="brand-photo" src="photo.jpg" alt="" width="36" height="36">
+      <img class="brand-photo" src="photo.jpg" alt="Portrait of Habibullah Nangraj" width="36" height="36">
       <span>Habibullah Nangraj<small>CS · CYBERSECURITY</small></span>
     </a>
     <nav class="links" id="links" aria-label="Primary">
@@ -491,8 +533,17 @@ footer a:hover{color:var(--text)}
       <div class="reveal">
         <span class="eyebrow">Computer Science · Cybersecurity</span>
         <h1>Building knowledge.<em>Securing the future.</em></h1>
-        <div class="role" aria-live="polite"><span class="sr-only">Roles: </span>&gt; <b id="typed">Lecturer, University of Sindh</b><span class="caret" aria-hidden="true"></span></div>
-        <p class="lead">Lecturer at the University of Sindh, Jamshoro, with over seven years of university teaching experience. I work at the intersection of <strong style="color:var(--text);font-weight:600">cybersecurity</strong>, <strong style="color:var(--text);font-weight:600">machine learning</strong> and <strong style="color:var(--text);font-weight:600">computer science education</strong> — building hands-on security labs and preparing the next generation of security professionals.</p>
+        <div class="role terminal" aria-label="Interactive terminal">
+          <div class="terminal-output" id="terminal-output" aria-hidden="true" hidden></div>
+          <form class="terminal-form" id="terminal-form">
+            <label class="sr-only" for="terminal-input">Terminal command</label>
+            <span class="terminal-prompt" aria-hidden="true">&gt;</span>
+            <input class="terminal-input" id="terminal-input" type="text" placeholder="try: help" autocomplete="off" autocapitalize="off" spellcheck="false" aria-keyshortcuts="ArrowUp ArrowDown Enter">
+            <span class="caret" aria-hidden="true"></span>
+          </form>
+          <span class="sr-only" id="terminal-announcer" aria-live="polite" aria-atomic="true"></span>
+        </div>
+        <p class="lead">Lecturer at the University of Sindh — teaching cybersecurity by building real labs.</p>
         <div class="cta">
           <a class="btn primary" href="mailto:Habibullah.nangraj@usindh.edu.pk">
             Get in touch
@@ -548,32 +599,46 @@ footer a:hover{color:var(--text)}
 
 <!-- ABOUT -->
 <section id="about">
-  <div class="wrap about-grid">
-    <div class="reveal">
+  <div class="wrap about-layout">
+    <div class="about-heading reveal">
       <span class="eyebrow">About</span>
       <h2>Teaching security <em>by building it.</em></h2>
-      <p style="margin-top:22px">I am a Lecturer in Computer Science at the University of Sindh, Jamshoro, where I teach Information Security, Machine Learning and Object-Oriented Programming, and mentor students through their final-year research projects.</p>
+      <div class="about-tabs" role="tablist" aria-label="About Habibullah Nangraj">
+        <button id="about-tab-teach" type="button" role="tab" aria-selected="true" aria-controls="about-panel-teach" tabindex="0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v17H5.5A2.5 2.5 0 0 1 3 17.5z"/><path d="M3 17.5A2.5 2.5 0 0 1 5.5 15H20M8 7h8M8 10h8"/></svg>
+          Teach
+        </button>
+        <button id="about-tab-build" type="button" role="tab" aria-selected="false" aria-controls="about-panel-build" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          Build
+        </button>
+        <button id="about-tab-lead" type="button" role="tab" aria-selected="false" aria-controls="about-panel-lead" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg>
+          Lead
+        </button>
+      </div>
+    </div>
+    <div class="card about-panel" role="tabpanel" id="about-panel-teach" aria-labelledby="about-tab-teach" tabindex="0">
+      <h3>Teach</h3>
+      <p>Information Security, Machine Learning and Object-Oriented Programming.</p>
+      <p>Supervising final-year research and student projects.</p>
+    </div>
+    <div class="card about-panel" role="tabpanel" id="about-panel-build" aria-labelledby="about-tab-build" tabindex="0" hidden>
+      <h3>Build</h3>
+      <p>Designing practical cybersecurity and purple-team labs.</p>
+      <p>Connecting detection, SIEM and SOAR for automated response.</p>
+    </div>
+    <div class="card about-panel" role="tabpanel" id="about-panel-lead" aria-labelledby="about-tab-lead" tabindex="0" hidden>
+      <h3>Lead</h3>
+      <p>Managed youth skills-training programmes across Sindh.</p>
+      <p>Leading delivery, quality assurance and monitoring.</p>
+    </div>
+    <details class="full-bio reveal">
+      <summary>Read full bio</summary>
+      <p>I am a Lecturer in Computer Science at the University of Sindh, Jamshoro, where I teach Information Security, Machine Learning and Object-Oriented Programming, and mentor students through their final-year research projects.</p>
       <p>My recent work centres on practical defensive security — designing an end-to-end purple-team laboratory that unites firewalling, intrusion detection, SIEM, honeypots and SOAR automation to detect attacks and respond automatically. The work received an award for scientific abstract presentation in 2026.</p>
       <p>Alongside academia, I served as Deputy Director of the Project Management Unit at the Benazir Bhutto Shaheed Human Resource Research and Development Board, managing youth skills-training programmes across Sindh.</p>
-    </div>
-    <div class="pillars">
-      <div class="card pillar reveal">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <div><h3>Applied cybersecurity</h3><p>Detection engineering, SOC operations, incident response and offensive testing.</p></div>
-      </div>
-      <div class="card pillar reveal">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
-        <div><h3>Education &amp; mentorship</h3><p>Seven-plus years teaching undergraduates; 54 BS CS final-year projects supervised.</p></div>
-      </div>
-      <div class="card pillar reveal">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg></span>
-        <div><h3>Research</h3><p>Software testing (mutation testing), machine learning and security automation.</p></div>
-      </div>
-      <div class="card pillar reveal">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3M8 17h6"/></svg></span>
-        <div><h3>Programme leadership</h3><p>Delivery, quality assurance and monitoring of province-wide skills programmes.</p></div>
-      </div>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -585,29 +650,39 @@ footer a:hover{color:var(--text)}
       <p>Academic teaching and research, complemented by public-sector programme management.</p>
     </div>
     <div class="timeline">
-      <article class="t-item reveal">
+      <article class="t-item reveal" data-career-item>
         <div class="t-when"><span class="now">PRESENT</span><br>JAN 2019 – PRESENT</div>
         <div class="card t-card">
-          <h3>Lecturer, Computer Science</h3>
+          <button class="t-node" type="button" data-career-toggle aria-expanded="true" aria-controls="career-lecturer" aria-label="Toggle details for Lecturer, Computer Science"><span class="sr-only">Toggle career details</span></button>
+          <h3><button class="t-toggle" type="button" data-career-toggle aria-expanded="true" aria-controls="career-lecturer" aria-label="Toggle details for Lecturer, Computer Science"><span>Lecturer, Computer Science</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
           <div class="t-org">University of Sindh, Jamshoro</div>
-          <ul>
-            <li>Teach undergraduate courses in Information Security, Machine Learning, and Object-Oriented Programming (Java), along with other core computer science courses.</li>
-            <li>Supervised 54 BS Computer Science projects, counselling and mentoring them in research.</li>
-            <li>Designed a hands-on purple-team SOC laboratory used to demonstrate real-world attack detection and automated response.</li>
-          </ul>
           <div class="tags"><span class="tag">Information Security</span><span class="tag">Machine Learning</span><span class="tag">Java / OOP</span><span class="tag">Research Supervision</span></div>
+          <div class="t-detail is-open" id="career-lecturer" aria-hidden="false">
+            <div class="t-detail-inner">
+              <ul>
+                <li>Teach undergraduate courses in Information Security, Machine Learning, and Object-Oriented Programming (Java), along with other core computer science courses.</li>
+                <li>Supervised 54 BS Computer Science projects, counselling and mentoring them in research.</li>
+                <li>Designed a hands-on purple-team SOC laboratory used to demonstrate real-world attack detection and automated response.</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </article>
-      <article class="t-item reveal">
-        <div class="t-when">APR 2025 – JUL 2026</div>
+      <article class="t-item reveal" data-career-item>
+        <div class="t-when">APR 2025 – JUL 2026 (on deputation)</div>
         <div class="card t-card">
-          <h3>Deputy Director — Project Management Unit</h3>
+          <button class="t-node" type="button" data-career-toggle aria-expanded="false" aria-controls="career-deputy" aria-label="Toggle details for Deputy Director, Project Management Unit"><span class="sr-only">Toggle career details</span></button>
+          <h3><button class="t-toggle" type="button" data-career-toggle aria-expanded="false" aria-controls="career-deputy" aria-label="Toggle details for Deputy Director, Project Management Unit"><span>Deputy Director — Project Management Unit</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
           <div class="t-org">Benazir Bhutto Shaheed Human Resource Research and Development Board, Sindh</div>
-          <ul>
-            <li>Managed youth skills-training programmes across Sindh.</li>
-            <li>Oversaw programme delivery, quality assurance, and monitoring.</li>
-          </ul>
           <div class="tags"><span class="tag">Programme Management</span><span class="tag">Quality Assurance</span><span class="tag">Monitoring &amp; Evaluation</span></div>
+          <div class="t-detail" id="career-deputy" aria-hidden="true" inert>
+            <div class="t-detail-inner">
+              <ul>
+                <li>Managed youth skills-training programmes across Sindh.</li>
+                <li>Oversaw programme delivery, quality assurance, and monitoring.</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </article>
     </div>
@@ -700,12 +775,10 @@ footer a:hover{color:var(--text)}
     </div>
     <div class="issuers reveal" aria-label="Issuing organisations">
       <span class="iss"><span class="iss-logo" data-t="ibm">IBM</span>IBM</span>
-      <span class="iss"><span class="iss-logo" data-i="google">G</span>Google</span>
-      <span class="iss"><span class="iss-logo" data-i="isc2">ISC2</span>ISC2</span>
       <span class="iss"><span class="iss-logo" data-t="ec">EC</span>EC-Council</span>
-      <span class="iss"><span class="iss-logo" data-i="comptia">C</span>CompTIA</span>
+      <span class="iss"><span class="iss-logo" data-i="isc2">ISC2</span>ISC2</span>
       <span class="iss"><span class="iss-logo" data-i="packt">P</span>Packt</span>
-      <span class="iss"><span class="iss-logo" data-i="credly">C</span>Credly</span>
+      <span class="iss"><span class="iss-logo" data-t="other">+</span>Other</span>
     </div>
     <div class="filters reveal" role="group" aria-label="Filter certifications">
       <button aria-pressed="true" data-f="all">All</button>
@@ -730,7 +803,7 @@ footer a:hover{color:var(--text)}
     <div class="card training reveal">
       <div class="training-head"><h3>Additional training</h3><span class="tag">Continuous learning</span></div>
       <div class="tags">
-        <span class="tag">Ethical Hacking with Kali Linux</span><span class="tag">Penetration Testing</span><span class="tag">Threat Hunting</span><span class="tag">Cryptography</span><span class="tag">Incident Response</span><span class="tag">Digital Forensics</span><span class="tag">Computer Networks &amp; Network Security</span><span class="tag">Cybersecurity Compliance Frameworks &amp; Standards</span><span class="tag">Foundations of Cybersecurity</span><span class="tag"><span class="mini" data-i="google"></span>Security Risk Management — Google</span><span class="tag">Web Hacking</span><span class="tag">Hands-On Web App Pentesting</span><span class="tag">Offensive Hacking — Packt</span><span class="tag">Python for Cybersecurity — Infosec</span><span class="tag">Usable Security — University of Maryland</span><span class="tag">Burp Suite</span><span class="tag">Wireshark</span><span class="tag">Nmap</span>
+        <span class="tag">Ethical Hacking with Kali Linux</span><span class="tag">Penetration Testing</span><span class="tag">Threat Hunting</span><span class="tag">Cryptography</span><span class="tag">Incident Response</span><span class="tag">Digital Forensics</span><span class="tag">Computer Networks &amp; Network Security</span><span class="tag">Cybersecurity Compliance Frameworks &amp; Standards</span><span class="tag">Foundations of Cybersecurity</span><span class="tag"><span class="mini" data-i="google"></span>Security Risk Management — Google</span><span class="tag">Web Hacking</span><span class="tag">Hands-On Web App Pentesting</span><span class="tag">Offensive Hacking — Packt</span><span class="tag">Python for Cybersecurity — Infosec</span><span class="tag">Usable Security — University of Maryland</span>
       </div>
     </div>
   </div>
@@ -740,7 +813,7 @@ footer a:hover{color:var(--text)}
 <section id="education">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><span class="eyebrow">Academic background</span><h2><em>Education</em></h2></div>
+      <div><span class="eyebrow">Academic background</span><h2>Academic <em>education</em></h2></div>
     </div>
     <div class="two">
       <div class="card edu reveal">
@@ -770,7 +843,7 @@ footer a:hover{color:var(--text)}
     </div>
     <div class="pubs">
       <article class="card pub reveal">
-        <span class="yr">M.Phil. Research</span>
+        <span class="yr">M.Phil.</span>
         <div>
           <span class="kind">Thesis · Software engineering</span>
           <h3>“Towards Efficient Mutation Testing”</h3>
@@ -800,13 +873,13 @@ footer a:hover{color:var(--text)}
       </article>
     </div>
 
-    <div style="margin-top:72px" class="sec-head reveal">
-      <div><span class="eyebrow">Language qualifications</span><h2 style="font-size:clamp(24px,3vw,32px)">English &amp; <em>IELTS</em></h2></div>
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">LANGUAGE</span><h2>Language <em>courses</em></h2></div>
     </div>
     <div class="langs">
-      <div class="card lang reveal"><b>B2.1</b><h3>English Upper Intermediate</h3><div class="lang-issuer"><img class="lang-logo" src="federico-ii-logo.png" alt="Università di Napoli Federico II logo" width="38" height="38"><p>Università di Napoli Federico II</p></div><div class="meter"><i style="width:72%"></i></div></div>
-      <div class="card lang reveal"><b>B1</b><h3>English Intermediate Specialization</h3><div class="lang-issuer"><img class="lang-logo" src="federico-ii-logo.png" alt="Università di Napoli Federico II logo" width="38" height="38"><p>Università di Napoli Federico II · 2025</p></div><div class="meter"><i style="width:56%"></i></div></div>
-      <div class="card lang reveal"><b>IELTS</b><h3>IELTS Preparation Specialization</h3><p>IELTS preparation qualification</p><div class="meter"><i style="width:64%"></i></div></div>
+      <div class="card lang reveal"><b>B2.1</b><h3>English Upper Intermediate</h3><div class="lang-issuer"><img class="lang-logo" src="federico-ii-logo.png" alt="Università di Napoli Federico II logo" width="38" height="38"><p>Università di Napoli Federico II</p></div></div>
+      <div class="card lang reveal"><b>B1</b><h3>English Intermediate Specialization</h3><div class="lang-issuer"><img class="lang-logo" src="federico-ii-logo.png" alt="Università di Napoli Federico II logo" width="38" height="38"><p>Università di Napoli Federico II · 2025</p></div></div>
+      <div class="card lang reveal"><b>IELTS</b><h3>IELTS Preparation Specialization</h3><div class="lang-issuer"><span class="lang-issuer-mark" aria-hidden="true">IELTS</span><p>IELTS preparation qualification</p></div></div>
     </div>
   </div>
 </section>
@@ -817,7 +890,9 @@ footer a:hover{color:var(--text)}
     <div class="sec-head reveal">
       <div><span class="eyebrow">Open data</span><h2>Research <em>datasets</em></h2></div>
     </div>
+    <div class="filters dataset-filters reveal" id="dataset-filters" role="group" aria-label="Filter datasets by category"></div>
     <div class="ds-grid" id="ds-grid"></div>
+    <div class="ds-toggle-wrap" id="ds-toggle-wrap" hidden><button class="btn sm" id="ds-toggle" type="button" aria-expanded="false"></button></div>
   </div>
 </section>
 
@@ -849,33 +924,6 @@ footer a:hover{color:var(--text)}
   </div>
 </section>
 
-<!-- OPPORTUNITIES -->
-<section id="opportunities">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div><span class="eyebrow">For students &amp; researchers</span><h2>Scholarships &amp; <em>positions</em></h2></div>
-      <p>Computer-science PhD studentships, scholarships and academic jobs, refreshed daily from official university job feeds.</p>
-    </div>
-    <div class="tabs reveal" role="tablist" aria-label="Opportunities">
-      <button role="tab" id="tab-pos" aria-selected="true" aria-controls="panel-pos">Open positions</button>
-      <button role="tab" id="tab-portals" aria-selected="false" aria-controls="panel-portals">Scholarship portals</button>
-    </div>
-    <div role="tabpanel" id="panel-pos" aria-labelledby="tab-pos">
-      <div class="toolbar">
-        <input type="search" id="pos-q" placeholder="Search title, topic or university" aria-label="Search positions">
-        <select id="pos-type" aria-label="Position type"><option value="">All types</option><option>PhD &amp; Scholarships</option><option>Faculty</option><option>Research / Postdoc</option><option>Other</option></select>
-        <select id="pos-sort" aria-label="Sort"><option value="deadline">Closing soonest</option><option value="posted">Newest first</option></select>
-        <span class="count" id="pos-count"></span>
-      </div>
-      <div class="pos-list" id="pos-list"><div class="card empty">Loading positions…</div></div>
-      <p class="note" id="pos-note">Listings are collected automatically from official university vacancy feeds. Always confirm details and deadlines on the official page before applying.</p>
-    </div>
-    <div role="tabpanel" id="panel-portals" aria-labelledby="tab-portals" hidden>
-      <div class="portals" id="portals"></div>
-    </div>
-  </div>
-</section>
-
 <!-- CONTACT -->
 <section id="contact">
   <div class="wrap">
@@ -901,6 +949,33 @@ footer a:hover{color:var(--text)}
           </a>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPPORTUNITIES -->
+<section id="opportunities">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">For students &amp; researchers</span><h2>Scholarships &amp; <em>positions</em></h2></div>
+      <p>Computer-science PhD studentships, scholarships and academic jobs, refreshed daily from official university job feeds.</p>
+    </div>
+    <div class="tabs reveal" role="tablist" aria-label="Opportunities">
+      <button role="tab" id="tab-pos" aria-selected="true" aria-controls="panel-pos">Open positions</button>
+      <button role="tab" id="tab-portals" aria-selected="false" aria-controls="panel-portals">Scholarship portals</button>
+    </div>
+    <div role="tabpanel" id="panel-pos" aria-labelledby="tab-pos">
+      <div class="toolbar">
+        <input type="search" id="pos-q" placeholder="Search title, topic or university" aria-label="Search positions">
+        <select id="pos-type" aria-label="Position type"><option value="">All types</option><option>PhD &amp; Scholarships</option><option>Faculty</option><option>Research / Postdoc</option><option>Other</option></select>
+        <select id="pos-sort" aria-label="Sort"><option value="deadline">Closing soonest</option><option value="posted">Newest first</option></select>
+        <span class="count" id="pos-count"></span>
+      </div>
+      <div class="pos-list" id="pos-list"><div class="card empty">Loading positions…</div></div>
+      <p class="note" id="pos-note">Listings are collected automatically from official university vacancy feeds. Always confirm details and deadlines on the official page before applying.</p>
+    </div>
+    <div role="tabpanel" id="panel-portals" aria-labelledby="tab-portals" hidden>
+      <div class="portals" id="portals"></div>
     </div>
   </div>
 </section>
@@ -937,13 +1012,34 @@ footer a:hover{color:var(--text)}
 
   // datasets
   const dg = document.getElementById('ds-grid');
-  dg.innerHTML = S.datasets.length ? S.datasets.map(d => `
+  const datasetFilters = [
+    {label:'Network Intrusion', categories:['Network Intrusion','DDoS']},
+    {label:'IoT/IIoT', categories:['IoT / IIoT / Vehicles']},
+    {label:'Malware', categories:['Malware']},
+    {label:'Phishing/URL', categories:['Phishing / URL / Email']},
+    {label:'ICS', categories:['Industrial Control (ICS)']},
+    {label:'General ML', categories:['General ML Benchmarks']},
+    {label:'Host Logs', categories:['Host Logs / Insider Threat']}
+  ];
+  const datasetFilter = label => datasetFilters.find(group => group.label === label);
+  const datasetButtons = document.getElementById('dataset-filters');
+  const datasetToggleWrap = document.getElementById('ds-toggle-wrap');
+  const datasetToggle = document.getElementById('ds-toggle');
+  let selectedDatasetFilter = '';
+  let showAllDatasets = false;
+  datasetButtons.innerHTML = `<button type="button" aria-pressed="true" data-category="">All</button>` +
+    datasetFilters.map(group => `<button type="button" aria-pressed="false" data-category="${esc(group.label)}">${esc(group.label)}</button>`).join('');
+  const drawDatasets = () => {
+    const categories = datasetFilter(selectedDatasetFilter)?.categories;
+    const list = S.datasets.filter(d => !categories || categories.includes(d.category));
+    const visible = showAllDatasets ? list : list.slice(0, 6);
+    dg.innerHTML = visible.length ? visible.map(d => `
     <article class="card ds">
       <div class="ds-top"><span class="ds-ic">${svg(d.host) || '<svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>'}</span>
         <div><h3>${esc(d.dataset)}</h3><small class="count">#${esc(d.rank)} · ${esc(d.category)}</small></div></div>
       <p>${esc(d.about)}</p>
       <div class="ds-meta">
-        <span>${esc(d.citations)} citations</span>
+        <span>${Number(d.citations).toLocaleString('en-US')} citations</span>
         <span>${esc(d.createdBy)} · ${esc(d.released)}</span>
         <span>${esc(d.papers)} papers</span>
       </div>
@@ -951,7 +1047,26 @@ footer a:hover{color:var(--text)}
       <div class="ds-act">
         ${safeUrl(d.url) ? `<a class="btn sm" href="${safeUrl(d.url)}" target="_blank" rel="noopener">Dataset page ${arrow}</a>` : ''}
       </div>
-    </article>`).join('') : `<div class="card empty" style="grid-column:1/-1"><h3>Datasets are being prepared</h3><p>Research datasets from the purple-team laboratory and ML projects will be published here with descriptions and download links.</p></div>`;
+    </article>`).join('') : S.datasets.length
+      ? `<div class="card empty" style="grid-column:1/-1"><h3>No datasets in this category</h3></div>`
+      : `<div class="card empty" style="grid-column:1/-1"><h3>Datasets are being prepared</h3><p>Research datasets from the purple-team laboratory and ML projects will be published here with descriptions and download links.</p></div>`;
+    datasetToggleWrap.hidden = list.length <= 6;
+    datasetToggle.setAttribute('aria-expanded', String(showAllDatasets));
+    datasetToggle.textContent = showAllDatasets ? 'Show fewer datasets' : `Show all datasets (${list.length})`;
+  };
+  datasetButtons.addEventListener('click', e => {
+    const button = e.target.closest('button[data-category]');
+    if (!button) return;
+    selectedDatasetFilter = button.dataset.category;
+    showAllDatasets = false;
+    datasetButtons.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    drawDatasets();
+  });
+  datasetToggle.addEventListener('click', () => {
+    showAllDatasets = !showAllDatasets;
+    drawDatasets();
+  });
+  drawDatasets();
 
   // courses
   const CI = {
@@ -960,16 +1075,19 @@ footer a:hover{color:var(--text)}
     code: '<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>',
     phone: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>'
   };
-  document.getElementById('courses').innerHTML = S.courses.map(c => `
+  document.getElementById('courses').innerHTML = S.courses.map(c => {
+    const resources = (c.resources || []).filter(r => String(r.status || '').toLowerCase() !== 'coming soon' && safeUrl(r.url));
+    return `
     <article class="card course">
       <div class="course-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${CI[c.icon] || CI.code}</svg></span>
         <div><h3>${esc(c.name)}</h3><small>${esc(c.level)}</small></div></div>
       <p>${esc(c.about)}</p>
       <details><summary>Course topics (${c.topics.length})</summary><ul>${c.topics.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>
-      <div class="res">${c.resources.map(r => safeUrl(r.url)
-        ? `<a href="${safeUrl(r.url)}" target="_blank" rel="noopener">${esc(r.label)}<em>Open ↗</em></a>`
-        : `<span>${esc(r.label)}<em>Coming soon</em></span>`).join('')}</div>
-    </article>`).join('');
+      ${resources.length
+        ? `<div class="res">${resources.map(r => `<a href="${safeUrl(r.url)}" target="_blank" rel="noopener">${esc(r.label)}<em>Open ↗</em></a>`).join('')}</div>`
+        : '<p class="resources-empty">Materials will be published here during the semester</p>'}
+    </article>`;
+  }).join('');
 
   // FYP ideas
   const SDG = {1:['No Poverty','#E5243B'],2:['Zero Hunger','#DDA63A'],3:['Good Health','#4C9F38'],4:['Quality Education','#C5192D'],5:['Gender Equality','#FF3A21'],6:['Clean Water','#26BDE2'],7:['Clean Energy','#FCC30B'],8:['Decent Work','#A21942'],9:['Industry & Innovation','#FD6925'],10:['Reduced Inequalities','#DD1367'],11:['Sustainable Cities','#FD9D24'],12:['Responsible Consumption','#BF8B2E'],13:['Climate Action','#3F7E44'],14:['Life Below Water','#0A97D9'],15:['Life on Land','#56C02B'],16:['Peace & Justice','#00689D'],17:['Partnerships','#19486A']};
@@ -1005,9 +1123,30 @@ footer a:hover{color:var(--text)}
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const fmt = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}); };
   const daysLeft = iso => { if (!iso) return null; const [y, m, d] = iso.split('-').map(Number); return Math.round((new Date(y, m - 1, d) - today) / 864e5); };
+  const positionKeywords = /\b(?:computer science|cyber(?:security)?|security|machine learning|artificial intelligence|ai|data|software|cryptography|networks?)\b/i;
+  const positionBoilerplate = /^(?:the university of\b.*\b(?:global community|ambitious|one of the best universities)\b|we are ambitious\b|our culture\b)/i;
+  const positionRoleSentence = /\b(?:role|position|post|research fellow|researcher|studentship|ph\.?d|doctoral|lecturer|professor)\b/i;
+  const positionSentences = p => [p.description, p.summary, p.eligibility]
+    .filter(Boolean)
+    .flatMap(text => String(text).replace(/<[^>]*>/g, ' ').split(/(?<=[.!?])\s+(?=[A-Z“])/u))
+    .map(sentence => sentence.trim())
+    .filter(sentence => sentence && !positionBoilerplate.test(sentence));
+  const positionSnippet = p => {
+    const sentences = positionSentences(p);
+    const sentence = sentences.find(text => positionRoleSentence.test(text) && positionKeywords.test(text))
+      || sentences.find(text => positionKeywords.test(text))
+      || sentences[0]
+      || 'See the official listing for position details.';
+    return sentence.length > 280 ? `${sentence.slice(0, 277).trimEnd()}…` : sentence;
+  };
   const drawPos = () => {
     const q = document.getElementById('pos-q').value.trim().toLowerCase(), ty = document.getElementById('pos-type').value, so = document.getElementById('pos-sort').value;
-    let list = POS.filter(p => { const dl = daysLeft(p.deadline); return (dl === null || dl >= 0) && (!ty || p.type === ty) && (!q || [p.title, p.institution, p.summary, p.country].join(' ').toLowerCase().includes(q)); });
+    let list = POS.filter(p => {
+      const dl = daysLeft(p.deadline);
+      const searchable = [p.title, p.description, p.summary].filter(Boolean).join(' ');
+      return (dl === null || dl >= 0) && positionKeywords.test(searchable) && (!ty || p.type === ty)
+        && (!q || [p.title, p.institution, p.summary, p.country].join(' ').toLowerCase().includes(q));
+    });
     list.sort((a, b) => so === 'posted' ? (b.posted || '').localeCompare(a.posted || '') : (a.deadline || '9999').localeCompare(b.deadline || '9999'));
     document.getElementById('pos-count').textContent = `${list.length} open`;
     document.getElementById('pos-list').innerHTML = list.length ? list.map(p => {
@@ -1016,7 +1155,7 @@ footer a:hover{color:var(--text)}
         <div class="pos-head"><div><span class="pos-type">${esc(p.type)}${p.reference ? ' · Ref ' + esc(p.reference) : ''}</span>
           <h3>${esc(p.title)}</h3><div class="inst">${esc(p.institution)}${p.country ? ' · ' + esc(p.country) : ''}</div></div>
           <div class="dl${dl !== null && dl <= 14 ? ' soon' : ''}"><b>${p.deadline ? fmt(p.deadline) : 'Open'}</b><span>${dl === null ? 'No fixed deadline' : dl === 0 ? 'Closes today' : dl + ' days left'}</span></div></div>
-        <p>${esc(p.summary)}</p>
+        <p>${esc(positionSnippet(p))}</p>
         <details><summary>Eligibility, how to apply &amp; contact</summary><dl>
           <dt>Eligibility</dt><dd>${esc(p.eligibility || 'See the official vacancy page for full eligibility criteria.')}</dd>
           <dt>How to apply</dt><dd>${esc(p.how_to_apply)}</dd>
@@ -1062,15 +1201,6 @@ footer a:hover{color:var(--text)}
     var ro=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');ro.unobserve(en.target);}});},{threshold:.12});
     document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});
   }else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
-  // typed roles
-  var roles=['Lecturer, University of Sindh','Cybersecurity educator','Purple-team lab builder','Machine learning researcher','Research mentor'];
-  var el=document.getElementById('typed'),ri=0,ci=roles[0].length,del=true;
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function tick(){var w=roles[ri];
-    if(del){ci--;if(ci<=0){del=false;ri=(ri+1)%roles.length;}}
-    else{ci++;if(ci>=roles[ri].length){del=true;el.textContent=roles[ri];return setTimeout(tick,2200);}}
-    el.textContent=roles[ri].slice(0,Math.max(ci,0));setTimeout(tick,del?35:70);}
-  if(!reduce)setTimeout(tick,2600);
   // cert filters
   var fb=[].slice.call(document.querySelectorAll('.filters button'));
   fb.forEach(function(b){b.addEventListener('click',function(){
@@ -1089,5 +1219,6 @@ footer a:hover{color:var(--text)}
   document.getElementById('yr').textContent=new Date().getFullYear();
 })();
 </script>
+<script type="module" src="js/phase1.js"></script>
 </body>
 </html>
