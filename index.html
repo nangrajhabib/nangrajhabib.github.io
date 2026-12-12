@@ -93,9 +93,8 @@ img{max-width:100%;display:block}
 .brand small{display:block;font:500 11px var(--mono);color:var(--dim);letter-spacing:.04em}
 .links{display:flex;align-items:center;gap:4px}
 .links a{font-size:14px;color:var(--muted);padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
-.links a:hover{color:var(--text);background:var(--surface-2)}
+.links a:hover{color:var(--text)}
 .links a.active{color:var(--text);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
-.links a:focus:not(:focus-visible){outline:none;box-shadow:none}
 .nav-actions{display:flex;align-items:center;gap:8px}
 .icon-btn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;transition:border-color .2s}
 .icon-btn:hover{border-color:var(--line-2)}
@@ -104,12 +103,14 @@ img{max-width:100%;display:block}
 .cmd-trigger{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:38px;padding:0 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);font:500 11px var(--mono);cursor:pointer}
 .cmd-trigger:hover{border-color:var(--line-2);color:var(--text)}
 .section-dots{display:none}
-@media (min-width:1024px) and (max-width:1180px){
+@media (min-width:1024px) and (max-width:1279px){
   .nav .wrap{gap:10px}
-  .brand{gap:8px;font-size:13px}
-  .brand small{font-size:10px}
-  .links{gap:0}
-  .links a{font-size:12px;padding:8px 4px}
+  .brand{gap:8px;font-size:12px}
+  .brand small{display:none}
+  .links{flex:1;justify-content:flex-end;gap:0}
+  .links a{font-size:clamp(10px,1vw,12px);padding:8px clamp(2px,.3vw,4px)}
+  .nav-actions{gap:4px}
+  .cmd-trigger{min-width:40px;padding-inline:7px}
 }
 @media (max-width:1023px){
   .links{position:fixed;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px 16px 20px;gap:2px;
@@ -126,6 +127,11 @@ img{max-width:100%;display:block}
   .brand-photo{width:32px;height:32px}
   .cmd-trigger{min-width:40px;padding:0 7px}
 }
+.brand>span{white-space:nowrap}
+.focus-pill{position:fixed;top:76px;left:50%;z-index:49;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:7px 10px 7px 13px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--muted);font:500 12px var(--mono);box-shadow:0 8px 24px rgba(0,0,0,.2);transform:translateX(-50%)}
+.focus-pill[hidden]{display:none}
+.focus-pill button{display:grid;width:24px;height:24px;place-items:center;padding:0;border:0;border-radius:50%;background:var(--surface-2);color:var(--text);font:600 16px/1 var(--sans);cursor:pointer}
+.focus-pill button:hover{color:var(--accent)}
 @media (min-width:1200px){
   .section-dots{position:fixed;z-index:40;top:50%;right:18px;display:flex;flex-direction:column;gap:14px;transform:translateY(-50%)}
   .section-dots a{position:relative;display:grid;width:14px;height:14px;place-items:center;border-radius:50%;color:var(--muted)}
@@ -150,7 +156,7 @@ h2{font:600 clamp(30px,4vw,44px)/1.1 var(--sans);letter-spacing:-.03em;margin-to
 h2 em,h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent);letter-spacing:-.01em}
 .lead{color:var(--muted);font-size:17px;max-width:62ch}
 
-section{padding-block:clamp(56px,7vw,88px);position:relative}
+section{padding-block:clamp(48px,6vw,72px);position:relative}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
 .sec-head p{margin:0;max-width:44ch;color:var(--muted)}
 
@@ -160,19 +166,20 @@ section{padding-block:clamp(56px,7vw,88px);position:relative}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 
 /* hero */
-.hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center}
-.hero h1{font:700 clamp(40px,5.8vw,70px)/1.02 var(--sans);letter-spacing:-.045em;margin:18px 0}
+.hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:start}
+.hero h1{font:700 clamp(36px,4.7vw,58px)/1.02 var(--sans);letter-spacing:-.045em;margin:14px 0}
 .hero h1 em{display:block;font-size:.98em}
 .role{font:500 15px var(--mono);color:var(--muted);margin-bottom:18px;min-height:24px}
 .role b{color:var(--text);font-weight:500}
-.terminal{max-width:620px}
+.terminal{max-width:620px;min-height:0;margin-bottom:18px}
 .terminal-form{display:flex;align-items:center;gap:8px;min-width:0}
 .terminal-prompt{color:var(--accent);flex:none}
 .terminal-input{flex:1;min-width:0;padding:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;caret-color:var(--accent)}
+.terminal-input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
 .terminal-input::placeholder{color:var(--dim);opacity:1}
-.terminal-output{height:120px;overflow:auto;margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);color:var(--muted);font:400 12px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:var(--line-2) transparent}
-.terminal-hint{color:var(--dim)}
-.terminal-output .terminal-hint code{color:var(--accent);font:inherit}
+.terminal-output{min-height:44px;max-height:140px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);color:var(--muted);font:400 12px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:var(--line-2) transparent}
+.terminal-lines{min-height:0}
+.terminal-lines:empty{display:none}
 .terminal-command{color:var(--accent)}
 .terminal-response{color:var(--muted)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
@@ -253,21 +260,22 @@ section{padding-block:clamp(56px,7vw,88px);position:relative}
 .r-card{padding:26px 22px;position:relative;overflow:hidden}
 .r-card:hover{transform:translateY(-4px)}
 .r-card[role="button"]{width:100%;font:inherit;text-align:left;color:inherit;cursor:pointer}
-.r-card[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 4px var(--glow)}
+.r-card[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 14px var(--glow)}
 .r-card .num{font:500 12px var(--mono);color:var(--dim)}
 .r-card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin:18px 0 20px;
   background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,transparent),transparent);border:1px solid var(--line);color:var(--accent)}
 .r-card .ic svg{width:22px;height:22px}
 .r-card h3{font-size:18px;margin-bottom:8px}
 .r-card p{margin:0;color:var(--muted);font-size:14.5px}
-body[data-focus] #skills [data-tags],body[data-focus] #certifications [data-tags],body[data-focus] #projects [data-tags],body[data-focus] #teaching .fyp[data-tags]{opacity:.4;transition:opacity .2s,box-shadow .2s,outline-color .2s}
+body[data-focus] #skills [data-tags],body[data-focus] #certifications [data-tags],body[data-focus] #projects [data-tags],body[data-focus] #teaching .fyp[data-tags]{opacity:.45;transition:opacity .2s,box-shadow .2s,outline-color .2s}
 body[data-focus="cybersecurity"] #skills [data-tags~="cybersecurity"],body[data-focus="cybersecurity"] #certifications [data-tags~="cybersecurity"],body[data-focus="cybersecurity"] #projects [data-tags~="cybersecurity"],body[data-focus="cybersecurity"] #teaching .fyp[data-tags~="cybersecurity"],
 body[data-focus="data-science"] #skills [data-tags~="data-science"],body[data-focus="data-science"] #certifications [data-tags~="data-science"],body[data-focus="data-science"] #projects [data-tags~="data-science"],body[data-focus="data-science"] #teaching .fyp[data-tags~="data-science"],
 body[data-focus="artificial-intelligence"] #skills [data-tags~="artificial-intelligence"],body[data-focus="artificial-intelligence"] #certifications [data-tags~="artificial-intelligence"],body[data-focus="artificial-intelligence"] #projects [data-tags~="artificial-intelligence"],body[data-focus="artificial-intelligence"] #teaching .fyp[data-tags~="artificial-intelligence"],
-body[data-focus="cs-education"] #skills [data-tags~="cs-education"],body[data-focus="cs-education"] #certifications [data-tags~="cs-education"],body[data-focus="cs-education"] #projects [data-tags~="cs-education"],body[data-focus="cs-education"] #teaching .fyp[data-tags~="cs-education"]{opacity:1;outline:2px solid var(--accent);outline-offset:3px;box-shadow:0 0 0 6px var(--glow)}
+body[data-focus="cs-education"] #skills [data-tags~="cs-education"],body[data-focus="cs-education"] #certifications [data-tags~="cs-education"],body[data-focus="cs-education"] #projects [data-tags~="cs-education"],body[data-focus="cs-education"] #teaching .fyp[data-tags~="cs-education"]{opacity:1;outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 0 14px var(--glow)}
 
 /* project */
 .project{padding:36px;display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;overflow:hidden;position:relative}
+.project>div:first-child{align-self:start}
 .project::after{content:"";position:absolute;right:0;top:-120px;width:min(360px,40%);height:360px;border-radius:50%;background:radial-gradient(var(--glow),transparent 70%);pointer-events:none}
 .award{display:inline-flex;gap:8px;align-items:center;font:600 12px var(--sans);color:var(--gold);padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);background:color-mix(in srgb,var(--gold) 10%,transparent)}
 .award svg{width:14px;height:14px}
@@ -304,9 +312,11 @@ body[data-focus="cs-education"] #skills [data-tags~="cs-education"],body[data-fo
 .simulation-dot{position:absolute;z-index:4;left:52px;top:0;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--glow),0 0 18px var(--accent);opacity:0;transform:translate(-50%,-50%);pointer-events:none}
 .pipeline.is-running .simulation-dot{opacity:1;transition:top .55s cubic-bezier(.2,.8,.2,1),opacity .2s}
 .pipeline.is-complete .simulation-dot{opacity:0;transition:opacity .3s .25s}
-.simulation-console{height:150px;flex:none;margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--muted);font:400 11px/1.55 var(--mono);overflow:auto;scrollbar-color:var(--line-2) transparent}
+.simulation-console{height:42px;flex:none;margin:12px 0 0;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--muted);font:400 11px/1.55 var(--mono);overflow:hidden;scrollbar-color:var(--line-2) transparent;transition:height .25s ease}
+.simulation-console.has-output{height:150px;overflow:auto}
 .simulation-console[hidden]{display:none}
-.sim-console-head{margin-bottom:7px;color:var(--accent);font-size:10px;letter-spacing:.08em}
+.sim-console-head{display:none;margin-bottom:7px;color:var(--accent);font-size:10px;letter-spacing:.08em}
+.simulation-console.has-output .sim-console-head{display:block}
 .sim-console-lines{display:grid;gap:3px}
 .sim-console-lines div{overflow-wrap:anywhere}
 .sim-console-lines div:last-child{color:var(--accent-2)}
@@ -322,14 +332,15 @@ body[data-focus="cs-education"] #skills [data-tags~="cs-education"],body[data-fo
 .skill-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
 .skill-tool{position:relative;z-index:0;display:flex;min-width:0;min-height:94px;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 6px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--muted);text-align:center;transition:border-color .2s,background .2s,color .2s}
 .skill-tool:hover,.skill-tool:focus-visible{z-index:4;border-color:var(--line-2);background:var(--surface-2);color:var(--text);outline:2px solid var(--accent);outline-offset:2px}
-.skill-mark{position:relative;display:grid;width:34px;height:34px;place-items:center;color:var(--accent)}
+.skill-mark{position:relative;display:grid;width:28px;height:28px;place-items:center;color:var(--accent)}
 .skill-mark.has-icon .skill-fallback{opacity:0}
 .skill-fallback{display:grid;place-items:center;transition:opacity .15s}
 .skill-fallback svg{width:28px;height:28px}
-.skill-icon{position:absolute;inset:2px;width:30px;height:30px;object-fit:contain;filter:brightness(0) invert(1);opacity:0;transition:opacity .15s}
+.skill-icon{position:absolute;inset:0;width:28px;height:28px;object-fit:contain;filter:brightness(0) invert(1);opacity:0;transition:opacity .15s}
+.skill-svg-icon{width:28px;height:28px;object-fit:contain;color:#e6edf3}
 .skill-icon.is-loaded{opacity:1}
-.skill-icon-pair{position:absolute;inset:2px;display:flex;align-items:center;justify-content:center;gap:1px}
-.skill-icon-pair .skill-icon{position:static;width:15px;height:25px;opacity:0}
+.skill-icon-pair{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1px}
+.skill-icon-pair .skill-icon{position:static;width:14px;height:24px;opacity:0}
 .skill-icon-pair .skill-icon.is-loaded{opacity:1}
 .skill-name{font-size:11.5px;line-height:1.25;overflow-wrap:anywhere}
 .skill-tooltip{position:absolute;z-index:8;left:50%;bottom:calc(100% + 8px);width:max-content;max-width:min(230px,calc(100vw - 48px));padding:8px 11px;border:1px solid var(--line-2);border-radius:9px;background:var(--text);color:var(--bg);font:500 11px/1.4 var(--sans);text-align:left;opacity:0;visibility:hidden;transform:translate(calc(-50% + var(--tooltip-shift-x,0px)),4px);transition:opacity .16s,transform .16s,visibility .16s;pointer-events:none}
@@ -603,7 +614,7 @@ footer a:hover{color:var(--text)}
       <a href="#contact" data-nav-group="contact">Contact</a>
     </nav>
     <div class="nav-actions">
-      <button class="cmd-trigger" id="command-open" type="button" aria-label="Open command palette">⌘K</button>
+      <button class="cmd-trigger" id="command-open" type="button" aria-label="Open command palette">Ctrl K</button>
       <button class="icon-btn" id="theme" aria-label="Toggle light and dark theme">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
@@ -613,6 +624,10 @@ footer a:hover{color:var(--text)}
     </div>
   </div>
 </header>
+<div class="focus-pill" id="focus-pill" role="status" hidden>
+  <span id="focus-pill-label"></span>
+  <button id="focus-pill-clear" type="button" aria-label="Clear research focus filter">×</button>
+</div>
 <nav class="section-dots" id="section-dots" aria-label="Page sections">
   <a href="#about" data-nav-group="about" aria-label="About"><span>About</span></a>
   <a href="#experience" data-nav-group="experience" aria-label="Experience"><span>Experience</span></a>
@@ -635,12 +650,14 @@ footer a:hover{color:var(--text)}
         <span class="eyebrow">Computer Science · Cybersecurity</span>
         <h1>Building knowledge.<em>Securing the future.</em></h1>
         <div class="role terminal" aria-label="Interactive terminal">
-          <div class="terminal-output" id="terminal-output" aria-hidden="true"><div class="terminal-hint">Enter a command — try <code>help</code>.</div></div>
-          <form class="terminal-form" id="terminal-form">
-            <label class="sr-only" for="terminal-input">Terminal command</label>
-            <span class="terminal-prompt" aria-hidden="true">&gt;</span>
-            <input class="terminal-input" id="terminal-input" type="text" placeholder="try: help" autocomplete="off" autocapitalize="off" spellcheck="false" aria-keyshortcuts="ArrowUp ArrowDown Enter">
-          </form>
+          <div class="terminal-output" id="terminal-output">
+            <div class="terminal-lines" id="terminal-lines" aria-hidden="true"></div>
+            <form class="terminal-form" id="terminal-form">
+              <label class="sr-only" for="terminal-input">Terminal command</label>
+              <span class="terminal-prompt" aria-hidden="true">&gt;</span>
+              <input class="terminal-input" id="terminal-input" type="text" placeholder="try: help" autocomplete="off" autocapitalize="off" spellcheck="false" aria-keyshortcuts="ArrowUp ArrowDown Enter">
+            </form>
+          </div>
           <span class="sr-only" id="terminal-announcer" aria-live="polite" aria-atomic="true"></span>
         </div>
         <p class="lead">Lecturer at the University of Sindh — teaching cybersecurity by building real labs.</p>
@@ -836,11 +853,6 @@ footer a:hover{color:var(--text)}
       </div>
       <div class="sim-column">
         <button class="btn sm simulate-btn" id="simulate-attack" type="button" aria-controls="simulation-console" aria-label="Run simulated attack sequence; no network traffic will be generated">▶ Simulate attack</button>
-        <div class="simulation-console" id="simulation-console" role="log" aria-live="polite" aria-relevant="additions" aria-label="Simulated attack console output" tabindex="0">
-          <div class="sim-console-head">SIMULATION · NO NETWORK TRAFFIC GENERATED</div>
-          <div class="sim-console-empty">Ready. Run the demonstration to see the simulated event stream.</div>
-          <div class="sim-console-lines" id="simulation-console-lines"></div>
-        </div>
         <div class="pipeline" role="group" aria-labelledby="pipe-heading">
           <span class="simulation-dot" aria-hidden="true" hidden></span>
           <div class="pipe-title"><span id="pipe-heading">DETECTION → RESPONSE PIPELINE</span><i>● SIMULATED</i></div>
@@ -864,6 +876,11 @@ footer a:hover{color:var(--text)}
             <span class="sn" aria-hidden="true">05</span><div><b>Automated response</b><small>Shuffle SOAR → firewall block</small></div><em>RESPOND</em>
             <span class="stage-tooltip" aria-hidden="true">Triggers a simulated defensive block.</span>
           </div>
+        </div>
+        <div class="simulation-console" id="simulation-console" role="log" aria-live="polite" aria-relevant="additions" aria-label="Simulated attack console output" tabindex="0">
+          <div class="sim-console-head">SIMULATION · NO NETWORK TRAFFIC GENERATED</div>
+          <div class="sim-console-empty">Ready — press ▶ Simulate attack</div>
+          <div class="sim-console-lines" id="simulation-console-lines"></div>
         </div>
       </div>
     </article>
@@ -1125,8 +1142,8 @@ footer a:hover{color:var(--text)}
     <h2 class="sr-only" id="command-title">Command palette</h2>
     <div class="command-search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-      <input id="command-query" type="search" placeholder="Search sections, projects, credentials, datasets…" autocomplete="off" aria-label="Search the portfolio" aria-controls="command-results">
-      <kbd>ESC</kbd>
+      <input id="command-query" type="search" placeholder="Search sections, skills, projects, publications, credentials, datasets…" autocomplete="off" aria-label="Search the portfolio" aria-controls="command-results">
+      <kbd id="command-shortcut">Ctrl K</kbd>
     </div>
     <div class="command-results" id="command-results" role="listbox" aria-label="Search results" aria-live="polite"></div>
     <p class="command-hint" id="command-hint">↑↓ to navigate · Enter to open · Esc to close</p>

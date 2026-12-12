@@ -9,6 +9,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const terminalForm = required('#terminal-form');
 const terminalInput = required('#terminal-input');
 const terminalOutput = required('#terminal-output');
+const terminalLines = required('#terminal-lines');
 const terminalAnnouncer = required('#terminal-announcer');
 const terminalHistory = [];
 let historyIndex = 0;
@@ -83,8 +84,8 @@ const addTerminalLine = (text, className) => {
   const line = document.createElement('div');
   line.className = className;
   line.textContent = text;
-  terminalOutput.append(line);
-  while (terminalOutput.children.length > 40) terminalOutput.firstElementChild.remove();
+  terminalLines.append(line);
+  while (terminalLines.children.length > 40) terminalLines.firstElementChild.remove();
   terminalOutput.scrollTop = terminalOutput.scrollHeight;
   return line;
 };
@@ -99,19 +100,12 @@ terminalForm.addEventListener('submit', async event => {
   historyIndex = terminalHistory.length;
 
   if (rawCommand.toLowerCase() === 'clear') {
-    const hint = document.createElement('div');
-    hint.className = 'terminal-hint';
-    hint.append('Enter a command — try ');
-    const code = document.createElement('code');
-    code.textContent = 'help';
-    hint.append(code, '.');
-    terminalOutput.replaceChildren(hint);
+    terminalLines.replaceChildren();
     terminalOutput.scrollTop = 0;
     terminalAnnouncer.textContent = 'Terminal cleared.';
     return;
   }
 
-  terminalOutput.querySelector('.terminal-hint')?.remove();
   addTerminalLine(`> ${rawCommand}`, 'terminal-command');
   const result = commandOutput(rawCommand);
   const response = result.lines.join('\n');

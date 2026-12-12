@@ -24,6 +24,10 @@ const sections = Object.entries(sectionGroups).map(([id, group]) => {
 
 const headerLinks = [...document.querySelectorAll('#links [data-nav-group]')];
 const sectionDots = [...document.querySelectorAll('#section-dots [data-nav-group]')];
+let scrollSpyPaused = false;
+let resumeScrollSpyTimer;
+let activeScrollEndHandler;
+let scrollSpy;
 
 const setActiveGroup = group => {
   headerLinks.forEach(link => {
@@ -53,9 +57,44 @@ const nearestSectionAtCenter = candidates => {
     .sort((a, b) => a.distance - b.distance)[0];
 };
 
+const resumeScrollSpy = () => {
+  if (!scrollSpyPaused) return;
+  scrollSpyPaused = false;
+  window.clearTimeout(resumeScrollSpyTimer);
+  if (activeScrollEndHandler) {
+    window.removeEventListener('scrollend', activeScrollEndHandler);
+    activeScrollEndHandler = null;
+  }
+  const current = nearestSectionAtCenter(sections);
+  if (current) setActiveGroup(current.group);
+};
+
+const pauseScrollSpy = () => {
+  scrollSpyPaused = true;
+  window.clearTimeout(resumeScrollSpyTimer);
+  if (activeScrollEndHandler) window.removeEventListener('scrollend', activeScrollEndHandler);
+  activeScrollEndHandler = resumeScrollSpy;
+  window.addEventListener('scrollend', activeScrollEndHandler, {once: true});
+  resumeScrollSpyTimer = window.setTimeout(resumeScrollSpy, 700);
+};
+
+headerLinks.forEach(link => {
+  link.addEventListener('click', event => {
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    setActiveGroup(link.dataset.navGroup);
+    pauseScrollSpy();
+    if (window.location.hash !== link.hash) history.pushState(null, '', link.hash);
+    target.scrollIntoView({behavior: reducedMotion ? 'auto' : 'smooth', block: 'start'});
+    link.blur();
+  });
+});
+
 if ('IntersectionObserver' in window) {
   const visible = new Set();
-  const scrollSpy = new IntersectionObserver(entries => {
+  scrollSpy = new IntersectionObserver(entries => {
+    if (scrollSpyPaused) return;
     entries.forEach(entry => {
       const item = sections.find(candidate => candidate.section === entry.target);
       if (!item) return;
@@ -68,6 +107,7 @@ if ('IntersectionObserver' in window) {
   sections.forEach(item => scrollSpy.observe(item.section));
 } else {
   const updateScrollSpy = () => {
+    if (scrollSpyPaused) return;
     const current = nearestSectionAtCenter(sections);
     if (current) setActiveGroup(current.group);
   };
@@ -76,10 +116,22 @@ if ('IntersectionObserver' in window) {
 }
 
 const focusCards = [...document.querySelectorAll('.r-card[data-focus]')];
+const focusPill = document.getElementById('focus-pill');
+const focusPillLabel = document.getElementById('focus-pill-label');
+const focusPillClear = document.getElementById('focus-pill-clear');
+const focusLabels = {
+  cybersecurity: 'Cybersecurity',
+  'data-science': 'Data science',
+  'artificial-intelligence': 'Artificial intelligence',
+  'cs-education': 'CS education'
+};
 const clearResearchFocus = () => {
   delete document.body.dataset.focus;
+  focusPill.hidden = true;
   focusCards.forEach(card => card.setAttribute('aria-pressed', 'false'));
 };
+
+focusPillClear.addEventListener('click', clearResearchFocus);
 
 focusCards.forEach(card => {
   card.addEventListener('click', () => {
@@ -88,6 +140,8 @@ focusCards.forEach(card => {
       return;
     }
     document.body.dataset.focus = card.dataset.focus;
+    focusPillLabel.textContent = `Showing: ${focusLabels[card.dataset.focus] || card.dataset.focus}`;
+    focusPill.hidden = false;
     focusCards.forEach(item => item.setAttribute('aria-pressed', String(item === card)));
   });
   card.addEventListener('keydown', event => {
@@ -102,6 +156,11 @@ const dialog = document.getElementById('command-palette');
 const openButton = document.getElementById('command-open');
 const queryInput = document.getElementById('command-query');
 const results = document.getElementById('command-results');
+const shortcutLabel = /mac/i.test(navigator.userAgentData?.platform || navigator.platform || '') ? '⌘K' : 'Ctrl K';
+openButton.textContent = shortcutLabel;
+openButton.setAttribute('aria-label', `Open command palette (${shortcutLabel})`);
+openButton.setAttribute('aria-keyshortcuts', shortcutLabel === '⌘K' ? 'Meta+K' : 'Control+K');
+document.getElementById('command-shortcut').textContent = shortcutLabel;
 let resultItems = [];
 let resultData = [];
 let selectedIndex = 0;
@@ -118,7 +177,7 @@ const paletteItems = () => {
   document.querySelectorAll('#projects .project').forEach(project => {
     items.push({
       label: project.querySelector('h3')?.textContent.trim() || 'Featured project',
-      hint: 'Featured work',
+      hint: 'Featured work · Purple Team SOC Lab · Splunk SIEM',
       kind: 'Project',
       target: project
     });
@@ -129,6 +188,22 @@ const paletteItems = () => {
       hint: cert.querySelector('p')?.textContent.trim() || 'Credential',
       kind: 'Credential',
       target: cert
+    });
+  });
+  document.querySelectorAll('#skills .skill-tool, #skills .skill-practice').forEach(skill => {
+    items.push({
+      label: skill.querySelector('.skill-name, .skill-practice-name')?.textContent.trim() || 'Skill',
+      hint: skill.querySelector('.skill-tooltip')?.textContent.replace(/^Used in:\s*/, '') || 'Technical skill',
+      kind: 'Skill',
+      target: skill
+    });
+  });
+  document.querySelectorAll('#publications .pub').forEach(publication => {
+    items.push({
+      label: publication.querySelector('h3')?.textContent.trim() || 'Publication',
+      hint: `${publication.querySelector('.kind')?.textContent.trim() || 'Publication'} · ${publication.querySelector('.yr')?.textContent.trim() || ''}`,
+      kind: 'Publication',
+      target: publication
     });
   });
   (window.SITE?.datasets || []).forEach(dataset => {
@@ -183,11 +258,13 @@ const renderPaletteResults = () => {
   const query = queryInput.value;
   const allItems = paletteItems();
   const ranked = allItems
-    .map((item, originalIndex) => ({
-      item,
-      originalIndex,
-      score: fuzzyScore(query, `${item.label} ${item.hint} ${item.kind}`)
-    }))
+    .map((item, originalIndex) => {
+      const labelScore = fuzzyScore(query, item.label);
+      const hintScore = fuzzyScore(query, item.hint);
+      const combinedScore = fuzzyScore(query, `${item.label} ${item.hint} ${item.kind}`);
+      const weightedHintScore = item.kind === 'Project' ? hintScore * 0.1 : hintScore + 10;
+      return {item, originalIndex, score: Math.min(labelScore, weightedHintScore, combinedScore)};
+    })
     .filter(result => Number.isFinite(result.score))
     .sort((a, b) => a.score - b.score || a.originalIndex - b.originalIndex)
     .slice(0, 24);
@@ -273,8 +350,13 @@ document.addEventListener('keydown', event => {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
     event.preventDefault();
     openPalette(document.activeElement);
-  } else if (event.key === 'Escape' && document.body.dataset.focus) {
-    clearResearchFocus();
+  } else if (event.key === 'Escape') {
+    if (dialog.open) {
+      event.preventDefault();
+      dialog.close();
+    } else if (document.body.dataset.focus) {
+      clearResearchFocus();
+    }
   }
 });
 
