@@ -1007,7 +1007,7 @@ footer a:hover{color:var(--text)}
       </article>`; }).join('') : '<div class="card empty"><h3>No matching positions right now</h3><p>New listings are added daily. Meanwhile, browse the scholarship portals tab.</p></div>';
   };
   ['pos-q', 'pos-type', 'pos-sort'].forEach(id => document.getElementById(id).addEventListener('input', drawPos));
-  fetch('data/positions.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+  fetch(`data/positions.json?v=${Date.now()}`, {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
     POS = d.positions || [];
     if (d.updated) document.getElementById('pos-note').textContent = `Last updated ${new Date(d.updated).toLocaleString('en-GB', {dateStyle: 'medium', timeStyle: 'short'})} from ${(d.sources || []).length} official university vacancy feeds. Always confirm details and deadlines on the official page before applying.`;
     drawPos();
