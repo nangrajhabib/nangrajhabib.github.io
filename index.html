@@ -89,8 +89,7 @@ img{max-width:100%;display:block}
 .nav.scrolled{border-bottom-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:-.01em}
-.mono-badge{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:700 13px var(--sans);
-  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#04231f}
+.brand-photo{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);background:var(--surface-2)}
 .brand small{display:block;font:500 11px var(--mono);color:var(--dim);letter-spacing:.04em}
 .links{display:flex;align-items:center;gap:4px}
 .links a{font-size:14px;color:var(--muted);padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
@@ -363,10 +362,10 @@ footer a:hover{color:var(--text)}
 .sdg-chips button{min-width:44px;height:40px;border-radius:9px;border:2px solid transparent;color:#fff;font:700 13px var(--sans);cursor:pointer;opacity:.55;padding:0 10px}
 .sdg-chips button[aria-pressed="true"]{opacity:1;border-color:var(--text)}
 .sdg-chips button.all{background:var(--surface-2);color:var(--text);opacity:1}
-.fyp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.fyp{padding:20px;display:flex;flex-direction:column;gap:10px}
-.fyp h3{font-size:16px;line-height:1.3}
-.fyp p{margin:0;color:var(--muted);font-size:14px}
+.fyp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fyp{padding:22px;display:flex;flex-direction:column;gap:12px;border-top:3px solid color-mix(in srgb,var(--accent) 70%,transparent)}
+.fyp h3{font-size:17px;line-height:1.35;margin:0}
+.fyp p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
 .fyp-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .sdg{display:inline-grid;place-items:center;min-width:30px;height:26px;padding:0 6px;border-radius:6px;color:#fff;font:700 11.5px var(--sans)}
 .gen{font:600 11.5px var(--sans);padding:4px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
@@ -452,7 +451,7 @@ footer a:hover{color:var(--text)}
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="#top" class="brand" aria-label="Habibullah Nangraj — home">
-      <span class="mono-badge">HN</span>
+      <img class="brand-photo" src="photo.jpg" alt="" width="36" height="36">
       <span>Habibullah Nangraj<small>CS · CYBERSECURITY</small></span>
     </a>
     <nav class="links" id="links" aria-label="Primary">
@@ -575,7 +574,7 @@ footer a:hover{color:var(--text)}
           <div class="t-org">University of Sindh, Jamshoro</div>
           <ul>
             <li>Teach undergraduate courses in Information Security, Machine Learning, and Object-Oriented Programming (Java), along with other core computer science courses.</li>
-            <li>Supervised the final-year projects of 54 BS Computer Science students, counselling and mentoring them in research.</li>
+            <li>Supervised 54 BS Computer Science projects, counselling and mentoring them in research.</li>
             <li>Designed a hands-on purple-team SOC laboratory used to demonstrate real-world attack detection and automated response.</li>
           </ul>
           <div class="tags"><span class="tag">Information Security</span><span class="tag">Machine Learning</span><span class="tag">Java / OOP</span><span class="tag">Research Supervision</span></div>
@@ -731,7 +730,7 @@ footer a:hover{color:var(--text)}
         <h3>M.Phil. in Computer Science</h3>
         <div class="org">University of Sindh, Jamshoro</div>
         <p>Research Topic: <em>“Towards Efficient Mutation Testing”</em></p>
-        <p>Supervised by Dr. Gulsher Laghari (Associate Professor, Computer Science, University of Sindh, Jamshoro). Conducted under an HEC-funded NRPU (National Research Program for Universities) research project.</p>
+        <p>Supervised by <a href="https://glaghari.github.io/" target="_blank" rel="noopener">Dr. Gulsher Laghari</a> (Associate Professor, Computer Science, University of Sindh, Jamshoro). Conducted under an HEC-funded NRPU (National Research Program for Universities) research project.</p>
         <span class="badge">HEC-funded research</span>
       </div>
       <div class="card edu reveal">
@@ -758,7 +757,7 @@ footer a:hover{color:var(--text)}
           <span class="kind">Thesis · Software engineering</span>
           <h3>“Towards Efficient Mutation Testing”</h3>
           <p>Research focused on improving the efficiency and effectiveness of mutation testing, with emphasis on automated mutant generation and analysis for assessing and improving software test-suite quality.</p>
-          <p><strong>Supervisor:</strong> Dr. Gulsher Laghari (Associate Professor, Computer Science, University of Sindh, Jamshoro).</p>
+          <p><strong>Supervisor:</strong> <a href="https://glaghari.github.io/" target="_blank" rel="noopener">Dr. Gulsher Laghari</a> (Associate Professor, Computer Science, University of Sindh, Jamshoro).</p>
         </div>
         <span class="award" style="align-self:center">M.Phil.</span>
       </article>
@@ -799,7 +798,7 @@ footer a:hover{color:var(--text)}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="eyebrow">Open data</span><h2>Research <em>datasets</em></h2></div>
-      <p>Ranked by mentions across 14,301 IEEE Xplore papers (2020–2026). Counts are based on dataset names in titles, abstracts or author keywords; 2026 results run through 10 December.</p>
+      <p>Ranked by citations across 14,301 IEEE Xplore papers (2020–2026). Citation totals are counted for papers that name each dataset in the title, abstract or author keywords; 2026 results run through 10 December.</p>
     </div>
     <div class="ds-grid" id="ds-grid"></div>
   </div>
@@ -925,7 +924,12 @@ footer a:hover{color:var(--text)}
     <article class="card ds">
       <div class="ds-top"><span class="ds-ic">${svg(d.host) || '<svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>'}</span>
         <div><h3>${esc(d.dataset)}</h3><small class="count">#${esc(d.rank)} · ${esc(d.category)}</small></div></div>
-      <p>Named in ${esc(d.papers)} IEEE Xplore papers: ${esc(d.conference)} conference and ${esc(d.journal)} journal papers. ${esc(d.papers2025)} papers in 2025 · ${esc(d.papers2026)} in 2026.</p>
+      <p>${esc(d.about)}</p>
+      <div class="ds-meta">
+        <span>${esc(d.citations)} citations</span>
+        <span>${esc(d.createdBy)} · ${esc(d.released)}</span>
+        <span>${esc(d.papers)} papers</span>
+      </div>
       <div class="ds-meta"><span>${esc(d.access)}</span></div>
       <div class="ds-act">
         ${safeUrl(d.url) ? `<a class="btn sm" href="${safeUrl(d.url)}" target="_blank" rel="noopener">Dataset page ${arrow}</a>` : ''}

@@ -21,13 +21,17 @@
 ## Add a dataset
 In `data/content.js`, add an object inside `datasets: [ ... ]`:
 ```js
-{ name: "Purple Team Lab Alerts 2026", host: "kaggle",
-  description: "Labelled Suricata and Splunk alerts from simulated attacks.",
-  page: "https://www.kaggle.com/datasets/...", download: "https://.../data.zip",
-  format: "CSV", size: "120 MB", records: "1.2M rows", license: "CC BY 4.0",
-  tags: ["Cybersecurity", "IDS"], year: 2026, cite: "" },
+{
+  rank: 1, dataset: "Dataset name", category: "Network Intrusion",
+  about: "A concise description of the dataset, creator and release period.",
+  createdBy: "Creator or institution", released: "2026",
+  papers: 100, conference: 80, journal: 20,
+  citations: 1250, citationsPerPaper: 12.5,
+  papers2025: 30, papers2026: 40,
+  access: "Free download", url: "https://example.org/dataset"
+},
 ```
-`host` can be `kaggle`, `github`, `zenodo`, `hf` (Hugging Face) or `""`.
+Keep `rank` in descending citation order and update citation totals with the corresponding papers, publisher split and access details.
 
 ## Add lecture slides / lab manuals
 Upload PDFs to the repo (for example `materials/infosec/lab-manual.pdf`) or Google Drive, then put the link in the matching `url: ""` in `courses`. Empty links show "Coming soon".
