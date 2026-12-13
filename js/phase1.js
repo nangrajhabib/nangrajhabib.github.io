@@ -55,7 +55,7 @@ const commandOutput = rawCommand => {
     };
   }
   if (command === 'whoami') {
-    return {lines: ['Habibullah Nangraj — Lecturer in Computer Science at the University of Sindh.']};
+    return {lines: ['Habibullah Nangraj — Lecturer in Computer Science.']};
   }
   if (command === 'skills') {
     return {lines: ['Cybersecurity · Detection engineering · Machine learning · CS education']};
