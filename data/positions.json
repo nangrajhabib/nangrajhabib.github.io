@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T10:57:57Z",
+ "updated": "2026-12-18T10:32:56Z",
  "sources": [
   {
    "source": "University of Nottingham",
@@ -9,7 +9,7 @@
   {
    "source": "University of Bath",
    "ok": true,
-   "count": 1
+   "count": 2
   },
   {
    "source": "University of Surrey",
@@ -126,6 +126,27 @@
    "how_to_apply": "Application Process: Applications to be informally made direct to the division/supervisor first. Post interview, application to be made through the MyNottingham system stating the supervisor’s name and project title. Please check your eligibility against the entry requirements prior to proceeding. If you are interested in applying, please contact potential supervisors to discuss your research proposal. If the supervisor wishes to support your application post interview, they will direct you to make an official application through the MyNottingham system. You will be required to state the name of your supervisor and the studentship reference number in your application. We require you to…",
    "apply_url": "https://jobs.nottingham.ac.uk/rss/click.aspx?ref=SCI3076",
    "contacts": []
+  },
+  {
+   "id": "universityofba-SS14137",
+   "title": "Research Assistant",
+   "reference": "SS14137",
+   "institution": "University of Bath",
+   "country": "United Kingdom",
+   "type": "Research / Postdoc",
+   "category": "Education &amp; Research",
+   "posted": "2026-12-17",
+   "deadline": "2027-01-11",
+   "summary": "About the role We are looking for a Research Assistant to work with charities and community organisations in Bath and the South West that deliver programmes to prevent violence against women and girls. These organisations want to understand who their programmes reach and what changes participants report. This can be difficult when records are spread across different forms, staff time is limited and follow-up is not…",
+   "eligibility": "We are looking for a Research Assistant to work with charities and community organisations in Bath and the South West that deliver programmes to prevent violence against women and girls. These organisations want to understand who their programmes reach and what changes participants report. This can be difficult when records are spread across different forms, staff time is limited and follow-up is not always safe or practical. In this full-time, fixed-term role, you will work closely with frontline staff to: • Understand current practice. Interview staff and ask them to walk you through everyday evaluation tasks, so you can identify what works well and where they encounter difficulties. •…",
+   "how_to_apply": "Apply online through the official vacancy page using the link provided.",
+   "apply_url": "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=SS14137",
+   "contacts": [
+    {
+     "name": "Adwait Sharma",
+     "email": "as5339@bath.ac.uk"
+    }
+   ]
   }
  ]
 }
