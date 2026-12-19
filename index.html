@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Habibullah Nangraj — Lecturer, Computer Science & Cybersecurity</title>
-<meta name="claude:search" content="A personal academic portfolio website for a computer science lecturer specialising in cybersecurity. Visitors read about experience, research, a featured purple-team SOC lab, certifications with issuer logos, datasets, course materials, SDG-aligned final-year project ideas and daily-updated CS PhD and academic positions. Dark navy design with teal accents, light/dark toggle and a detection-to-response pipeline graphic. Also called a faculty profile, CV site or personal homepage.">
+<meta name="claude:search" content="A personal academic portfolio website for a computer science lecturer specialising in cybersecurity. Visitors read about experience, research, a featured purple-team SOC lab, certifications with issuer logos, datasets, course materials, SDG-aligned final-year project ideas and daily-updated CS PhD, academic and undergraduate internship opportunities. Dark navy design with teal accents, light/dark toggle and a detection-to-response pipeline graphic. Also called a faculty profile, CV site or personal homepage.">
 
 <meta name="description" content="Habibullah Nangraj is a Lecturer in Computer Science, working in cybersecurity, detection engineering, machine learning and computer science education.">
 <meta name="author" content="Habibullah Nangraj">
@@ -528,6 +528,25 @@ footer a:hover{color:var(--text)}
 .pos dd{margin:0;color:var(--muted)}
 .pos dd a{color:var(--accent-2);text-decoration:underline;text-underline-offset:3px}
 .pos-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.internship-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.internship{padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.internship-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.internship h3{font-size:18px;line-height:1.35;margin:5px 0 4px}
+.internship-org{color:var(--accent-2);font-size:13.5px;font-weight:500}
+.internship-status{flex:none;font:700 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.internship-status.open,.internship-status.rolling{color:#4ade80;border-color:rgba(74,222,128,.35)}
+.internship-status.upcoming,.internship-status.verify{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 35%,transparent)}
+.internship-status.closed{color:#f87171;border-color:rgba(248,113,113,.35)}
+.internship-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.internship-meta span{font-size:12.5px;color:var(--muted)}
+.internship-meta b{display:block;font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
+.internship-fields{display:flex;flex-wrap:wrap;gap:6px}
+.internship-fields span{font-size:11.5px;padding:4px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.internship-details{color:var(--muted);font-size:13.5px}
+.internship-details summary{cursor:pointer;color:var(--text);font-weight:600}
+.internship-details p{margin:10px 0 0}
+.internship-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+@media (max-width:760px){.internship-list{grid-template-columns:1fr}.internship-meta{grid-template-columns:1fr}}
 .portals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .portal{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 20px}
 .portal b{display:block;font-size:15px}
@@ -1075,11 +1094,12 @@ footer a:hover{color:var(--text)}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="eyebrow">For students &amp; researchers</span><h2>Scholarships &amp; <em>positions</em></h2></div>
-      <p>Computer-science PhD studentships, scholarships and academic jobs, refreshed daily from official university job feeds.</p>
+      <p>Computer-science PhD studentships, scholarships, academic jobs and undergraduate internships, refreshed daily.</p>
     </div>
     <div class="tabs reveal" role="tablist" aria-label="Opportunities">
       <button role="tab" id="tab-pos" aria-selected="true" aria-controls="panel-pos">Open positions</button>
       <button role="tab" id="tab-portals" aria-selected="false" aria-controls="panel-portals">Scholarship portals</button>
+      <button role="tab" id="tab-internships" aria-selected="false" aria-controls="panel-internships">Undergraduate internships</button>
     </div>
     <div role="tabpanel" id="panel-pos" aria-labelledby="tab-pos">
       <div class="toolbar">
@@ -1093,6 +1113,17 @@ footer a:hover{color:var(--text)}
     </div>
     <div role="tabpanel" id="panel-portals" aria-labelledby="tab-portals" hidden>
       <div class="portals" id="portals"></div>
+    </div>
+    <div role="tabpanel" id="panel-internships" aria-labelledby="tab-internships" hidden>
+      <div class="toolbar">
+        <input type="search" id="internship-q" placeholder="Search internship, organisation or field" aria-label="Search internships">
+        <select id="internship-category" aria-label="Internship category"><option value="">All categories</option><option>Government</option><option>International</option><option>Private</option><option>Platform</option></select>
+        <select id="internship-status" aria-label="Internship status"><option value="">All statuses</option><option value="open">Open</option><option value="rolling">Rolling</option><option value="upcoming">Upcoming</option><option value="verify">Verify details</option><option value="closed">Closed</option></select>
+        <select id="internship-sort" aria-label="Sort internships"><option value="deadline">Deadline soonest</option><option value="title">Title A-Z</option></select>
+        <span class="count" id="internship-count"></span>
+      </div>
+      <div class="internship-list" id="internship-list"><div class="card empty">Loading internships…</div></div>
+      <p class="note" id="internship-note">Internship listings are checked daily. Always confirm eligibility, deadlines and application fees on the official website.</p>
     </div>
   </div>
 </section>
@@ -1364,6 +1395,62 @@ footer a:hover{color:var(--text)}
     if (d.updated) document.getElementById('pos-note').textContent = `Last updated ${new Date(d.updated).toLocaleString('en-GB', {dateStyle: 'medium', timeStyle: 'short'})} from ${(d.sources || []).length} official university vacancy feeds. Always confirm details and deadlines on the official page before applying.`;
     drawPos();
   }).catch(() => { document.getElementById('pos-list').innerHTML = '<div class="card empty"><h3>Listings unavailable</h3><p>Please check the scholarship portals tab.</p></div>'; });
+
+  // undergraduate internships
+  let INTERNSHIPS = [];
+  const internshipToday = new Date(); internshipToday.setHours(0, 0, 0, 0);
+  const internshipDeadline = iso => {
+    if (!iso) return '';
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
+  };
+  const internshipDays = iso => {
+    if (!iso) return null;
+    const [y, m, d] = iso.split('-').map(Number);
+    return Math.round((new Date(y, m - 1, d) - internshipToday) / 864e5);
+  };
+  const drawInternships = () => {
+    const q = document.getElementById('internship-q').value.trim().toLowerCase();
+    const category = document.getElementById('internship-category').value;
+    const status = document.getElementById('internship-status').value;
+    const sort = document.getElementById('internship-sort').value;
+    let list = INTERNSHIPS.filter(i => (!category || i.category === category)
+      && (!status || i.status === status)
+      && (!q || [i.title, i.organization, i.location, i.eligibility, i.fields, i.notes].join(' ').toLowerCase().includes(q)));
+    list.sort((a, b) => sort === 'title'
+      ? (a.title || '').localeCompare(b.title || '')
+      : (a.deadline || '9999').localeCompare(b.deadline || '9999'));
+    document.getElementById('internship-count').textContent = `${list.length} ${list.length === 1 ? 'listing' : 'listings'}`;
+    document.getElementById('internship-list').innerHTML = list.length ? list.map(i => {
+      const days = internshipDays(i.deadline);
+      const sourceUrl = safeUrl(i.apply_url || i.source_url);
+      const statusText = i.status || 'verify';
+      const deadlineText = i.deadline ? internshipDeadline(i.deadline) : i.expected_window || 'See source';
+      const deadlineHint = days === null ? 'Timing to confirm' : days === 0 ? 'Deadline today' : days > 0 ? `${days} days left` : 'Deadline passed';
+      return `<article class="card internship">
+        <div class="internship-head"><div><span class="internship-status ${esc(statusText)}">${esc(statusText)}</span><h3>${esc(i.title)}</h3><div class="internship-org">${esc(i.organization)}</div></div></div>
+        <div class="internship-meta">
+          <span><b>Location</b>${esc(i.location || 'Varies')}</span>
+          <span><b>Deadline</b>${esc(deadlineText)} · ${esc(deadlineHint)}</span>
+          <span><b>Duration</b>${esc(i.duration || 'Varies')}</span>
+          <span><b>Stipend</b>${esc(i.stipend || (i.paid ? 'Paid — confirm details' : 'Unpaid / confirm'))}</span>
+        </div>
+        ${i.fields?.length ? `<div class="internship-fields">${i.fields.map(f => `<span>${esc(f)}</span>`).join('')}</div>` : ''}
+        <details class="internship-details"><summary>Eligibility &amp; details</summary><p><strong>Eligibility:</strong> ${esc(i.eligibility || 'See the official source.')}</p>${i.notes ? `<p>${esc(i.notes)}</p>` : ''}${i.expected_window ? `<p><strong>Expected window:</strong> ${esc(i.expected_window)}</p>` : ''}</details>
+        ${sourceUrl ? `<div class="internship-act"><a class="btn primary sm" href="${sourceUrl}" target="_blank" rel="noopener">View details ${arrow}</a></div>` : ''}
+      </article>`;
+    }).join('') : '<div class="card empty"><h3>No internships match these filters</h3><p>Try another category or status.</p></div>';
+  };
+  ['internship-q', 'internship-category', 'internship-status', 'internship-sort'].forEach(id => document.getElementById(id).addEventListener('input', drawInternships));
+  fetch(`data/internships.json?v=${Date.now()}`, {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+    INTERNSHIPS = d.internships || [];
+    const updated = d.updated || d.meta?.last_updated;
+    if (updated) {
+      const stamp = /^\d{4}-\d{2}-\d{2}T/.test(updated) ? new Date(updated).toLocaleString('en-GB', {dateStyle: 'medium', timeStyle: 'short'}) : updated;
+      document.getElementById('internship-note').textContent = `Last checked ${stamp}. ${d.meta?.disclaimer || 'Always confirm eligibility, deadlines and application fees on the official website.'}`;
+    }
+    drawInternships();
+  }).catch(() => { document.getElementById('internship-list').innerHTML = '<div class="card empty"><h3>Internship listings unavailable</h3><p>Please check again later or use the scholarship portals tab.</p></div>'; });
 }
 </script>
 

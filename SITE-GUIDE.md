@@ -7,6 +7,7 @@
 | `photo.jpg` | Your profile photo (keep your existing one). |
 | `data/content.js` | **Edit this** — datasets, courses, lab manuals/slides links, FYP ideas, scholarship portals. |
 | `data/positions.json` | Open positions. Updated automatically every day — don't edit by hand. |
+| `data/internships.json` | Undergraduate internship listings. Updated automatically every day — don't edit by hand. |
 | `data/icons.js` | Organisation logos (Simple Icons, CC0). |
 | `scripts/fetch_positions.py` | Collects CS positions from official university RSS feeds. |
 | `scripts/sources.json` | List of feeds + keywords used to keep only CS-relevant posts. |

@@ -1,4 +1,4 @@
-name: Update CS positions
+name: Update opportunities
 
 on:
   schedule:
@@ -23,14 +23,17 @@ jobs:
       - name: Refresh position listings
         run: python3 scripts/fetch_positions.py
 
+      - name: Refresh undergraduate internships
+        run: python3 scripts/update_internships.py
+
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/positions.json
+          git add data/positions.json data/internships.json
           if git diff --cached --quiet; then
             echo "No position changes"
           else
-            git commit -m "Refresh computer science positions"
+            git commit -m "Refresh scholarship and internship opportunities"
             git push
           fi
