@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T10:32:56Z",
+ "updated": "2026-12-19T10:01:50Z",
  "sources": [
   {
    "source": "University of Nottingham",
@@ -9,12 +9,12 @@
   {
    "source": "University of Bath",
    "ok": true,
-   "count": 2
+   "count": 3
   },
   {
    "source": "University of Surrey",
    "ok": true,
-   "count": 4
+   "count": 5
   },
   {
    "source": "Aston University",
@@ -145,6 +145,48 @@
     {
      "name": "Adwait Sharma",
      "email": "as5339@bath.ac.uk"
+    }
+   ]
+  },
+  {
+   "id": "universityofsu-062626",
+   "title": "Technical Support Specialist (Robotics)",
+   "reference": "062626",
+   "institution": "University of Surrey",
+   "country": "United Kingdom",
+   "type": "Other",
+   "category": "Technical &amp; Experimental",
+   "posted": "2026-12-18",
+   "deadline": "2027-01-28",
+   "summary": "The University of Surrey is a global community of ideas and people, dedicated to life-changing education and research. We are ambitious and have a bold vision of what we want to achieve - shaping ourselves into one of the best universities in the world, which we are achieving through the talents and endeavour of every employee. Our culture empowers people to achieve this aim and to collectively, and individually,…",
+   "eligibility": "The role will include overseeing the day-to-day technical provision of the robotics laboratories, ensuring that the equipment, software and associated teaching resources are available, maintained, safe and fit for purpose. The postholder will also be responsible for the supervision of other technical staff. It will include supporting practical teaching and project related activities involving robotics, simulation, autonomous systems, and control. We are looking for an innovative, forward-thinking individual who will play a key role in inspiring our students and providing excellent hands-on support to contribute directly to the high quality of the student learning experience. The successful…",
+   "how_to_apply": "How to apply Please submit your CV and cover letter with you application on the University website. For informal enquiries, please contact Professor Simon Hadfield (s.hadfield@surrey.ac.uk). Interviews scheduled for week commencing 15 February 2027.",
+   "apply_url": "https://jobs.surrey.ac.uk/rss/click.aspx?ref=062626",
+   "contacts": [
+    {
+     "name": "Professor Simon Hadfield",
+     "email": "s.hadfield@surrey.ac.uk"
+    }
+   ]
+  },
+  {
+   "id": "universityofba-AZ13881R",
+   "title": "Lecturer/Senior Lecturer/Reader in Cyber Security",
+   "reference": "AZ13881R",
+   "institution": "University of Bath",
+   "country": "United Kingdom",
+   "type": "Faculty",
+   "category": "Education &amp; Research",
+   "posted": "2026-12-18",
+   "deadline": "2027-02-18",
+   "summary": "The Department of Computer Science wishes to appoint academic staff in cyber security. The appointments will be made at Lecturer (Assistant Professor), Senior Lecturer (Associate Professor) or Reader (Associate Professor). Two positions are available with the level commensurate with experience, achievements and research standing. You will join our new Cyber Security research group, helping to shape its vision, drive…",
+   "eligibility": "",
+   "how_to_apply": "Apply online through the official vacancy page using the link provided.",
+   "apply_url": "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=AZ13881R",
+   "contacts": [
+    {
+     "name": "Professor Eamonn O’Neill",
+     "email": "maseon@bath.ac.uk"
     }
    ]
   }
