@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Internship Opportunities for University Students in Pakistan",
-    "last_updated": "2026-12-19",
+    "last_updated": "2026-12-20",
     "timezone": "Asia/Karachi",
     "status_values": {
       "open": "Applications open now - deadline is in the future",
@@ -246,7 +246,7 @@
       "duration": null,
       "stipend": "Listed as Rs. 40,000/month (detail page shows PKR 25,000 - confirm)",
       "paid": true,
-      "status": "open",
+      "status": "closed",
       "deadline": "2026-12-19",
       "expected_window": null,
       "apply_url": "https://internships.kp.gov.pk/",
@@ -1395,7 +1395,7 @@
       "notes": "Treasury Summer 2027 track closed 30 Sep 2026."
     }
   ],
-  "updated": "2026-12-19T09:59:36Z",
+  "updated": "2026-12-20T10:08:23Z",
   "sources": [
     {
       "source": "Curated official and source pages",
