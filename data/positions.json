@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T11:48:22Z",
+ "updated": "2026-12-22T11:36:07Z",
  "sources": [
   {
    "source": "University of Nottingham",
@@ -14,7 +14,7 @@
   {
    "source": "University of Surrey",
    "ok": true,
-   "count": 5
+   "count": 4
   },
   {
    "source": "Aston University",
@@ -23,48 +23,6 @@
   }
  ],
  "positions": [
-  {
-   "id": "universityofsu-055826",
-   "title": "Research Fellow A / B in Advanced Signal Processing for Future Communications Systems",
-   "reference": "055826",
-   "institution": "University of Surrey",
-   "country": "United Kingdom",
-   "type": "Research / Postdoc",
-   "category": "Research &amp; Teaching",
-   "posted": "2026-11-13",
-   "deadline": "2026-12-21",
-   "summary": "The University of Surrey is a global community of ideas and people, dedicated to life-changing education and research. We are ambitious and have a bold vision of what we want to achieve - shaping ourselves into one of the best universities in the world, which we are achieving through the talents and endeavour of every employee. Our culture empowers people to achieve this aim and to collectively, and individually,…",
-   "eligibility": "The Institute for Communication Systems (ICS) home of the 5G and 6G Innovation Centre (5GIC/6GIC) is looking to recruit a Research Fellow in Advanced Signal Processing for Future Communications Systems. The successful candidate will be part of the Wireless Systems Lab group and will have the opportunity to work very close with our industrial partners as well as with academic partners all over the world. The research will focus on the design, analysis and evaluation of advanced transceiver processing algorithms. Topics include MIMO, non-orthogonal multiple access (NOMA), low-complexity non-linear detection, channel coding, and PHY design for non-terrestrial networks (NTN). The role combines…",
-   "how_to_apply": "How to apply To apply, please submit your application with a CV and Cover Letter explaining how you meet the selection criteria outlined in the person specification.",
-   "apply_url": "https://jobs.surrey.ac.uk/rss/click.aspx?ref=055826",
-   "contacts": [
-    {
-     "name": "",
-     "email": "k.nikitopoulos@surrey.ac.uk"
-    }
-   ]
-  },
-  {
-   "id": "universityofsu-055726",
-   "title": "Research Fellow A / B in Neuromorphic and Quantum-Inspired Computing: Foundations and Applications in Wireless Communications",
-   "reference": "055726",
-   "institution": "University of Surrey",
-   "country": "United Kingdom",
-   "type": "Research / Postdoc",
-   "category": "Research &amp; Teaching",
-   "posted": "2026-11-13",
-   "deadline": "2026-12-21",
-   "summary": "The University of Surrey is a global community of ideas and people, dedicated to life-changing education and research. We are ambitious and have a bold vision of what we want to achieve - shaping ourselves into one of the best universities in the world, which we are achieving through the talents and endeavour of every employee. Our culture empowers people to achieve this aim and to collectively, and individually,…",
-   "eligibility": "The Institute for Communication Systems (ICS) home of the 5G and 6G Innovation Centre (5GIC/6GIC) is looking to recruit a Research Fellow in Neuromorphic and Quantum-Inspired Computing: Foundations and Applications in Wireless Communications. The successful candidate will be part of the Wireless Systems Lab group and will have the opportunity to work very close with our industrial partners as well as with academic partners all over the world. The post is part of a major EU-funded 6G research project in which the University of Surrey leads the work on cross-layer co-design of RAN workloads for emerging-computing accelerators. The project investigates how next-generation radio access networks…",
-   "how_to_apply": "How to apply To apply, please submit your application with a CV and Cover Letter explaining how you meet the selection criteria outlined in the person specification.",
-   "apply_url": "https://jobs.surrey.ac.uk/rss/click.aspx?ref=055726",
-   "contacts": [
-    {
-     "name": "",
-     "email": "k.nikitopoulos@surrey.ac.uk"
-    }
-   ]
-  },
   {
    "id": "universityofsu-058826",
    "title": "Research Fellow in Semiconductor Devices for Physical Credentials",
@@ -145,6 +103,27 @@
     {
      "name": "Adwait Sharma",
      "email": "as5339@bath.ac.uk"
+    }
+   ]
+  },
+  {
+   "id": "universityofsu-062726",
+   "title": "Senior Lecturer in Computer Science (Teaching Focused)",
+   "reference": "062726",
+   "institution": "University of Surrey",
+   "country": "United Kingdom",
+   "type": "Faculty",
+   "category": "Research &amp; Teaching",
+   "posted": "2026-12-21",
+   "deadline": "2027-01-17",
+   "summary": "The School of Computer Science and Electronic Engineering at the University of Surrey is seeking to appoint a Senior Lecturer in Computer Science to contribute to our teaching and international education activities. We welcome applications from candidates with expertise in data science, machine learning and artificial intelligence, or related areas. This is a fixed term position, until the end of July 2030, and the…",
+   "eligibility": "The postholder will be based in Guildford and employed by the University of Surrey. The postholder may be required to undertake occasional fly-in teaching and related duties at the University’s international campuses, subject to operational requirements and reasonable notice. The University of Surrey GIFT City campus will deliver Surrey degrees in Data Science, Business Analytics and Business Management from its new campus in Gujarat. The China Agricultural University and the University of Surrey Joint Institute in Beijing is delivering undergraduate programmes in Computer Science. The postholder may be asked to contribute to delivery at our international campus and institute. We welcome…",
+   "how_to_apply": "Apply online through the official vacancy page using the link provided.",
+   "apply_url": "https://jobs.surrey.ac.uk/rss/click.aspx?ref=062726",
+   "contacts": [
+    {
+     "name": "Professor Helen Treharne",
+     "email": "h.treharne@surrey.ac.uk"
     }
    ]
   },
