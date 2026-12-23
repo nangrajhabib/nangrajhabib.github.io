@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-22T11:36:07Z",
+ "updated": "2026-12-23T11:28:23Z",
  "sources": [
   {
    "source": "University of Nottingham",
    "ok": true,
-   "count": 1
+   "count": 2
   },
   {
    "source": "University of Bath",
@@ -14,7 +14,7 @@
   {
    "source": "University of Surrey",
    "ok": true,
-   "count": 4
+   "count": 5
   },
   {
    "source": "Aston University",
@@ -107,6 +107,27 @@
    ]
   },
   {
+   "id": "universityofsu-063226",
+   "title": "Associate in Computer Science",
+   "reference": "063226",
+   "institution": "University of Surrey",
+   "country": "United Kingdom",
+   "type": "Other",
+   "category": "Research &amp; Teaching",
+   "posted": "2026-12-22",
+   "deadline": "2027-01-17",
+   "summary": "The School of Computer Science and Electronic Engineering (CSEE) at the University of Surrey is seeking to appoint one Associate in Computer Science from March 2027 until the end of September 2027. The main priority of the role is to: • Supervise MSc dissertations in artificial intelligence, data science and/or cyber security, providing effective academic guidance, feedback and support to students. Successful…",
+   "eligibility": "Applicants should have expertise in one or more of the following topics: artificial intelligence, data science, natural language processing, or cyber security. Applicants should have either a PhD in a relevant discipline and/or substantial relevant industry experience that demonstrates equivalent knowledge and the capability to supervise MSc students. Experience in supervising or supporting postgraduate students, developing educational materials, building teaching tools, or conducting applied research will be particularly welcome. The University of Surrey is an outstanding international university and offers an ambitious and collaborative environment in which the successful candidates will…",
+   "how_to_apply": "Apply online through the official vacancy page using the link provided.",
+   "apply_url": "https://jobs.surrey.ac.uk/rss/click.aspx?ref=063226",
+   "contacts": [
+    {
+     "name": "Professor Helen Treharne",
+     "email": "h.treharne@surrey.ac.uk"
+    }
+   ]
+  },
+  {
    "id": "universityofsu-062726",
    "title": "Senior Lecturer in Computer Science (Teaching Focused)",
    "reference": "062726",
@@ -124,6 +145,27 @@
     {
      "name": "Professor Helen Treharne",
      "email": "h.treharne@surrey.ac.uk"
+    }
+   ]
+  },
+  {
+   "id": "universityofno-SCI475226",
+   "title": "Research Assistant (Fixed term, Part-time)",
+   "reference": "SCI475226",
+   "institution": "University of Nottingham",
+   "country": "United Kingdom",
+   "type": "Research / Postdoc",
+   "category": "Research and Teaching (R&amp;T)",
+   "posted": "2026-12-23",
+   "deadline": "2027-01-25",
+   "summary": "The UKRI funded Somabotics research programme explores embodied human–robot interaction. Within this, the SomaSkins project combines sensors, soft actuators and a novel interactive software toolkit to support the design and prototyping of bodily interactions. We are seeking a Research Assistant to contribute to the toolkit’s software development, AI integration and hardware–software prototyping. To be successful,…",
+   "eligibility": "To be successful, you will have demonstrable experience of using AI coding assistants or coding agents to build substantial, multi-component software platforms, and the ability to understand, test, debug and maintain the resulting code. You will have practical experience deploying and running LLMs locally and integrating model inference into applications, and a sound foundation in AI, machine learning and LLM fine-tuning. You will also have experience of working with sensors and actuators that enable soft robotics. Finally, due to the international partnership involved, You must be able to discuss technical specifications, integration issues and test findings in spoken Mandarin and written…",
+   "how_to_apply": "Apply online through the official vacancy page using the link provided.",
+   "apply_url": "https://jobs.nottingham.ac.uk/rss/click.aspx?ref=SCI475226",
+   "contacts": [
+    {
+     "name": "Professor Steve Benford",
+     "email": "steve.benford@nottingham.a.uk"
     }
    ]
   },
