@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Internship Opportunities for University Students in Pakistan",
-    "last_updated": "2026-12-25",
+    "last_updated": "2026-12-26",
     "timezone": "Asia/Karachi",
     "status_values": {
       "open": "Applications open now - deadline is in the future",
@@ -272,7 +272,7 @@
       "duration": null,
       "stipend": "Rs. 50,000/month",
       "paid": true,
-      "status": "open",
+      "status": "closed",
       "deadline": "2026-12-25",
       "expected_window": null,
       "apply_url": "https://www.etea.edu.pk",
@@ -294,7 +294,7 @@
       "duration": "6 weeks (23 Jun - 3 Aug 2027)",
       "stipend": "JPY 140,000-170,000 funding + free housing",
       "paid": true,
-      "status": "open",
+      "status": "closed",
       "deadline": "2026-12-25",
       "expected_window": null,
       "apply_url": null,
@@ -1395,7 +1395,7 @@
       "notes": "Treasury Summer 2027 track closed 30 Sep 2026."
     }
   ],
-  "updated": "2026-12-25T11:31:23Z",
+  "updated": "2026-12-26T10:58:26Z",
   "sources": [
     {
       "source": "Curated official and source pages",
